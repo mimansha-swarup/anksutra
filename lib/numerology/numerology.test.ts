@@ -289,3 +289,11 @@ describe("buildProfile", () => {
     expect(parseSystem(undefined)).toBe("chaldean");
   });
 });
+
+it("Personal Year goes up by one every calendar year and starts again after 9", () => {
+  for (let year = 2000; year < 2100; year++) {
+    const now = personalYear({ year: 1995, month: 8, day: 15 }, year).value;
+    const next = personalYear({ year: 1995, month: 8, day: 15 }, year + 1).value;
+    expect(next, `${year}`).toBe(now === 9 ? 1 : now + 1);
+  }
+});

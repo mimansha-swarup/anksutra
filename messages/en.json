@@ -3,10 +3,13 @@
     "language": "Language",
     "skipToContent": "Skip to content",
     "home": "AnkSutra home",
+    "footerLabel": "More pages",
     "navLabel": "Main",
     "meanings": "Meanings",
     "loShu": "Lo Shu grid",
-    "entertainment": "For entertainment and self-reflection, not advice."
+    "entertainment": "For entertainment and self-reflection, not advice.",
+    "personalYear": "Personal Year",
+    "about": "About numerology"
   },
   "home": {
     "metaTitle": "Numerology calculator by date of birth and name | AnkSutra",
@@ -302,6 +305,183 @@
         "q": "Do I need a remedy for a missing number?",
         "a": "No. Most grids have three or more gaps, and tradition reads them as things to practise. There is no evidence that a stone, colour or object changes anything."
       }
+    }
+  },
+  "personalYearPage": {
+    "title": "Personal Year",
+    "metaTitle": "Personal Year calculator and meanings 1 to 9 | AnkSutra",
+    "metaDescription": "Enter your birth date to see your Personal Year number now and when each year of your nine-year cycle comes round, with meanings for 1 to 9.",
+    "name": "Personal Year {number}",
+    "yearMetaTitle": "Personal Year {number} meaning: {title} | AnkSutra",
+    "intro": "Numerologists say life moves in cycles of nine years, each with its own theme. Enter your birth date to see where you are now and when the other years come round.",
+    "howTo": "The sum is short. Add the digits of your birth day, your birth month and the current year, and keep adding until one digit is left.",
+    "noScript": "This calculator needs JavaScript. The full calculator works without it and includes your Personal Year.",
+    "birthDate": "Date of birth",
+    "privacy": "Your date stays on this page. It isn't sent or saved.",
+    "ring": "The nine-year cycle",
+    "ringHint": "Your place in the cycle lights up here",
+    "current": "In {year} you are in Personal Year {number}",
+    "nextStart": "Your next cycle starts in {year}.",
+    "yearsTitle": "The nine years",
+    "years": {
+      "1": {
+        "title": "A fresh start",
+        "about": "The cycle begins again. Linked with new plans, first steps and choosing for yourself."
+      },
+      "2": {
+        "title": "Patience and partnership",
+        "about": "Slower and gentler. Linked with friendship, teamwork and letting things grow."
+      },
+      "3": {
+        "title": "Finding your voice",
+        "about": "Light and sociable. Linked with creativity, friends and saying what you think."
+      },
+      "4": {
+        "title": "Laying foundations",
+        "about": "Steady effort. Linked with routine, practical jobs and work that pays off later."
+      },
+      "5": {
+        "title": "A change of scene",
+        "about": "The midpoint. Linked with movement, variety and trying things out."
+      },
+      "6": {
+        "title": "Home and care",
+        "about": "Back to the people you love. Linked with family, duty and making a home."
+      },
+      "7": {
+        "title": "Looking inward",
+        "about": "A quiet stretch. Linked with rest, study and time alone."
+      },
+      "8": {
+        "title": "The harvest",
+        "about": "Effort shows results. Linked with ambition, recognition and responsibility."
+      },
+      "9": {
+        "title": "Letting go",
+        "about": "The cycle closes. Linked with finishing, forgiving and making room."
+      }
+    },
+    "faq": {
+      "when": {
+        "q": "When does my Personal Year change?",
+        "a": "On this site it changes on 1 January, because the sum uses the calendar year. Some numerologists count from birthday to birthday instead, so you may see a different number elsewhere early in the year."
+      },
+      "universal": {
+        "q": "Does everyone have the same Personal Year?",
+        "a": "No. It depends on your birth day and month, so friends can be in different years. Your birth year makes no difference, which means everyone born on 15 August shares one."
+      },
+      "true": {
+        "q": "Is there any evidence for nine-year cycles?",
+        "a": "We know of none. It can still be a handy reason to stop once a year and ask what you want from the next one."
+      },
+      "step": {
+        "q": "Why does it always go up by one?",
+        "a": "Because the calendar year does. Each new year adds 1 to the sum, and after 9 the count starts again at 1."
+      }
+    },
+    "findYours": "Find your Personal Year",
+    "favours": "What it is said to favour",
+    "caution": "What to go easy on",
+    "reflect": "Questions to think over",
+    "working": "How the number comes out",
+    "example": "Take a birthday on 15 August in the year {year}. Add the digits of the day, the month and the year.",
+    "exampleNext": "The same birthday is next in Personal Year {number} in {year}, nine years later."
+  },
+  "aboutPage": {
+    "title": "About numerology",
+    "metaTitle": "About numerology: how it works and is it real? | AnkSutra",
+    "metaDescription": "How AnkSutra works out each number, where numerologists disagree, and an honest answer to whether numerology is real.",
+    "intro": "Numerology gives meanings to the numbers in your name and birth date. This page explains how we work ours out, where other sites may differ, and what we think of it all.",
+    "realTitle": "Is this real?",
+    "realAnswer": "No, not in the sense of predicting anything. We know of no good evidence that a birth date or a name shapes your character or your future. The sums are real sums, and the meanings are folklore.",
+    "tryTitle": "Try this first",
+    "tryIntro": "Count how many of these sound like you.",
+    "try": {
+      "advice": "You give better advice than you take.",
+      "quiet": "You enjoy company, but you need quiet afterwards.",
+      "unused": "You have a talent you haven't done much with yet.",
+      "decisions": "You sometimes wonder if you made the right decision.",
+      "worry": "You look calmer than you feel."
+    },
+    "tryReveal": "We wrote these for everybody who reads this page. If several fit, that is the effect at work, and it is why a number's meaning can feel so personal.",
+    "barnumTitle": "The Barnum effect",
+    "barnumBody": "In 1948 the psychologist Bertram Forer gave 39 students a personality reading each and asked how accurate it was. They rated it 4.3 out of 5 on average. Every student had been given the same text, put together from an astrology book.",
+    "testedTitle": "It has been tested",
+    "testedBody": "A 2017 study worked out the birth numbers of Nobel Prize winners from 1901 to 2010. They were spread no differently from what chance would give.",
+    "whyTitle": "So why make this site?",
+    "whyBody": "Because it is part of how many Indian families talk about names and dates, and because it is fun. A reading can also be a good excuse to think about yourself, as long as it isn't making your decisions.",
+    "numbersTitle": "How each number is worked out",
+    "numbersIntro": "The examples are for someone called Ram, born on 15 August 1995, using Chaldean letter values. You can see every step for your own numbers in the calculator.",
+    "rules": {
+      "moolank": "Add the digits of the birth day: 1 + 5.",
+      "bhagyank": "Add every digit of the full birth date, and keep adding until one digit is left.",
+      "nameNumber": "Add the value of every letter in the name.",
+      "soulUrge": "Add only the vowels: A, E, I, O and U.",
+      "personality": "Add only the consonants.",
+      "personalYear": "Add the digits of the birth day, the birth month and the current year."
+    },
+    "choicesTitle": "Where numerologists disagree",
+    "choicesIntro": "There is no single rulebook. If another site gives you a different number, one of these is probably why.",
+    "choices": {
+      "masters": {
+        "title": "11, 22 and 33",
+        "body": "We keep these master numbers for the name number, Soul Urge and Personality. Moolank, Bhagyank and Personal Year always come down to one digit."
+      },
+      "lifePath": {
+        "title": "Bhagyank, not Life Path",
+        "body": "Both add up the full birth date. The Western Life Path stops at 11, 22 or 33, and the Indian Bhagyank carries on to a single digit. We follow the Indian way."
+      },
+      "newYear": {
+        "title": "When a Personal Year begins",
+        "body": "Ours changes on 1 January in India. Some numerologists change it on your birthday."
+      },
+      "system": {
+        "title": "Chaldean or Pythagorean letters",
+        "body": "We start with Chaldean, which is common in India, and you can switch. The same name often gives a different number in each."
+      },
+      "y": {
+        "title": "The letter Y",
+        "body": "We always count Y as a consonant. Some readers treat it as a vowel in names such as Yash or Priya."
+      },
+      "hindi": {
+        "title": "Names in Hindi",
+        "body": "We turn Devanagari into English letters first, using everyday spellings. Change the spelling if yours is different, because the number can change with it."
+      },
+      "grid": {
+        "title": "The Lo Shu grid",
+        "body": "We add the Moolank and the Bhagyank to the digits of the birth date. Some sites leave out one or both."
+      }
+    },
+    "lettersTitle": "Letter values",
+    "value": "Value",
+    "chaldean": "Chaldean",
+    "pythagorean": "Pythagorean",
+    "none": "No letters",
+    "lettersNote": "Both tables are named after the ancient world, but we haven't found good evidence that either is ancient. The word \"numerology\" itself is only recorded in English from about 1907.",
+    "promisesTitle": "What we do and don't do",
+    "promises": {
+      "remedies": {
+        "title": "No remedies for sale",
+        "body": "We don't sell name corrections, gemstones or rituals, and no number here needs fixing."
+      },
+      "advice": {
+        "title": "No advice on big decisions",
+        "body": "Please don't use a number to decide about health, money or marriage. Talk to someone who knows you or knows the subject."
+      },
+      "storage": {
+        "title": "No accounts",
+        "body": "You don't sign up, and we don't keep a list of names or birth dates. The address of your full profile contains both, so anyone you send that link to can see them."
+      },
+      "free": {
+        "title": "Every step shown",
+        "body": "You can check each number by hand. If you find a mistake in our sums, it is a mistake, not a mystery."
+      }
+    },
+    "sourcesTitle": "Sources",
+    "sources": {
+      "forer": "Forer, B. R. (1949). The fallacy of personal validation: a classroom demonstration of gullibility",
+      "nobel": "Genovese, J. (2017). A test of numerology: birth numbers do not predict Nobel Prize win",
+      "word": "Wikipedia: Numerology, for the history of the word"
     }
   },
   "notFound": {

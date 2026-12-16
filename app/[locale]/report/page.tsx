@@ -9,6 +9,7 @@ import { Reveal, type WorkingLine } from "@/components/report/reveal";
 import { Tabs } from "@/components/report/tabs";
 import { ShareCard } from "@/components/share/share-card";
 import { PageShell } from "@/components/site/page-shell";
+import { getPersonalYears } from "@/i18n/personal-years";
 import type { Locale } from "@/i18n/routing";
 import { meaningHref, type Family, type SingleDigit } from "@/content/meanings";
 import { getMeanings } from "@/i18n/meanings";
@@ -103,6 +104,8 @@ export default async function ReportPage({ params, searchParams }: Props) {
   const bhagyank = profile.bhagyank.value;
   const bhagyankMeaning = meanings[bhagyank];
   const bhagyankLink = moreLink("bhagyank", bhagyank);
+  const tYear = await getTranslations({ locale, namespace: "personalYearPage" });
+  const yearMeaning = (await getPersonalYears(locale))[profile.personalYear.value - 1];
   const masterText = (result: NumberResult | null) =>
     result && isMasterNumber(result.value) ? t("master", { value: result.value }) : undefined;
 
@@ -140,7 +143,8 @@ export default async function ReportPage({ params, searchParams }: Props) {
         <NumberCard
           name={tNumbers("personalYear", { year: String(profile.year) })}
           result={profile.personalYear}
-          meaning={meanings[profile.personalYear.value]}
+          meaning={yearMeaning}
+          more={{ href: yearMeaning.href, label: yearMeaning.hasPage ? tPage("readMore") : tYear("ring") }}
           emptyText=""
         />
       </ul>

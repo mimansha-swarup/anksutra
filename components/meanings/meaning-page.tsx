@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { JsonLd } from "@/components/site/json-ld";
+import { Breadcrumb } from "@/components/site/breadcrumb";
+import { Faq } from "@/components/site/faq";
 import { PageShell } from "@/components/site/page-shell";
 import {
   allMeaningPaths,
@@ -78,38 +79,8 @@ export async function MeaningPage({ family, ...props }: MeaningPageProps & { fam
       // Languages without this page go to the number tiles on their home page.
       path={(other) => (MEANING_LOCALES.includes(other) ? `/${family}/${number}` : "#numbers")}
     >
-      <JsonLd
-        data={{
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: t("home"), item: absoluteUrl(homeHref) },
-            { "@type": "ListItem", position: 2, name: shortName },
-          ],
-        }}
-      />
-      <JsonLd
-        data={{
-          "@type": "FAQPage",
-          inLanguage: `${locale}-IN`,
-          mainEntity: text.faq.map(({ q, a }) => ({
-            "@type": "Question",
-            name: q,
-            acceptedAnswer: { "@type": "Answer", text: a },
-          })),
-        }}
-      />
       <article className="wrap pb-16 md:pb-20">
-        <nav aria-label={t("breadcrumb")} className="pt-2 text-sm text-dim">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li>
-              <a href={homeHref} className="link inline-flex min-h-11 items-center">
-                {t("home")}
-              </a>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page">{shortName}</li>
-          </ol>
-        </nav>
+        <Breadcrumb locale={locale} trail={[{ name: shortName }]} />
 
         <header className="flex flex-col gap-7 pt-5 md:flex-row md:items-center md:gap-14 md:pt-8">
           <div className="relative m-4.5 flex size-32 flex-none items-center justify-center rounded-full bg-[radial-gradient(circle,#2a2140,#140f27)] md:size-47.5">
@@ -136,17 +107,7 @@ export async function MeaningPage({ family, ...props }: MeaningPageProps & { fam
               </section>
             ))}
             <Working family={family} number={number} locale={locale} />
-            <section>
-              <h2 className="display text-2xl font-semibold">{t("faq")}</h2>
-              <dl className="mt-5 flex flex-col gap-6">
-                {text.faq.map(({ q, a }) => (
-                  <div key={q}>
-                    <dt className="font-semibold">{q}</dt>
-                    <dd className="mt-1.5 text-mist">{a}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
+            <Faq locale={locale} title={t("faq")} headingClass="display text-2xl font-semibold" items={text.faq} />
           </div>
 
           <aside className="flex flex-col gap-6 lg:sticky lg:top-6">

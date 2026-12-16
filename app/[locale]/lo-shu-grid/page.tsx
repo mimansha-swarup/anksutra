@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LoShuSquare } from "@/components/lo-shu/lo-shu-square";
 import { GridForm, PlaneRow, Reading, YourGridProvider } from "@/components/lo-shu/your-grid";
+import { Faq } from "@/components/site/faq";
 import { JsonLd } from "@/components/site/json-ld";
 import { PageShell } from "@/components/site/page-shell";
 import { getLoShuContent, READING_KEYS } from "@/content/lo-shu";
@@ -65,17 +66,6 @@ export default async function LoShuGridPage({ params }: Props) {
             { "@type": "ListItem", position: 1, name: tPage("home"), item: absoluteUrl(`/${locale}`) },
             { "@type": "ListItem", position: 2, name: t("title") },
           ],
-        }}
-      />
-      <JsonLd
-        data={{
-          "@type": "FAQPage",
-          inLanguage: `${locale}-IN`,
-          mainEntity: faq.map(({ q, a }) => ({
-            "@type": "Question",
-            name: q,
-            acceptedAnswer: { "@type": "Answer", text: a },
-          })),
         }}
       />
       <YourGridProvider>
@@ -216,17 +206,7 @@ export default async function LoShuGridPage({ params }: Props) {
       </YourGridProvider>
 
       <div className="wrap grid items-start gap-10 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
-        <section className="max-w-[65ch]">
-          <h2 className={heading}>{tPage("faq")}</h2>
-          <dl className="mt-6 flex flex-col gap-6">
-            {faq.map(({ q, a }) => (
-              <div key={q}>
-                <dt className="font-semibold">{q}</dt>
-                <dd className="mt-1.5 text-mist">{a}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <Faq locale={locale} title={tPage("faq")} headingClass={heading} items={faq} />
         <section className="lg:pt-3">
           <h2 className="display text-xl font-semibold">{tPage("ctaTitle")}</h2>
           <p className="mt-2 mb-5 text-[0.9375rem] text-mist">{tPage("ctaBody")}</p>

@@ -18,6 +18,10 @@ type Props = {
 
 export async function PageShell({ locale, path, children }: Props) {
   const t = await getTranslations({ locale, namespace: "site" });
+  const pages = [
+    { href: `/${locale}/lo-shu-grid`, label: t("loShu") },
+    { href: `/${locale}/personal-year`, label: t("personalYear") },
+  ];
   return (
     <div className="relative flex min-h-dvh flex-col overflow-x-clip">
       <div className="stars" />
@@ -45,7 +49,7 @@ export async function PageShell({ locale, path, children }: Props) {
           <ul className="flex gap-7">
             {[
               { href: `/${locale}#numbers`, label: t("meanings") },
-              { href: `/${locale}/lo-shu-grid`, label: t("loShu") },
+              ...pages,
             ].map(({ href, label }) => (
               <li key={href}>
                 <a href={href} className="inline-flex min-h-11 items-center text-mist hover:text-gold-bright">
@@ -83,10 +87,18 @@ export async function PageShell({ locale, path, children }: Props) {
           <p>
             © {todayInIndia().year} AnkSutra · {t("entertainment")}
           </p>
-          {/* The header's links are hidden on phones, so this is how people there reach the page. */}
-          <a href={`/${locale}/lo-shu-grid`} className="inline-flex min-h-11 items-center text-mist hover:text-gold-bright">
-            {t("loShu")}
-          </a>
+          {/* The header's links are hidden on phones, so this is how people there reach the pages. */}
+          <nav aria-label={t("footerLabel")}>
+            <ul className="flex flex-wrap gap-x-6">
+              {[...pages, { href: `/${locale}/about-numerology`, label: t("about") }].map(({ href, label }) => (
+                <li key={href}>
+                  <a href={href} className="inline-flex min-h-11 items-center text-mist hover:text-gold-bright">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </footer>
     </div>

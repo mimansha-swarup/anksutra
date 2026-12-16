@@ -1,19 +1,16 @@
 "use client";
 
-import { createContext, useContext, useRef, useState, type ReactNode, type RefObject } from "react";
-import { useFieldValue, useHydrated } from "@/components/calculator/use-field-value";
+import { createContext, useContext, useRef, type ReactNode, type RefObject } from "react";
+import { BirthDateField, useBirthDate, type BirthDateLabels } from "@/components/calculator/birth-date-field";
 import {
   LO_SHU_LAYOUT,
   LO_SHU_PLANES,
   loShuGrid,
   loShuPlanes,
-  MIN_YEAR,
-  parseBirthDate,
   type DateError,
   type LoShuGrid,
   type LoShuPlaneId,
 } from "@/lib/numerology";
-import { todayInIndia, toIsoDate } from "@/lib/today";
 import { LoShuSquare } from "./lo-shu-square";
 import { PlaneMark } from "./plane-mark";
 
@@ -37,17 +34,9 @@ function useYourGrid(): YourGrid {
  */
 export function YourGridProvider({ children }: { children: ReactNode }) {
   const dateRef = useRef<HTMLInputElement>(null);
-  const hydrated = useHydrated();
-  const value = useFieldValue(dateRef, "");
-  const parsed = hydrated && value ? parseBirthDate(value, todayInIndia()) : null;
+  const { date, error } = useBirthDate(dateRef);
   return (
-    <YourGridContext
-      value={{
-        dateRef,
-        grid: parsed?.ok ? loShuGrid(parsed.date) : null,
-        error: parsed && !parsed.ok ? parsed.error : null,
-      }}
-    >
+    <YourGridContext value={{ dateRef, grid: date && loShuGrid(date), error }}>
       {children}
     </YourGridContext>
   );
@@ -59,9 +48,7 @@ const FULL_SQUARE: LoShuGrid = {
   missing: [],
 };
 
-export type GridLabels = {
-  birthDate: string;
-  privacy: string;
+export type GridLabels = BirthDateLabels & {
   square: string;
   yourGrid: string;
   missing: string;
@@ -72,45 +59,14 @@ export type GridLabels = {
   /** "Not in your grid", "Appears once"…, by how many times a number appears. */
   counts: string[];
   planes: Record<LoShuPlaneId, string>;
-  errors: Record<DateError, string>;
 };
 
 /** The date is never sent anywhere: the grid is worked out on this page. */
 export function GridForm({ labels }: { labels: GridLabels }) {
   const { dateRef, grid, error } = useYourGrid();
-  const hydrated = useHydrated();
-  // While the year is being typed it reads as 0001, 0019…, so wait until the field is left.
-  const [left, setLeft] = useState(false);
-  const shownError = left ? error : null;
-
   return (
     <div className="mx-auto flex w-full max-w-96 flex-col gap-5">
-      <div>
-        <label htmlFor="d" className="block text-[0.8125rem] font-medium text-dim">
-          {labels.birthDate}
-        </label>
-        <input
-          ref={dateRef}
-          id="d"
-          type="date"
-          min={`${MIN_YEAR}-01-01`}
-          max={hydrated ? toIsoDate(todayInIndia()) : undefined}
-          autoComplete="bday"
-          onFocus={() => setLeft(false)}
-          onBlur={() => setLeft(true)}
-          aria-invalid={shownError ? true : undefined}
-          aria-describedby={shownError ? "d-error" : "d-privacy"}
-          className="field rounded-full px-6"
-        />
-        {shownError && (
-          <p id="d-error" className="mt-2 text-sm text-alert">
-            {labels.errors[shownError]}
-          </p>
-        )}
-        <p id="d-privacy" className="mt-2 text-[0.8125rem] text-faint">
-          {labels.privacy}
-        </p>
-      </div>
+      <BirthDateField ref={dateRef} error={error} labels={labels} />
       <div>
         <LoShuSquare
           grid={grid ?? FULL_SQUARE}

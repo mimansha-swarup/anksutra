@@ -67,6 +67,7 @@ Phase 1 has about 10 interactive routes and roughly 500 generated SEO pages per 
 | `/birthday/[month]/[day]` | "Born on 15 August" page: Moolank, traits, famous dates | ISR (revalidate 7 days) | 366 |
 | `/lo-shu-grid` | Lo Shu grid calculator + explainer | SSG | 1 |
 | `/lucky-number-today` | Daily universal number for today | ISR (revalidate 1 hour, keyed by IST date) | 1 |
+| `/personal-year` | Personal Year finder and the nine-year cycle | SSG shell + client calc | 1 |
 | `/personal-year/[n]` | What Personal Year 1–9 means | SSG | 9 |
 | `/compatibility` | Two-person checker | SSG shell + client calc | 1 |
 | `/name-checker` | Compare spelling variants side by side | SSG shell + client calc | 1 |

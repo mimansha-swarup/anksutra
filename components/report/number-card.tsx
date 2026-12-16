@@ -6,7 +6,7 @@ type Props = {
   /** What the number is worked out from, e.g. "vowels". */
   from?: string;
   result: NumberResult | null;
-  meaning?: Meaning;
+  meaning?: Pick<Meaning, "title" | "about">;
   /** The full meaning page, where there is one. */
   more?: { href: string; label: string };
   /** Shown when there were no letters to add. */

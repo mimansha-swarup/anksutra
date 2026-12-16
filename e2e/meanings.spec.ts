@@ -8,7 +8,7 @@ async function sitemapPaths(request: import("@playwright/test").APIRequestContex
 
 test("every page in the sitemap works, with its own title, description and address", async ({ request }) => {
   const paths = await sitemapPaths(request);
-  expect(paths).toHaveLength(34); // Two home pages, two Lo Shu pages and 30 meanings.
+  expect(paths).toHaveLength(47); // Four pages in two languages, 30 meanings and nine Personal Years.
   const titles = new Set<string>();
   const descriptions = new Set<string>();
   for (const path of paths) {
