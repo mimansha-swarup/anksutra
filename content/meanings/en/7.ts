@@ -11,10 +11,10 @@ export const meaning7: NumberMeaning<7> = {
     "Pale yellow"
   ],
   pages: {
-    "life-path-number": {
-      description: "Life Path 7 is the Seeker, linked with Ketu in India. See what it is said to mean, the totals that give it and a worked example.",
-      intro: "Life Path 7 is the one that keeps asking why. Western readers call it the number of study and solitude, and Indian tradition gives it to Ketu, the planet of detachment. Either way the picture is of someone with a rich inner life and a low tolerance for small talk.",
-      strengths: "Depth is the gift. A Life Path 7 is said to read the footnotes, notice what doesn't add up, and reach conclusions that look like intuition but were really hours of quiet thinking.",
+    bhagyank: {
+      description: "Bhagyank 7 is the Seeker, linked with Ketu in India. See what it is said to mean, the totals that give it and a worked example.",
+      intro: "Bhagyank 7 is the one that keeps asking why. Western readers call it the number of study and solitude, and Indian tradition gives it to Ketu, the planet of detachment. Either way the picture is of someone with a rich inner life and a low tolerance for small talk.",
+      strengths: "Depth is the gift. A Bhagyank 7 is said to read the footnotes, notice what doesn't add up, and reach conclusions that look like intuition but were really hours of quiet thinking.",
       challenges: "Solitude can close over. The cautions are going silent instead of saying what is wrong, doubting people who meant well, and researching a decision until the moment for it has passed.",
       work: "Research, science, philosophy, data, medicine, writing and spiritual study are the typical matches. A door that closes is said to matter more than a corner office.",
       faq: [
@@ -23,7 +23,7 @@ export const meaning7: NumberMeaning<7> = {
           a: "It has that reputation almost everywhere: seven days, seven notes, seven steps in a Hindu wedding. In numerology it suggests a search for meaning, which need not be religious."
         },
         {
-          q: "Are Life Path 7 people meant to be alone?",
+          q: "Are Bhagyank 7 people meant to be alone?",
           a: "No. Readers describe a need for time alone, not for a life alone. Small circles and long friendships are the usual picture."
         },
         {

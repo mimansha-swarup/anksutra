@@ -12,10 +12,10 @@ export const meaning4: NumberMeaning<4> = {
     "Khaki"
   ],
   pages: {
-    "life-path-number": {
-      description: "Life Path 4 is the Builder, linked with Rahu in India. See what it is said to mean, its birth-date totals and how it differs from 22.",
-      intro: "Life Path 4 is read in two ways, and both are useful. Western numerology sees four walls: order, patience, work that lasts. Indian tradition gives 4 to Rahu, the rebel, and expects the unexpected. Put together, you get someone who builds carefully, though rarely to the plan they were handed.",
-      strengths: "Reliability is the gift everyone agrees on. A Life Path 4 is said to finish what was started, to spot the weak joint before it fails, and to be calmest when others panic. They question rules, then keep the ones that work.",
+    bhagyank: {
+      description: "Bhagyank 4 is the Builder, linked with Rahu in India. See what it is said to mean, the birth-date totals that give it and how to work it out.",
+      intro: "Bhagyank 4 is read in two ways, and both are useful. Western numerology sees four walls: order, patience, work that lasts. Indian tradition gives 4 to Rahu, the rebel, and expects the unexpected. Put together, you get someone who builds carefully, though rarely to the plan they were handed.",
+      strengths: "Reliability is the gift everyone agrees on. A Bhagyank 4 is said to finish what was started, to spot the weak joint before it fails, and to be calmest when others panic. They question rules, then keep the ones that work.",
       challenges: "Rigidity is the first caution and sudden change the second. This path is linked with working past the point of sense, taking blame silently, and finding that life rearranges itself just when the filing was done.",
       work: "Engineering, construction, accounts, software, research and operations are the common matches. With Rahu in view, so are technology and any new field that has no rulebook yet.",
       faq: [
@@ -24,12 +24,12 @@ export const meaning4: NumberMeaning<4> = {
           a: "It has that reputation in parts of East Asia, where the word for four sounds like the word for death, and among some Indian readers because of Rahu. Others value it for steadiness. There is no evidence that any number brings bad luck."
         },
         {
-          q: "How is Life Path 4 different from 22?",
-          a: "22 reduces to 4 but is kept as a master number. It is described as the same builder with a much larger drawing board. Both have Bhagyank 4."
+          q: "My birth date adds up to 22. Is my Bhagyank 4?",
+          a: "Yes, because 2 + 2 = 4. Western numerology keeps 22 as a master number and describes it as the same builder with a much larger drawing board."
         },
         {
-          q: "Which totals give Life Path 4?",
-          a: "4, 13, 31 and 40. A total of 22 stops there as a master number."
+          q: "Which totals give Bhagyank 4?",
+          a: "4, 13, 22, 31 and 40."
         }
       ]
     },

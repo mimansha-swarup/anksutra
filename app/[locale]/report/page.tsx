@@ -28,7 +28,6 @@ export const dynamic = "force-dynamic";
 /** The kind of meaning page each card links to. Soul Urge and Personality don't have their own. */
 const CARD_FAMILY: Partial<Record<string, Family>> = {
   moolank: "moolank",
-  bhagyank: "life-path-number",
   nameNumber: "name-number",
 };
 
@@ -101,9 +100,9 @@ export default async function ReportPage({ params, searchParams }: Props) {
     const href = family && number ? meaningHref(locale, family, number) : undefined;
     return href ? { href, label: tPage("readMore") } : undefined;
   };
-  const lifePath = profile.lifePath.value;
-  const lifePathMeaning = meanings[lifePath];
-  const lifePathLink = moreLink("life-path-number", lifePath);
+  const bhagyank = profile.bhagyank.value;
+  const bhagyankMeaning = meanings[bhagyank];
+  const bhagyankLink = moreLink("bhagyank", bhagyank);
   const masterText = (result: NumberResult | null) =>
     result && isMasterNumber(result.value) ? t("master", { value: result.value }) : undefined;
 
@@ -111,11 +110,11 @@ export default async function ReportPage({ params, searchParams }: Props) {
   const pad = (n: number) => String(n).padStart(2, "0");
   const working: WorkingLine[] = [
     { label: t("stepDate"), value: `${pad(day)} · ${pad(month)} · ${year}` },
-    ...profile.lifePath.steps.map((step, i) => ({
+    ...profile.bhagyank.steps.map((step, i) => ({
       label: i === 0 ? t("stepAdd") : t("stepAgain"),
       value: `${step.terms.map((term) => term.label).join("+")} = ${step.total}`,
     })),
-    { label: isMasterNumber(lifePath) ? t("stepMaster") : t("stepDone"), value: String(lifePath) },
+    { label: t("stepDone"), value: String(bhagyank) },
   ];
 
   const origin = await siteOrigin();
@@ -126,7 +125,7 @@ export default async function ReportPage({ params, searchParams }: Props) {
     <>
       <h2 className="sr-only">{t("tabCore")}</h2>
       <ul className="grid gap-4.5 md:grid-cols-2 lg:grid-cols-3">
-        {(["moolank", "bhagyank", "nameNumber", "soulUrge", "personality"] as const).map((key) => (
+        {(["moolank", "nameNumber", "soulUrge", "personality"] as const).map((key) => (
           <NumberCard
             key={key}
             name={tNumbers(key)}
@@ -150,8 +149,8 @@ export default async function ReportPage({ params, searchParams }: Props) {
 
   const share = (
     <ShareCard
-      value={lifePath}
-      meaning={lifePathMeaning}
+      value={bhagyank}
+      meaning={bhagyankMeaning}
       url={calculatorUrl}
       labels={{
         title: tShare("title"),
@@ -164,7 +163,7 @@ export default async function ReportPage({ params, searchParams }: Props) {
         teal: tShare("teal"),
         whatsapp: tShare("whatsapp"),
         whatsappNote: tShare("whatsappNote"),
-        message: tShare("message", { value: lifePath, title: lifePathMeaning.title }),
+        message: tShare("message", { value: bhagyank, title: bhagyankMeaning.title }),
         copy: tShare("copy"),
         copied: tShare("copied"),
         copyFailed: tShare("copyFailed", { url: calculatorUrl }),
@@ -175,7 +174,7 @@ export default async function ReportPage({ params, searchParams }: Props) {
   return (
     // Links back to this profile end in #profile, which skips the reveal.
     <PageShell locale={locale} path={`${path}#profile`}>
-      <Reveal title={t("calculating")} skip={t("skip")} value={lifePath} lines={working} />
+      <Reveal title={t("calculating")} skip={t("skip")} value={bhagyank} lines={working} />
       <div id="profile" className="scroll-mt-32">
         <section className="wrap flex flex-wrap items-end justify-between gap-5 pt-6">
           <div className="min-w-0">
@@ -217,26 +216,26 @@ export default async function ReportPage({ params, searchParams }: Props) {
             <div className="glow -top-35 -left-35 size-105" />
             <div className="relative m-4.5 flex size-42.5 flex-none flex-col items-center justify-center rounded-full bg-[radial-gradient(circle,#2a2140,#140f27)]">
               <div className="orbit" />
-              <p className="display text-[4.75rem] leading-none! font-bold text-gold">{lifePath}</p>
-              <p className="mt-1 text-[0.8125rem] text-dim">{tNumbers("lifePath")}</p>
+              <p className="display text-[4.75rem] leading-none! font-bold text-gold">{bhagyank}</p>
+              <p className="mt-1 text-[0.8125rem] text-dim">{tNumbers("bhagyank")}</p>
             </div>
             <div className="relative min-w-0 flex-[1_1_15rem]">
-              <h2 className="display text-3xl font-semibold">{lifePathMeaning.title}</h2>
-              <p className="mt-1.5 text-sm text-gold">{lifePathMeaning.keywords}</p>
-              <p className="mt-3 text-mist">{lifePathMeaning.about}</p>
-              {lifePathLink && (
+              <h2 className="display text-3xl font-semibold">{bhagyankMeaning.title}</h2>
+              <p className="mt-1.5 text-sm text-gold">{bhagyankMeaning.keywords}</p>
+              <p className="mt-3 text-mist">{bhagyankMeaning.about}</p>
+              {bhagyankLink && (
                 <a
-                  href={lifePathLink.href}
-                  aria-label={`${lifePathLink.label}: ${tNumbers("lifePath")}`}
+                  href={bhagyankLink.href}
+                  aria-label={`${bhagyankLink.label}: ${tNumbers("bhagyank")}`}
                   className="link mt-1.5 inline-flex min-h-11 items-center font-semibold"
                 >
-                  {lifePathLink.label}
+                  {bhagyankLink.label}
                 </a>
               )}
             </div>
           </div>
           <div className="glass p-6 md:p-8">
-            <h2 className="display text-xl font-semibold">{t("howGot", { value: lifePath })}</h2>
+            <h2 className="display text-xl font-semibold">{t("howGot", { value: bhagyank })}</h2>
             <ol className="working mt-4.5 flex flex-col gap-3">
               {working.map((line, i) => (
                 <li

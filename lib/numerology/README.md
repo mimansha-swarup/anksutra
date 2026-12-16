@@ -7,13 +7,13 @@ Numerologists disagree on many details. These are the choices AnkSutra makes; `/
 ## Reduction
 
 - Digits are added repeatedly until one digit is left.
-- 11, 22 and 33 are master numbers. They are kept for Life Path, Name, Soul Urge and Personality.
+- 11, 22 and 33 are master numbers. They are kept for Name, Soul Urge and Personality.
 - Moolank, Bhagyank and Personal Year are always 1–9.
 - 44 and above are not master numbers.
 
 ## Dates
 
-- Life Path and Bhagyank add every digit of DDMMYYYY in one go. Some numerologists reduce the day, month and year separately first, which can give a different master number.
+- Bhagyank adds every digit of DDMMYYYY. The Western Life Path is the same sum but stops at 11, 22 or 33. AnkSutra follows the Indian method and doesn't show a Life Path.
 - Personal Year uses the calendar year in India (IST), changing on 1 January rather than on the birthday.
 - Birth years before 1900 and future dates are rejected.
 

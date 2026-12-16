@@ -9,7 +9,7 @@
   },
   "home": {
     "metaTitle": "Numerology calculator by date of birth and name | AnkSutra",
-    "metaDescription": "Find your Moolank, Bhagyank, Life Path and name number, and see every step of the working. Free, with no sign-up.",
+    "metaDescription": "Find your Moolank, Bhagyank and name number, and see every step of the working. Free, with no sign-up.",
     "kicker": "Free numerology calculator",
     "titleStart": "Your numbers,",
     "titleEnd": "decoded.",
@@ -24,7 +24,7 @@
     "indiaTitle": "Made for India",
     "indiaBody": "Moolank, Bhagyank and Lo Shu, Chaldean by default, in English and Hindi.",
     "shareTitle": "Share in one tap",
-    "shareBody": "Send your Life Path on WhatsApp with a link to the calculator. Your birth date stays out of it."
+    "shareBody": "Send your Bhagyank on WhatsApp with a link to the calculator. Your birth date stays out of it."
   },
   "form": {
     "title": "Decode my numbers",
@@ -61,21 +61,19 @@
     "noLetters": "Your name has no letters of this kind, so there is nothing to add.",
     "kicker": "Number profile",
     "edit": "Edit details",
-    "calculating": "Decoding your Life Path",
+    "calculating": "Decoding your Bhagyank",
     "skip": "Skip animation",
     "howGot": "How we got {value}",
     "stepDate": "Birth date",
     "stepAdd": "Add every digit",
     "stepAgain": "Add again",
-    "stepDone": "Your Life Path",
-    "stepMaster": "Master number, we stop",
+    "stepDone": "Your Bhagyank",
     "tabsLabel": "Profile sections",
     "tabCore": "Core numbers",
     "tabLoShu": "Lo Shu grid",
     "tabShare": "Share card"
   },
   "numbers": {
-    "lifePath": "Life Path",
     "moolank": "Moolank",
     "bhagyank": "Bhagyank",
     "nameNumber": "Name number",
@@ -120,15 +118,15 @@
   "share": {
     "title": "Share your card",
     "intro": "Pick a colour. The card shows only your first name.",
-    "cardTitle": "{name}'s Life Path",
+    "cardTitle": "{name}'s Bhagyank",
     "findYours": "Find yours at {host}",
     "colour": "Card colour",
     "gold": "Gold",
     "rose": "Rose",
     "teal": "Teal",
     "whatsapp": "Share on WhatsApp",
-    "whatsappNote": "Sends your Life Path as a message with a link to the calculator, not your profile.",
-    "message": "My Life Path is {value}: {title}. Find yours:",
+    "whatsappNote": "Sends your Bhagyank as a message with a link to the calculator, not your profile.",
+    "message": "My Bhagyank is {value}: {title}. Find yours:",
     "copy": "Copy calculator link",
     "copied": "Link copied",
     "copyFailed": "Couldn't copy. The link is {url}"
@@ -209,12 +207,12 @@
   },
   "meaningPage": {
     "family": {
-      "life-path-number": "Life Path Number {number}",
+      "bhagyank": "Bhagyank {number}",
       "moolank": "Moolank {number}",
       "name-number": "Name Number {number}"
     },
     "familyShort": {
-      "life-path-number": "Life Path {number}",
+      "bhagyank": "Bhagyank {number}",
       "moolank": "Moolank {number}",
       "name-number": "Name number {number}"
     },
@@ -235,8 +233,7 @@
     "dateWorking": "How a birth date gives {number}",
     "dateExample": "Take {date}. Add every digit, and keep adding until one digit is left, or 11, 22 or 33.",
     "totals": "{count, plural, one {The first total has to be {totals}.} other {The first total can be {totals}.}}",
-    "share": "{percent}% of birth dates from {from} to {to} give Life Path {number}.",
-    "bhagyank": "Bhagyank always goes to one digit, so with Life Path {number} your Bhagyank is {digit}.",
+    "share": "{percent}% of birth dates from {from} to {to} give Bhagyank {number}.",
     "dayWorking": "Which birthdays give {number}",
     "dayExample": "Moolank uses only the day of the month. If you were born on any of these days, in any month or year, it is {number}.",
     "nameWorking": "Names that add up to {number}",
@@ -247,7 +244,7 @@
     "cta": "Open the calculator",
     "sameNumber": "More about {number}",
     "otherNumbers": {
-      "life-path-number": "Other Life Path numbers",
+      "bhagyank": "Other Bhagyank numbers",
       "moolank": "Other Moolank numbers",
       "name-number": "Other name numbers"
     },

@@ -15,7 +15,7 @@ const page = z.strictObject({
 const meaning = z.strictObject({
   luckyDays: z.array(z.string().min(1)).min(1),
   luckyColours: z.array(z.string().min(1)).min(1),
-  pages: z.strictObject({ "life-path-number": page, moolank: page.optional(), "name-number": page }),
+  pages: z.strictObject({ bhagyank: page.optional(), moolank: page.optional(), "name-number": page }),
 });
 
 const pages = allMeaningPaths().map((path) => ({
@@ -28,8 +28,8 @@ describe("meaning pages", () => {
     meaning.parse(content);
   });
 
-  test("there are 33 in English: 12 Life Path, 9 Moolank and 12 name numbers", () => {
-    expect(pages.filter((p) => p.locale === "en")).toHaveLength(33);
+  test("there are 30 in English: 9 Bhagyank, 9 Moolank and 12 name numbers", () => {
+    expect(pages.filter((p) => p.locale === "en")).toHaveLength(30);
   });
 
   test("no sentence or question is reused between pages", () => {
@@ -49,7 +49,7 @@ describe("meaning pages", () => {
   test("links exist only for pages that do", () => {
     expect(meaningHref("en", "moolank", 5)).toBe("/en/moolank/5");
     expect(meaningHref("en", "moolank", 11)).toBeUndefined();
-    expect(meaningHref("en", "life-path-number", 10)).toBeUndefined();
+    expect(meaningHref("en", "bhagyank", 11)).toBeUndefined();
     expect(meaningHref("hi", "moolank", 5)).toBeUndefined();
   });
 });

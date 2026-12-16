@@ -1,4 +1,4 @@
-import { bhagyank, lifePath, moolank, parseBirthDate, personalYear, type DateError } from "./date";
+import { bhagyank, moolank, parseBirthDate, personalYear, type DateError } from "./date";
 import { loShuGrid, type LoShuGrid } from "./lo-shu";
 import { nameNumber, parseName, personality, soulUrge, type NameError } from "./name";
 import type { CalendarDate, NumberResult, NumerologySystem } from "./types";
@@ -16,7 +16,6 @@ export type Profile = {
   birthDate: CalendarDate;
   system: NumerologySystem;
   year: number;
-  lifePath: NumberResult;
   bhagyank: NumberResult;
   moolank: NumberResult;
   /** Null only in the rare case that a name has no letters of that kind. */
@@ -57,7 +56,6 @@ export function buildProfile({ name, birthDate, system, today }: ProfileInput): 
       birthDate: date,
       system,
       year: today.year,
-      lifePath: lifePath(date),
       bhagyank: bhagyank(date),
       moolank: moolank(date),
       nameNumber: nameNumber(letters, system),

@@ -1,26 +1,26 @@
-import { lifePath, nameNumber, reduceNumber, type CalendarDate, type NumberResult } from "./numerology";
+import { bhagyank, nameNumber, reduceNumber, type CalendarDate, type NumberResult } from "./numerology";
 
 /** Facts worked out by the calculator's own engine, so the meaning pages can't disagree with it. */
 
 export const FACTS_FIRST_YEAR = 1950;
 export const FACTS_LAST_YEAR = 2025;
 
-export type LifePathFacts = {
+export type BhagyankFacts = {
   /** Share of all dates from 1950 to 2025, in percent. */
   percent: number;
-  /** The first totals that lead here, smallest first, e.g. 11, 29, 38 and 47 for Life Path 11. */
+  /** The first totals that lead here, smallest first, e.g. 11, 20, 29, 38 and 47 for Bhagyank 2. */
   totals: number[];
 };
 
-let lifePathTable: Map<number, LifePathFacts> | undefined;
+let bhagyankTable: Map<number, BhagyankFacts> | undefined;
 
-function buildLifePathTable(): Map<number, LifePathFacts> {
+function buildBhagyankTable(): Map<number, BhagyankFacts> {
   const found = new Map<number, { dates: number; totals: Set<number> }>();
   const end = Date.UTC(FACTS_LAST_YEAR, 11, 31);
   let dates = 0;
   for (let time = Date.UTC(FACTS_FIRST_YEAR, 0, 1); time <= end; time += 86_400_000) {
     const date = new Date(time);
-    const { value, compound } = lifePath({
+    const { value, compound } = bhagyank({
       year: date.getUTCFullYear(),
       month: date.getUTCMonth() + 1,
       day: date.getUTCDate(),
@@ -39,10 +39,10 @@ function buildLifePathTable(): Map<number, LifePathFacts> {
   );
 }
 
-export function lifePathFacts(value: number): LifePathFacts {
-  lifePathTable ??= buildLifePathTable();
-  const facts = lifePathTable.get(value);
-  if (!facts) throw new RangeError(`No date gives Life Path ${value}`);
+export function bhagyankFacts(value: number): BhagyankFacts {
+  bhagyankTable ??= buildBhagyankTable();
+  const facts = bhagyankTable.get(value);
+  if (!facts) throw new RangeError(`No date gives Bhagyank ${value}`);
   return facts;
 }
 
@@ -51,10 +51,10 @@ export function exampleBirthDate(value: number): { date: CalendarDate; result: N
   for (let offset = 0; offset < 20_000; offset++) {
     const day = new Date(Date.UTC(1990, 2, 15 + offset));
     const date = { year: day.getUTCFullYear(), month: day.getUTCMonth() + 1, day: day.getUTCDate() };
-    const result = lifePath(date);
+    const result = bhagyank(date);
     if (result.value === value) return { date, result };
   }
-  throw new RangeError(`No date gives Life Path ${value}`);
+  throw new RangeError(`No date gives Bhagyank ${value}`);
 }
 
 /** The days of the month with this Moolank, e.g. 5, 14 and 23 for Moolank 5. */

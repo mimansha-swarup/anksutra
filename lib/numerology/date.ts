@@ -49,11 +49,6 @@ export function bhagyank(date: CalendarDate): NumberResult {
   return sumAndReduce(digitStep(dateDigits(date)), { keepMasters: false });
 }
 
-/** Full date of birth, keeping 11, 22 and 33. */
-export function lifePath(date: CalendarDate): NumberResult {
-  return sumAndReduce(digitStep(dateDigits(date)), { keepMasters: true });
-}
-
 /** Day and month of birth with a calendar year, always 1–9. */
 export function personalYear({ day, month }: CalendarDate, year: number): NumberResult {
   return sumAndReduce(digitStep(dateDigits({ day, month, year })), { keepMasters: false });

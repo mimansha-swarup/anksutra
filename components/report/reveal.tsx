@@ -15,7 +15,7 @@ const HOLD_MS = 1200;
 const at = (ms: number) => ({ "--at": `${ms}ms` }) as CSSProperties;
 
 /**
- * Covers the profile while the Life Path is worked out line by line, then fades away.
+ * Covers the profile while the Bhagyank is worked out line by line, then fades away.
  * It is all CSS (see .reveal in globals.css). The same working is in the profile below,
  * so screen readers only get the link to skip it.
  */

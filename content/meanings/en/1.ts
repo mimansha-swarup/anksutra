@@ -11,24 +11,24 @@ export const meaning1: NumberMeaning<1> = {
     "Orange"
   ],
   pages: {
-    "life-path-number": {
-      description: "Life Path 1 is called the Leader and linked with the Sun. See what it is said to mean, which birth dates give it and how to work it out.",
-      intro: "Life Path 1 is the number of the person who goes first. Numerologists link it with the Sun, the one body everything else circles, and read it as a life spent learning to stand alone, start things and own the result. The theme isn't being in charge for its own sake. It is the slow move from waiting for permission to not needing it.",
+    bhagyank: {
+      description: "Bhagyank 1 is called the Leader and linked with the Sun. See what it is said to mean, which birth dates give it and how to work it out.",
+      intro: "Bhagyank 1 is the number of the person who goes first. Numerologists link it with the Sun, the one body everything else circles, and read it as a life spent learning to stand alone, start things and own the result. The theme isn't being in charge for its own sake. It is the slow move from waiting for permission to not needing it.",
       strengths: "People with this number are said to be original and quick to decide. They would rather try something and be wrong than sit through another meeting about it. When a plan falls apart, they tend to be the one already sketching the next, and others often borrow their confidence.",
-      challenges: "The same drive can look like impatience. A Life Path 1 is said to find it hard to ask for help, to hear criticism as an attack, and to take over tasks that someone else was doing perfectly well. The lesson usually given is that leading also means listening.",
+      challenges: "The same drive can look like impatience. A Bhagyank 1 is said to find it hard to ask for help, to hear criticism as an attack, and to take over tasks that someone else was doing perfectly well. The lesson usually given is that leading also means listening.",
       work: "It is associated with work that has a clear owner: founding something, running a team, design, directing, or any specialist role where the final call is yours. Long chains of approval are said to wear this number down faster than long hours do.",
       faq: [
         {
-          q: "Is Life Path 1 the best number to have?",
+          q: "Is Bhagyank 1 the best number to have?",
           a: "No number ranks above another in numerology. 1 comes first in counting, which is why it is linked with beginnings, but tradition gives it as many difficulties as any other number."
         },
         {
-          q: "I have Life Path 1 but I don't feel like a leader. Why?",
-          a: "Numerology describes the Life Path as a direction, not a finished personality. Many readers would say the pull towards independence shows up gradually. It is equally fair to say the description just doesn't fit you."
+          q: "I have Bhagyank 1 but I don't feel like a leader. Why?",
+          a: "Numerology describes the Bhagyank as a direction, not a finished personality. Many readers would say the pull towards independence shows up gradually. It is equally fair to say the description just doesn't fit you."
         },
         {
-          q: "Are Life Path 1 and Bhagyank 1 the same?",
-          a: "Yes. Both add every digit of the birth date. They only differ for totals that stop at 11, 22 or 33, where the Life Path keeps the master number and Bhagyank goes on to a single digit."
+          q: "My Moolank is 1 but my Bhagyank isn't. Which one counts?",
+          a: "Both do, for different things. Moolank comes from the day alone and is read as your nature. Bhagyank adds every digit of the birth date and is read as where life leads you."
         }
       ]
     },

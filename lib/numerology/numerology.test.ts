@@ -6,7 +6,6 @@ import {
   isMasterNumber,
   isVowel,
   LETTER_VALUES,
-  lifePath,
   LO_SHU_LAYOUT,
   loShuGrid,
   moolank,
@@ -35,8 +34,7 @@ function lettersOf(name: string): string {
 }
 
 describe("golden cases from the spec", () => {
-  it("15-08-1995 sums to 38: Life Path 11, Bhagyank 2, Moolank 6", () => {
-    expect(lifePath(dob)).toMatchObject({ value: 11, compound: 38 });
+  it("15-08-1995 sums to 38: Bhagyank 2, Moolank 6", () => {
     expect(bhagyank(dob)).toMatchObject({ value: 2, compound: 38 });
     expect(moolank(dob)).toMatchObject({ value: 6, compound: 15 });
   });
@@ -84,14 +82,14 @@ describe("reduction", () => {
   });
 
   it("formats the compound number down to one digit", () => {
-    expect(formatCompound(lifePath(dob))).toBe("38/11/2");
+    expect(formatCompound(reduceNumber(38, { keepMasters: true }))).toBe("38/11/2");
     expect(formatCompound(moolank({ day: 5, month: 1, year: 2000 }))).toBe("5");
   });
 });
 
 describe("working", () => {
   it("lists every step for a kept master number and a full reduction", () => {
-    expect(totals(lifePath(dob))).toEqual([38, 11]);
+    expect(totals(reduceNumber(38, { keepMasters: true }))).toEqual([11]);
     expect(totals(bhagyank(dob))).toEqual([38, 11, 2]);
   });
 
@@ -101,7 +99,6 @@ describe("working", () => {
         const parsed = parseBirthDate(`2000-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`, today);
         if (!parsed.ok) continue;
         for (const result of [
-          lifePath(parsed.date),
           bhagyank(parsed.date),
           moolank(parsed.date),
           personalYear(parsed.date, 2026),
@@ -261,7 +258,6 @@ describe("buildProfile", () => {
       profile: {
         name: { latin: "Ram", transliterated: false },
         year: 2026,
-        lifePath: { value: 11 },
         bhagyank: { value: 2 },
         moolank: { value: 6 },
         nameNumber: { value: 7 },

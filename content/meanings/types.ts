@@ -6,7 +6,7 @@ export type SingleDigit = (typeof SINGLE_DIGITS)[number];
 export type MeaningNumber = (typeof MEANING_NUMBERS)[number];
 
 /** The kinds of page, named as they appear in the address. */
-export const FAMILIES = ["life-path-number", "moolank", "name-number"] as const;
+export const FAMILIES = ["bhagyank", "moolank", "name-number"] as const;
 export type Family = (typeof FAMILIES)[number];
 
 /**
@@ -26,7 +26,7 @@ export type PageText = {
 export type NumberMeaning<N extends MeaningNumber = MeaningNumber> = {
   luckyDays: string[];
   luckyColours: string[];
-  pages: Record<N extends SingleDigit ? Family : Exclude<Family, "moolank">, PageText>;
+  pages: Record<N extends SingleDigit ? Family : "name-number", PageText>;
 };
 
 /** Leaving out a number, or one of its pages, fails the type check. */

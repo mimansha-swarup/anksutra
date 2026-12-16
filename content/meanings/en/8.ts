@@ -12,15 +12,15 @@ export const meaning8: NumberMeaning<8> = {
     "Purple"
   ],
   pages: {
-    "life-path-number": {
-      description: "Life Path 8 is the Achiever, linked with Saturn. Read what it is said to mean, why it has a hard reputation and which totals give it.",
-      intro: "Life Path 8 has the sternest reputation of the nine, thanks to its planet. Saturn, or Shani, is the slow teacher who checks your work. Western numerology is kinder and calls 8 the number of achievement. Both describe effort that pays late and then lasts.",
-      strengths: "Stamina is the gift. A Life Path 8 is said to carry weight without announcing it, judge situations coolly, and keep going through the dull middle of things where most people stop.",
+    bhagyank: {
+      description: "Bhagyank 8 is the Achiever, linked with Saturn. Read what it is said to mean, why it has a hard reputation and which totals give it.",
+      intro: "Bhagyank 8 has the sternest reputation of the nine, thanks to its planet. Saturn, or Shani, is the slow teacher who checks your work. Western numerology is kinder and calls 8 the number of achievement. Both describe effort that pays late and then lasts.",
+      strengths: "Stamina is the gift. A Bhagyank 8 is said to carry weight without announcing it, judge situations coolly, and keep going through the dull middle of things where most people stop.",
       challenges: "The cautions are just as clear: measuring worth by results, finding it hard to rest, and expecting the world to be as strict with itself as they are. Delay is a theme, and so is resenting it.",
       work: "Management, law, engineering, property, public administration and manufacturing are the standard matches. Positions of trust are said to come later in life than in youth.",
       faq: [
         {
-          q: "Is Life Path 8 unlucky?",
+          q: "Is Bhagyank 8 unlucky?",
           a: "Its reputation comes from fear of Shani, who in the stories is strict but fair. In China the same number is considered the luckiest of all. The two traditions can't both be right, which says something about lucky numbers."
         },
         {

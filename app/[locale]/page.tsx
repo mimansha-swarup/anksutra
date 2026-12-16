@@ -68,7 +68,8 @@ export default async function HomePage({ params }: Props) {
             items={MEANING_NUMBERS.map((number) => ({
               number,
               ...meanings[number],
-              href: meaningHref(locale, "life-path-number", number),
+              // 11, 22 and 33 are only ever name numbers.
+              href: meaningHref(locale, number > 9 ? "name-number" : "bhagyank", number),
             }))}
           />
         </div>

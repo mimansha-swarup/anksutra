@@ -14,7 +14,6 @@ export {
 export {
   bhagyank,
   dateDigits,
-  lifePath,
   MIN_YEAR,
   moolank,
   parseBirthDate,

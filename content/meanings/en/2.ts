@@ -12,23 +12,23 @@ export const meaning2: NumberMeaning<2> = {
     "Light green"
   ],
   pages: {
-    "life-path-number": {
-      description: "Life Path 2 is the Peacemaker, linked with the Moon. Only one digit total leads to it, which makes it the rarest. See the meaning and working.",
-      intro: "Life Path 2 is read as a life about other people: partnership, patience and noticing what nobody said aloud. Its planet is the Moon, which shines by reflecting. It is also unusually rare, because a birth date has to total exactly 20 to land here. Totals of 11, 29, 38 and 47 all stop at the master number 11 instead.",
-      strengths: "This number is linked with tact. A Life Path 2 is said to hear the tension in a sentence, find the wording both sides can accept, and remember the detail that makes someone feel seen. They are often described as the reason a group stays a group.",
+    bhagyank: {
+      description: "Bhagyank 2 is the Peacemaker, linked with the Moon. See what it is said to mean, which birth-date totals give it and a worked example.",
+      intro: "Bhagyank 2 is read as a life about other people: partnership, patience and noticing what nobody said aloud. Its planet is the Moon, which shines by reflecting. Most of the totals that lead here, such as 29 and 38, pass through 11 first, a number many readers link with strong intuition.",
+      strengths: "This number is linked with tact. A Bhagyank 2 is said to hear the tension in a sentence, find the wording both sides can accept, and remember the detail that makes someone feel seen. They are often described as the reason a group stays a group.",
       challenges: "Keeping the peace has a cost. The usual warnings are saying yes to avoid a scene, waiting to be asked, and feeling hurt by a remark the speaker has already forgotten. Deciding alone is the skill this path is said to teach.",
       work: "Roles built on trust suit the description: counselling, mediation, teaching, nursing, human resources, editing, and being the second-in-command who makes the first look good.",
       faq: [
         {
-          q: "Why is Life Path 2 so rare?",
-          a: "Because 20 is the only total that reduces to 2 without passing through 11. Other totals that would end at 2 stop at 11, which the Life Path keeps as a master number."
+          q: "Which totals give Bhagyank 2?",
+          a: "11, 20, 29, 38 and 47. All of them except 20 pass through 11 on the way, since 1 + 1 = 2."
         },
         {
-          q: "What is the difference between Life Path 2 and Life Path 11?",
-          a: "They share a root, since 1 + 1 = 2. Numerologists describe 11 as a more intense 2, with the same sensitivity and more restlessness. Both have Bhagyank 2."
+          q: "Can a Bhagyank be 11?",
+          a: "Not in the usual Indian method, which always goes down to one digit. Western numerology stops at 11 and calls it a master number, so a Western site may show you 11 where this one shows 2."
         },
         {
-          q: "Can a Life Path 2 be a leader?",
+          q: "Can a Bhagyank 2 be a leader?",
           a: "Yes. Tradition describes a quieter style of leading, by building agreement rather than giving orders."
         }
       ]
@@ -62,8 +62,8 @@ export const meaning2: NumberMeaning<2> = {
           a: "Almost always 20. Totals such as 29, 38 and 47 pass through 11 on the way to 2, and this site stops there because 11 is a master number."
         },
         {
-          q: "My name is 2 but my Life Path is 1. Is that a clash?",
-          a: "Not in most readings. The Life Path is said to describe direction and the name how you come across, so the pair would be read as a firm will with a gentle manner."
+          q: "My name is 2 but my Bhagyank is 1. Is that a clash?",
+          a: "Not in most readings. The Bhagyank is said to describe direction and the name how you come across, so the pair would be read as a firm will with a gentle manner."
         }
       ]
     }

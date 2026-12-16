@@ -11,8 +11,8 @@ const CONTENT: Partial<Record<Locale, Meanings>> = { en };
 export const MEANING_LOCALES = routing.locales.filter((locale) => CONTENT[locale]);
 
 export function familyNumbers(family: Family): readonly MeaningNumber[] {
-  // Moolank is always a single digit.
-  return family === "moolank" ? SINGLE_DIGITS : MEANING_NUMBERS;
+  // Bhagyank and Moolank are always a single digit. Only name numbers keep 11, 22 and 33.
+  return family === "name-number" ? MEANING_NUMBERS : SINGLE_DIGITS;
 }
 
 /** The digit a master number reduces to; other numbers are unchanged. */

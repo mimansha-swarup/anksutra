@@ -12,20 +12,20 @@ export const meaning3: NumberMeaning<3> = {
     "Purple"
   ],
   pages: {
-    "life-path-number": {
-      description: "Life Path 3 is the Creator, linked with Jupiter. See what it is said to mean, the birth-date totals that give it and a worked example.",
-      intro: "Life Path 3 is the number of expression. Its planet is Jupiter, Guru in India, the teacher of the gods, so the reading joins two ideas: learning something, and then telling everyone about it. Numerologists describe a life that goes better when there is an audience, even an audience of one.",
-      strengths: "Wit, warmth and a quick grasp of ideas are the gifts usually named. A Life Path 3 is said to turn a dull story into a good one and to lift a room without trying. Optimism comes naturally, and so does beginning again.",
+    bhagyank: {
+      description: "Bhagyank 3 is the Creator, linked with Jupiter. See what it is said to mean, the birth-date totals that give it and a worked example.",
+      intro: "Bhagyank 3 is the number of expression. Its planet is Jupiter, Guru in India, the teacher of the gods, so the reading joins two ideas: learning something, and then telling everyone about it. Numerologists describe a life that goes better when there is an audience, even an audience of one.",
+      strengths: "Wit, warmth and a quick grasp of ideas are the gifts usually named. A Bhagyank 3 is said to turn a dull story into a good one and to lift a room without trying. Optimism comes naturally, and so does beginning again.",
       challenges: "The shadow is scatter. Ten projects begun and two finished is the classic complaint, followed by exaggeration, and by joking at the moment someone needed a serious answer.",
       work: "Writing, teaching, acting, advertising, law and public speaking are the traditional fits. The common thread is words, and some freedom in how to use them.",
       faq: [
         {
-          q: "Is Life Path 3 only for artists?",
+          q: "Is Bhagyank 3 only for artists?",
           a: "No. Creativity here is read broadly. A teacher who explains fractions well, or an engineer who writes clear documents, would count."
         },
         {
           q: "What does a total of 12, 21, 30, 39 or 48 mean?",
-          a: "Those are the totals that reduce to 3. Some readers add a layer for each, but in the basic method they are all Life Path 3."
+          a: "Those are the totals that reduce to 3. Some readers add a layer for each, but in the basic method they are all Bhagyank 3."
         },
         {
           q: "Which number is most unlike 3?",

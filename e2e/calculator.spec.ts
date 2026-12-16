@@ -33,7 +33,7 @@ test("calculates a report from the form", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ram");
   await expect(reveal(page)).toBeVisible();
   await expect(reveal(page)).toBeHidden({ timeout: 10_000 });
-  await expect(lastStep(page)).toContainText("11");
+  await expect(lastStep(page)).toContainText("2");
   await page.getByRole("tab", { name: "Lo Shu grid" }).click();
   await expect(page.getByRole("list", { name: "Missing:" }).getByRole("listitem")).toHaveText(["3", "4", "7"]);
   await expect(page.getByRole("cell").nth(4)).toContainText("5: appears 2 times");
@@ -155,7 +155,7 @@ test("sharing never includes the surname, birth date or report link", async ({ p
   await page.goto("/en/report?n=Aarav+Sharma&d=1995-08-15#profile");
   await page.getByRole("tab", { name: "Share card" }).click();
   const card = page.locator(".story");
-  await expect(card).toContainText("Aarav's Life Path");
+  await expect(card).toContainText("Aarav's Bhagyank");
   await expect(card).not.toContainText("Sharma");
   await page.getByRole("button", { name: "Teal" }).click();
   await expect(card).toHaveAttribute("data-theme", "teal");
@@ -163,7 +163,7 @@ test("sharing never includes the surname, birth date or report link", async ({ p
   const href = await page.getByRole("link", { name: "Share on WhatsApp" }).getAttribute("href");
   const message = new URL(href!).searchParams.get("text");
   const home = new URL("/en", page.url()).href;
-  expect(message).toBe(`My Life Path is 11: The Intuitive. Find yours: ${home}`);
+  expect(message).toBe(`My Bhagyank is 2: The Peacemaker. Find yours: ${home}`);
 
   await page.getByRole("button", { name: "Copy calculator link" }).click();
   await expect(page.getByText("Link copied")).toBeVisible();
@@ -216,6 +216,6 @@ test.describe("with reduced motion", () => {
   test("the profile appears at once", async ({ page }) => {
     await page.goto(REPORT);
     await expect(reveal(page)).toBeHidden({ timeout: 300 });
-    await expect(lastStep(page)).toContainText("11");
+    await expect(lastStep(page)).toContainText("2");
   });
 });

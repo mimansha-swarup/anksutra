@@ -12,10 +12,10 @@ export const meaning9: NumberMeaning<9> = {
     "Pink"
   ],
   pages: {
-    "life-path-number": {
-      description: "Life Path 9 is the Warrior in India and the humanitarian in the West. See what it is said to mean and which birth dates give it.",
-      intro: "Two traditions meet at Life Path 9. Indian numerology gives it to Mangal, Mars, and sees a warrior. Western books see a humanitarian, the last single digit, finishing what the others began. The shared idea is courage spent on something larger than oneself.",
-      strengths: "Generosity and nerve are the gifts usually named. A Life Path 9 is said to step in when others look away, to forgive big things, and to inspire people mostly by going ahead and doing it.",
+    bhagyank: {
+      description: "Bhagyank 9 is the Warrior in India and the humanitarian in the West. See what it is said to mean and which birth dates give it.",
+      intro: "Two traditions meet at Bhagyank 9. Indian numerology gives it to Mangal, Mars, and sees a warrior. Western books see a humanitarian, the last single digit, finishing what the others began. The shared idea is courage spent on something larger than oneself.",
+      strengths: "Generosity and nerve are the gifts usually named. A Bhagyank 9 is said to step in when others look away, to forgive big things, and to inspire people mostly by going ahead and doing it.",
       challenges: "Heat is the caution. Quick anger, quickly over, is the standard description, along with fighting battles nobody asked for and finding endings painful even when they are due.",
       work: "Defence, sport, surgery, social causes, emergency services and the arts are the typical matches. A goal that matters is said to count for more than comfort.",
       faq: [
@@ -24,11 +24,11 @@ export const meaning9: NumberMeaning<9> = {
           a: "Any multiple of 9 has digits that reduce to 9, and adding 9 to a number never changes its reduced digit. Try it: 5 + 9 = 14, and 1 + 4 = 5. This is why 9 is said to contain every other number."
         },
         {
-          q: "Is Life Path 9 a warrior or a humanitarian?",
+          q: "Is Bhagyank 9 a warrior or a humanitarian?",
           a: "It depends on the tradition. The two fit together better than they first seem, since both are about acting for others at some cost."
         },
         {
-          q: "Which totals give Life Path 9?",
+          q: "Which totals give Bhagyank 9?",
           a: "9, 18, 27, 36 and 45."
         }
       ]

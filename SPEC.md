@@ -11,6 +11,7 @@ These override the text below where they differ.
 3. **`robots.txt` does not block `/report`.** A crawler has to fetch the page to see `noindex`. `/api/` is blocked except `/api/og/`, so link previews work.
 4. **API route handlers are written by Mimansha**, with Claude coaching and reviewing. Everything else is built by Claude.
 5. **The JavaScript budget for SEO pages is 160 KB gzip, not 70 KB.** An empty page in this setup is already about 144 KB. Review it against the Lighthouse score after the first deploy.
+6. **Life Path is removed; Bhagyank is the main number.** They are the same sum, but Bhagyank always goes down to 1–9. Showing both confused people. `/life-path-number/[n]` became `/bhagyank/[n]` with 9 pages. 11, 22 and 33 are kept only for name numbers, Soul Urge and Personality.
 
 ## Goals and scope
 
@@ -59,7 +60,7 @@ Phase 1 has about 10 interactive routes and roughly 500 generated SEO pages per 
 | --- | --- | --- | --- |
 | `/` | Home: hero calculator (name + DOB), links to meanings | SSG | 1 |
 | `/report?n=&d=&s=` | Full number profile with step-by-step working | SSR (dynamic params), `noindex` | — |
-| `/life-path-number/[n]` | Meaning of Life Path / Bhagyank 1–9, 11, 22, 33 | SSG | 12 |
+| `/bhagyank/[n]` | Meaning of Bhagyank 1–9 | SSG | 9 |
 | `/moolank/[n]` | Meaning of Moolank 1–9 | SSG | 9 |
 | `/name-number/[n]` | Meaning of name / destiny number | SSG | 12 |
 | `/compatibility/[a]-and-[b]` | Number pair compatibility | SSG | 78 |
@@ -81,12 +82,12 @@ Phase 1 has about 10 interactive routes and roughly 500 generated SEO pages per 
 
 All maths lives in one pure, framework-free module (`lib/numerology/`) that runs on server and client and is 100% unit-tested. Every function returns the result **and** its steps, so the UI can animate the working.
 
-**Reduction:** add digits repeatedly until one digit remains. Keep master numbers 11, 22, 33 for Life Path and name numbers; always reduce to 1–9 for Moolank and Bhagyank (Indian convention). Return the compound number too (e.g. 38/11/2).
+**Reduction:** add digits repeatedly until one digit remains. Keep master numbers 11, 22, 33 for name numbers; always reduce to 1–9 for Moolank and Bhagyank (Indian convention). Return the compound number too (e.g. 38/11/2).
 
 | Number | Input | Rule |
 | --- | --- | --- |
 | Moolank (Psychic) | Day of birth | reduce(day) to 1–9 |
-| Bhagyank / Life Path | Full DOB | sum all digits of DDMMYYYY, reduce; Bhagyank to 1–9, Life Path keeps masters |
+| Bhagyank | Full DOB | sum all digits of DDMMYYYY, reduce to 1–9 |
 | Name / Destiny | Full name | sum letter values, reduce |
 | Soul Urge | Vowels A E I O U | sum vowel values, reduce (Y treated as consonant) |
 | Personality | Consonants | sum consonant values, reduce |
@@ -111,11 +112,11 @@ All maths lives in one pure, framework-free module (`lib/numerology/`) that runs
 
 **Golden test cases (Vitest):**
 
-- DOB 15-08-1995 → digit sum 38 → Life Path 11 (master), Bhagyank 2, Moolank 6.
+- DOB 15-08-1995 → digit sum 38 → 11 → Bhagyank 2, Moolank 6.
 - Personal Year for that DOB in 2026 → 1+5+0+8+2+0+2+6 = 24 → 6.
 - Name "RAM" → Chaldean 2+1+4 = 7; Pythagorean 9+1+4 = 14 → 5.
 - Name with spaces, lowercase, dots ("r. am") gives the same result as "RAM".
-- 29 → 11 is kept as master for Life Path; 29 → 2 for Moolank.
+- 29 → 11 is kept as master for a name number; 29 → 2 for Moolank.
 
 Conventions vary between numerologists. Record each choice in `lib/numerology/README.md` and show it on `/about-numerology`.
 
@@ -136,7 +137,7 @@ type NumberMeaning = {
   luckyDays: string[];
   luckyColours: string[];
   compatibleWith: number[];
-  body: Record<"lifePath" | "moolank" | "nameNumber" | "personalYear", string>; // markdown per context
+  body: Record<"bhagyank" | "moolank" | "nameNumber" | "personalYear", string>; // markdown per context
   faq: { q: string; a: string }[]; // feeds FAQPage JSON-LD
 };
 
@@ -157,7 +158,7 @@ The core loop is: enter name + DOB → watch the working → see the profile →
 
 - **Calculator form:** two fields (full name, DOB), system toggle (Chaldean default), works without JavaScript (form posts to `/report`), then enhances. Native date input on mobile.
 - **Step-by-step working:** each digit sum animates in sequence (15-08-1995 → 38 → 11). Respects `prefers-reduced-motion` by showing all steps at once. A "Skip" button jumps to the result.
-- **Profile page:** a card per number (Life Path, Bhagyank, Moolank, Name, Soul Urge, Personality, Personal Year), each linking to its SEO meaning page. Lo Shu grid rendered as an accessible 3×3 table with missing numbers highlighted.
+- **Profile page:** a card per number (Bhagyank, Moolank, Name, Soul Urge, Personality, Personal Year), each linking to its SEO meaning page. Lo Shu grid rendered as an accessible 3×3 table with missing numbers highlighted.
 - **Share cards:** 1080×1920 (Instagram story) and 1200×630 (OG/WhatsApp) images from `/api/og`, showing first name, the main number and 3 keywords. Native Web Share API on mobile, with download and copy-link fallbacks. The shared link opens a "Calculate yours" landing, not the sharer's personal report.
 - **Compatibility checker:** two name + DOB pairs give a score and friendship / love / work breakdown, with its own share card ("Aarav & Riya: 82%").
 - **Name spelling explorer:** add up to 4 spellings and compare their numbers side by side.
@@ -183,7 +184,7 @@ Every indexable page is static or ISR HTML served from Cloudflare's edge cache; 
 | --- | --- |
 | Home / calculator | numerology calculator by date of birth, name numerology calculator |
 | `/moolank/[n]` | moolank 5, moolank 5 ki visheshta |
-| `/life-path-number/[n]` | life path number 7 meaning, bhagyank 3 |
+| `/bhagyank/[n]` | bhagyank 3, destiny number 3 meaning |
 | `/compatibility/[a]-and-[b]` | moolank 3 and 6 compatibility |
 | `/lo-shu-grid` | lo shu grid calculator |
 | `/lucky-number-today` | today lucky number |
@@ -234,7 +235,7 @@ app/
   [locale]/
     page.tsx                      # home + calculator
     report/page.tsx               # SSR profile (noindex)
-    life-path-number/[n]/page.tsx
+    bhagyank/[n]/page.tsx
     moolank/[n]/page.tsx
     name-number/[n]/page.tsx
     personal-year/[n]/page.tsx

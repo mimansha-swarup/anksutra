@@ -24,7 +24,7 @@ import {
   exampleNames,
   FACTS_FIRST_YEAR,
   FACTS_LAST_YEAR,
-  lifePathFacts,
+  bhagyankFacts,
   moolankDays,
 } from "@/lib/number-facts";
 import { absoluteUrl } from "@/lib/site";
@@ -178,8 +178,8 @@ export async function MeaningPage({ family, ...props }: MeaningPageProps & { fam
           </h2>
           <ul className="mt-4 flex flex-wrap gap-2.5">
             {FAMILIES.filter((other) => other !== family).map((other) => {
-              // A master number has no Moolank page, so this goes to the digit it reduces to.
-              const target = other === "moolank" ? singleDigit(number) : number;
+              // Only name numbers have pages for 11, 22 and 33, so the rest go to the digit they reduce to.
+              const target = other === "name-number" ? number : singleDigit(number);
               return (
                 <li key={other}>
                   <a href={meaningHref(locale, other, target)} className="seg">
@@ -268,8 +268,7 @@ async function Working({ locale, family, number }: WorkingProps) {
   }
 
   const { date, result } = exampleBirthDate(number);
-  const { percent, totals } = lifePathFacts(number);
-  const digit = singleDigit(number);
+  const { percent, totals } = bhagyankFacts(number);
   const list = new Intl.ListFormat(`${locale}-IN`, { type: "disjunction" });
   return (
     <section>
@@ -289,8 +288,7 @@ async function Working({ locale, family, number }: WorkingProps) {
           from: String(FACTS_FIRST_YEAR),
           to: String(FACTS_LAST_YEAR),
           number,
-        })}{" "}
-        {digit !== number && t("bhagyank", { number, digit })}
+        })}
       </p>
     </section>
   );

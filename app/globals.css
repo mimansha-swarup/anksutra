@@ -271,7 +271,7 @@
   }
 
   /*
-   * The Life Path reveal. It covers a profile that is already on the page, and runs on CSS
+   * The Bhagyank reveal. It covers a profile that is already on the page, and runs on CSS
    * alone, so it can't leave someone stuck if JavaScript is slow or missing.
    * Each part's start time is set in components/report/reveal.tsx.
    */

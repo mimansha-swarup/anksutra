@@ -11,10 +11,10 @@ export const meaning5: NumberMeaning<5> = {
     "Light grey"
   ],
   pages: {
-    "life-path-number": {
-      description: "Life Path 5 is the Explorer, linked with Mercury. Read what it is said to mean, which totals give it and a worked birth-date example.",
-      intro: "Life Path 5 sits in the middle of the nine, and numerologists read it as a crossroads: movement, change and curiosity in every direction. Its planet is Mercury, the messenger. The story told about this path is of someone who learns by going, and who would rather have an interesting year than a tidy one.",
-      strengths: "Adaptability leads the list. A Life Path 5 is said to make friends in a queue, pick up enough of a language to get into trouble, and stay calm when plans change because they had half expected it.",
+    bhagyank: {
+      description: "Bhagyank 5 is the Explorer, linked with Mercury. Read what it is said to mean, which totals give it and a worked birth-date example.",
+      intro: "Bhagyank 5 sits in the middle of the nine, and numerologists read it as a crossroads: movement, change and curiosity in every direction. Its planet is Mercury, the messenger. The story told about this path is of someone who learns by going, and who would rather have an interesting year than a tidy one.",
+      strengths: "Adaptability leads the list. A Bhagyank 5 is said to make friends in a queue, pick up enough of a language to get into trouble, and stay calm when plans change because they had half expected it.",
       challenges: "Freedom can turn into flight. The usual cautions are boredom mistaken for a bad situation, promises made in one mood and met in another, and a long trail of unfinished courses.",
       work: "Travel, sales, journalism, marketing, aviation, trading and languages are the typical matches. Variety is said to matter more than title.",
       faq: [
@@ -23,7 +23,7 @@ export const meaning5: NumberMeaning<5> = {
           a: "It sits at the centre of 1 to 9, and at the centre of the Lo Shu square, next to all the others. Tradition takes that as a sign of easy company."
         },
         {
-          q: "Does Life Path 5 mean I will travel a lot?",
+          q: "Does Bhagyank 5 mean I will travel a lot?",
           a: "Not literally. Readers take travel as a symbol of variety, which could be new ideas, jobs or friends in a single city."
         },
         {

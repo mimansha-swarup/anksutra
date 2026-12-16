@@ -12,20 +12,20 @@ export const meaning6: NumberMeaning<6> = {
     "White"
   ],
   pages: {
-    "life-path-number": {
-      description: "Life Path 6 is the Nurturer, linked with Venus. See what it is said to mean, its birth-date totals and how it compares with 33.",
-      intro: "Life Path 6 is the number of home, in the widest sense: family, neighbours, the table everyone ends up around. Its planet is Venus, so love and beauty belong here as much as duty does. Numerologists describe a life measured by who was looked after.",
-      strengths: "Care and good taste are the two threads. A Life Path 6 is said to remember birthdays, mend quarrels, and quietly improve any room they spend time in. People bring them problems because something usually gets done.",
+    bhagyank: {
+      description: "Bhagyank 6 is the Nurturer, linked with Venus. See what it is said to mean, the birth-date totals that give it and a worked example.",
+      intro: "Bhagyank 6 is the number of home, in the widest sense: family, neighbours, the table everyone ends up around. Its planet is Venus, so love and beauty belong here as much as duty does. Numerologists describe a life measured by who was looked after.",
+      strengths: "Care and good taste are the two threads. A Bhagyank 6 is said to remember birthdays, mend quarrels, and quietly improve any room they spend time in. People bring them problems because something usually gets done.",
       challenges: "Helping can become managing. The cautions are giving advice nobody asked for, keeping a silent tally of favours, and feeling unappreciated while refusing to say so.",
       work: "Teaching, medicine, food, interiors, fashion, social work and hospitality are the common matches, as is any role where standards and kindness have to meet.",
       faq: [
         {
-          q: "Does Life Path 6 mean I should have a family?",
+          q: "Does Bhagyank 6 mean I should have a family?",
           a: "No. The number is read as a liking for responsibility and care, which people express through friends, students, animals, a community or their work."
         },
         {
-          q: "Which totals lead to Life Path 6?",
-          a: "6, 15, 24 and 42. A total of 33 also reduces to 6 but is kept as a master number."
+          q: "Which totals lead to Bhagyank 6?",
+          a: "6, 15, 24, 33 and 42. Western numerology stops at 33 and calls it a master number; a Bhagyank carries on to 6."
         },
         {
           q: "What does Venus add to the meaning?",
