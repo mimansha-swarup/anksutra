@@ -8,7 +8,8 @@ async function fillAndSubmit(page: Page, name: string, birthDate: string) {
   await page.getByRole("button", { name: "Show my numbers" }).click();
 }
 
-const token = (page: Page) => page.locator(".working-token").last();
+const reveal = (page: Page) => page.locator(".reveal");
+const lastStep = (page: Page) => page.locator(".working li").last();
 
 test("sends / to the language the browser asks for", async ({ browser }) => {
   for (const [locale, path] of [["hi-IN", "/hi"], ["en-IN", "/en"], ["ta-IN", "/en"]]) {
@@ -30,21 +31,37 @@ test("calculates a report from the form", async ({ page }) => {
   await fillAndSubmit(page, "Ram", "1995-08-15");
   await expect(page).toHaveURL(REPORT);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ram");
-  await expect(token(page)).toHaveCSS("opacity", "1");
-  await expect(token(page)).toHaveText("11");
-  await expect(page.getByText("Missing: 3, 4, 7")).toBeVisible();
+  await expect(reveal(page)).toBeVisible();
+  await expect(reveal(page)).toBeHidden({ timeout: 10_000 });
+  await expect(lastStep(page)).toContainText("11");
+  await page.getByRole("tab", { name: "Lo Shu grid" }).click();
+  await expect(page.getByRole("list", { name: "Missing:" }).getByRole("listitem")).toHaveText(["3", "4", "7"]);
+  await expect(page.getByRole("cell").nth(4)).toContainText("5: appears 2 times");
   expect(problems).toEqual([]);
 });
 
-test("fills the Lo Shu square while the date is typed", async ({ page }) => {
+const preview = (page: Page) => page.locator("form dd");
+
+test("previews three numbers while the form is filled in", async ({ page }) => {
   await page.goto("/en");
-  const five = page.getByRole("cell").nth(4);
-  await expect(page.getByText("its digits will fill this square")).toBeVisible();
+  await page.getByLabel("Full name").fill("Aarav Sharma");
+  await expect(preview(page)).toHaveCount(0);
   await page.getByLabel("Date of birth").fill("1995-08-15");
-  await expect(five).toContainText("5: appears 2 times");
+  await expect(preview(page)).toHaveText(["6", "2", "9"]);
+  await page.getByText("Pythagorean", { exact: true }).click();
+  await expect(preview(page)).toHaveText(["6", "2", "4"]);
 });
 
-test("fills the square when the date was entered before JavaScript loaded", async ({ page }) => {
+test("opens one number's meaning at a time", async ({ page }) => {
+  await page.goto("/en");
+  await page.getByRole("button", { name: /Seeker/ }).click();
+  await expect(page.getByRole("heading", { name: "The Seeker" })).toBeInViewport();
+  await page.getByRole("button", { name: /Master Builder/ }).click();
+  await expect(page.getByRole("heading", { name: "The Master Builder" })).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "The Seeker" })).toBeHidden();
+});
+
+test("previews the numbers when the details were entered before JavaScript loaded", async ({ page }) => {
   let release = () => {};
   const held = new Promise<void>((resolve) => (release = resolve));
   await page.route("**/_next/static/chunks/*.js", async (route) => {
@@ -52,9 +69,10 @@ test("fills the square when the date was entered before JavaScript loaded", asyn
     await route.continue();
   });
   await page.goto("/en", { waitUntil: "commit" });
+  await page.getByLabel("Full name").fill("Aarav Sharma");
   await page.getByLabel("Date of birth").fill("1995-08-15");
   release();
-  await expect(page.getByRole("cell").nth(4)).toContainText("5: appears 2 times");
+  await expect(preview(page)).toHaveText(["6", "2", "9"]);
 });
 
 test("explains what is wrong and focuses the first problem", async ({ page }) => {
@@ -82,20 +100,62 @@ test("a bad report link shows the form with errors", async ({ page }) => {
 
 test("switching language or letter values keeps the report", async ({ page }) => {
   await page.goto(REPORT);
-  await page.getByRole("link", { name: "Switch to Pythagorean" }).click();
-  await expect(page).toHaveURL("/en/report?n=Ram&d=1995-08-15&s=pythagorean");
+  await page.getByRole("link", { name: "Pythagorean" }).click();
+  await expect(page).toHaveURL("/en/report?n=Ram&d=1995-08-15&s=pythagorean#profile");
+  await expect(reveal(page)).toBeHidden({ timeout: 300 });
   await page.getByRole("link", { name: "हिन्दी" }).click();
-  await expect(page).toHaveURL("/hi/report?n=Ram&d=1995-08-15&s=pythagorean");
+  await expect(page).toHaveURL("/hi/report?n=Ram&d=1995-08-15&s=pythagorean#profile");
+  await expect(reveal(page)).toBeHidden({ timeout: 300 });
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ram");
 });
 
-test("the working can be skipped and replayed", async ({ page }) => {
+test("the reveal can be skipped with a click or the keyboard", async ({ page }) => {
   await page.goto("/en/report?n=Ram&d=1999-09-29");
-  await page.getByRole("button", { name: "Skip" }).click();
-  await expect(token(page)).toHaveCSS("opacity", "1", { timeout: 300 });
-  await page.getByRole("button", { name: "Replay" }).click();
-  await expect(page.getByRole("button", { name: "Skip" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Replay" })).toBeVisible();
+  await page.getByRole("link", { name: "Skip animation" }).click();
+  await expect(reveal(page)).toBeHidden({ timeout: 300 });
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+
+  await page.goto("/en/report?n=Sita&d=1999-09-29");
+  await page.getByRole("link", { name: "Skip animation" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(reveal(page)).toBeHidden({ timeout: 300 });
+  await expect(page.getByRole("link", { name: "Chaldean" })).toBeFocused();
+});
+
+test("the skip link is on screen on a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/hi/report?n=Ram&d=1999-09-29");
+  await expect(page.locator('.reveal a[href="#profile"]')).toBeInViewport({ ratio: 1 });
+});
+
+test("the tabs work with the arrow keys", async ({ page }) => {
+  await page.goto(`${REPORT}#profile`);
+  await page.getByRole("tab", { name: "Core numbers" }).click();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Lo Shu grid" })).toBeFocused();
+  await expect(page.getByRole("tabpanel", { name: "Lo Shu grid" })).toBeVisible();
+  await page.keyboard.press("End");
+  await expect(page.getByRole("tabpanel", { name: "Share card" })).toBeVisible();
+});
+
+test("sharing never includes the surname, birth date or report link", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/en/report?n=Aarav+Sharma&d=1995-08-15#profile");
+  await page.getByRole("tab", { name: "Share card" }).click();
+  const card = page.locator(".story");
+  await expect(card).toContainText("Aarav's Life Path");
+  await expect(card).not.toContainText("Sharma");
+  await page.getByRole("button", { name: "Teal" }).click();
+  await expect(card).toHaveAttribute("data-theme", "teal");
+
+  const href = await page.getByRole("link", { name: "Share on WhatsApp" }).getAttribute("href");
+  const message = new URL(href!).searchParams.get("text");
+  const home = new URL("/en", page.url()).href;
+  expect(message).toBe(`My Life Path is 11: The Intuitive. Find yours: ${home}`);
+
+  await page.getByRole("button", { name: "Copy calculator link" }).click();
+  await expect(page.getByText("Link copied")).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(home);
 });
 
 test("report responses protect personal data", async ({ request }) => {
@@ -125,21 +185,24 @@ test("nothing scrolls sideways on a narrow phone", async ({ page }) => {
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the form and the full working still work", async ({ page }) => {
+  test("the form, the reveal and the whole profile still work", async ({ page }) => {
     await page.goto("/en");
+    await expect(page.getByRole("heading", { name: "The Seeker" })).toBeVisible();
     await fillAndSubmit(page, "Ram", "1995-08-15");
     await expect(page).toHaveURL(REPORT);
-    await expect(token(page)).toHaveCSS("opacity", "1");
-    await expect(page.getByRole("button", { name: "Skip" })).toBeHidden();
+    await expect(reveal(page)).toBeHidden({ timeout: 10_000 });
+    await expect(page.getByRole("heading", { name: "Your Lo Shu grid" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Share your card" })).toBeVisible();
+    await expect(page.getByRole("tab")).toHaveCount(0);
   });
 });
 
 test.describe("with reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-  test("the working appears at once, with no controls", async ({ page }) => {
-    await page.goto(REPORT, { waitUntil: "commit" });
-    await expect(token(page)).toHaveCSS("opacity", "1", { timeout: 500 });
-    await expect(page.locator(".working-control")).toBeHidden();
+  test("the profile appears at once", async ({ page }) => {
+    await page.goto(REPORT);
+    await expect(reveal(page)).toBeHidden({ timeout: 300 });
+    await expect(lastStep(page)).toContainText("11");
   });
 });

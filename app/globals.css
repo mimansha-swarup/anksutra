@@ -1,18 +1,35 @@
 @import "tailwindcss";
 
-@theme {
-  /* Neel (indigo dye) with haldi (turmeric) as the only accent. */
-  --color-neel: #1c1e5c;
-  --color-neel-deep: #14154a;
-  --color-neel-raised: #282b76;
-  --color-neel-line: #5d61b8;
-  --color-haldi: #f7b733;
-  --color-chalk: #f5f3ff;
-  --color-mist: #bfc1f0;
-  --color-alert: #ffb9ad;
+/* Small phones, where the whole reveal has to fit on screen, with its skip link. */
+@custom-variant short (@media (max-height: 50rem));
 
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari",
-    "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+@theme {
+  --color-night: #0b0817;
+  --color-band: #120d24;
+  --color-band-line: #241d40;
+  --color-field: #100c20;
+  --color-field-line: #3a3160;
+  --color-tile: #16112a;
+  --color-tile-line: #2e2650;
+  --color-raised: #2a2140;
+  --color-gold: #f2b544;
+  --color-gold-bright: #ffd27a;
+  --color-gold-ink: #1a1206;
+  --color-ivory: #f4f1ea;
+  --color-mist: #c9c2db;
+  --color-dim: #b3abc9;
+  --color-faint: #9c94b4;
+  --color-alert: #ffb4a8;
+
+  /*
+   * --font-devanagari is only set on Hindi pages. Don't name "Noto Sans Devanagari" here: it would
+   * match the bundled font and make English pages download it.
+   */
+  --font-sans: var(--font-inter), var(--font-devanagari, "Kohinoor Devanagari"), "Nirmala UI", system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-devanagari, "Kohinoor Devanagari"), "Nirmala UI",
+    system-ui, sans-serif;
+
+  --animate-rise: rise 0.6s ease both;
 }
 
 @layer base {
@@ -21,43 +38,265 @@
   }
 
   body {
-    background: var(--color-neel);
-    color: var(--color-chalk);
+    background: var(--color-night);
+    color: var(--color-ivory);
     font-family: var(--font-sans);
     line-height: 1.6;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-haldi);
+    outline: 3px solid var(--color-gold);
     outline-offset: 3px;
   }
 }
 
-/* Outside any layer, so these win over the line heights in Tailwind's text-* classes. */
-h1,
-h2,
-h3 {
-  line-height: 1.15;
-  text-wrap: balance;
+@layer components {
+  .wrap {
+    position: relative;
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .kicker {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  /* Letter spacing pulls Devanagari's joined top line apart, and its marks need more height. */
+  :lang(hi) :is(.display, .kicker) {
+    letter-spacing: 0;
+  }
+
+  .glass {
+    background: #1a1530cc;
+    border: 1px solid #362c60;
+    border-radius: 1.375rem;
+    box-shadow: 0 20px 60px #0006;
+  }
+  /* Blurring what's behind is slow on cheaper phones, and barely visible there. */
+  @media (min-width: 48rem) {
+    .glass {
+      backdrop-filter: blur(10px);
+    }
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    width: 100%;
+    min-height: 3.625rem;
+    padding-inline: 1.25rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, var(--color-gold-bright), var(--color-gold) 55%, #e39a2d);
+    color: var(--color-gold-ink);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 30px #f2b5443d;
+    transition: transform 0.15s;
+  }
+  .cta:hover {
+    transform: translateY(-2px);
+  }
+
+  .seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.25rem 1rem;
+    border: 1px solid var(--color-field-line);
+    border-radius: 0.75rem;
+    color: var(--color-dim);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+  .seg:hover {
+    border-color: var(--color-gold);
+  }
+  .seg:is([aria-current="true"], :has(:checked)) {
+    border-color: var(--color-gold);
+    background: var(--color-raised);
+    color: var(--color-ivory);
+    font-weight: 600;
+  }
+  .seg:has(:focus-visible) {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image:
+      radial-gradient(1px 1px at 23px 41px, #fff, transparent),
+      radial-gradient(1px 1px at 141px 97px, #cfc6ff, transparent),
+      radial-gradient(1.5px 1.5px at 201px 173px, #fff, transparent),
+      radial-gradient(1px 1px at 77px 211px, #ffe6b0, transparent),
+      radial-gradient(1px 1px at 263px 23px, #fff, transparent);
+    background-size: 290px 260px;
+    animation: twinkle 6s ease-in-out infinite alternate;
+  }
+
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #6b4bd233, transparent 65%);
+    pointer-events: none;
+  }
+
+  /* A dashed ring with one dot travelling round it. */
+  .orbit {
+    position: absolute;
+    inset: -18px;
+    border: 1px dashed #f2b54455;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: spin 18s linear infinite;
+  }
+  .orbit::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    box-shadow: 0 0 14px var(--color-gold);
+  }
+  .orbit-outer {
+    inset: -44px;
+    opacity: 0.6;
+    animation-duration: 28s;
+    animation-direction: reverse;
+  }
+
+  .story {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    width: 13.75rem;
+    height: 24.375rem;
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+    text-align: center;
+    background: radial-gradient(circle at 50% 35%, var(--story-glow), #140f27 70%);
+    color: var(--story-color);
+  }
+  .story[data-theme="gold"] {
+    --story-glow: #3b2a12;
+    --story-color: #f2b544;
+  }
+  .story[data-theme="rose"] {
+    --story-glow: #4a1c2e;
+    --story-color: #f59bb0;
+  }
+  .story[data-theme="teal"] {
+    --story-glow: #0e3b3a;
+    --story-color: #6fe0d2;
+  }
+
+  /*
+   * The Life Path reveal. It covers a profile that is already on the page, and runs on CSS
+   * alone, so it can't leave someone stuck if JavaScript is slow or missing.
+   * Each part's start time is set in components/report/reveal.tsx.
+   */
+  .reveal {
+    animation: reveal-out 0.5s ease var(--at) both;
+  }
+  .reveal-step {
+    animation: reveal-step 0.5s ease var(--at) both;
+  }
+  .reveal-wait {
+    animation: reveal-out 0.2s ease var(--at) both;
+  }
+  .reveal-number {
+    animation: pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) var(--at) both;
+  }
 }
-/* Devanagari has marks above and below the letters, so it needs more room. */
-:lang(hi) :is(h1, h2, h3) {
-  line-height: 1.4;
+
+/* Outside any layer, so it wins over the line heights in Tailwind's text-* classes. */
+:lang(hi) :is(h1, h2, h3).display,
+:lang(hi) :is(h1, h2, h3) .display {
+  line-height: 1.35;
 }
 
 /*
- * The working is always in the HTML. These rules show it straight away when it
- * shouldn't animate, overriding the inline styles the animation starts from.
+ * "Skip animation" is a link to #profile, and any link to a part of the page skips it too, as
+ * does tabbing into the profile. Switching language or letter values links to #profile, so the
+ * reveal doesn't play again.
  */
+html:has(:target) .reveal,
+html:has(#profile :focus-visible) .reveal {
+  display: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.25;
+  }
+}
+@keyframes reveal-step {
+  from {
+    opacity: 0.12;
+    transform: translateY(10px);
+  }
+}
+@keyframes reveal-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .working-token {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .working-control {
-    display: none !important;
-  }
-  .lo-shu-cell {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
     transition: none !important;
+  }
+  .reveal {
+    display: none;
   }
 }

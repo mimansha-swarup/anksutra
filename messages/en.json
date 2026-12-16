@@ -1,27 +1,42 @@
 {
   "site": {
-    "name": "AnkSutra",
     "language": "Language",
     "skipToContent": "Skip to content",
-    "entertainment": "For entertainment and self-reflection. Numerology has no scientific basis."
+    "home": "AnkSutra home",
+    "navLabel": "Main",
+    "meanings": "Meanings",
+    "entertainment": "For entertainment and self-reflection, not advice."
   },
   "home": {
     "metaTitle": "Numerology calculator by date of birth and name | AnkSutra",
     "metaDescription": "Find your Moolank, Bhagyank, Life Path and name number, and see every step of the working. Free, with no sign-up.",
-    "title": "Numerology calculator by date of birth and name",
-    "intro": "Enter your name and birth date to find your Moolank, Bhagyank and name number, with every step of the sum shown."
+    "kicker": "Free numerology calculator",
+    "titleStart": "Your numbers,",
+    "titleEnd": "decoded.",
+    "intro": "Find your Moolank, Bhagyank, name number and Lo Shu grid from your name and birth date, and watch every step of the maths.",
+    "chipSystems": "Chaldean + Pythagorean",
+    "chipLanguages": "English · हिन्दी",
+    "chipNoSignup": "No sign-up",
+    "exploreTitle": "Explore the numbers",
+    "exploreIntro": "Tap a number to see what it is said to mean.",
+    "workingTitle": "See the working",
+    "workingBody": "Every sum is shown step by step, so you know exactly where your number comes from.",
+    "indiaTitle": "Made for India",
+    "indiaBody": "Moolank, Bhagyank and Lo Shu, Chaldean by default, in English and Hindi.",
+    "shareTitle": "Share in one tap",
+    "shareBody": "Send your Life Path on WhatsApp with a link to the calculator. Your birth date stays out of it."
   },
   "form": {
-    "name": "Full name",
-    "nameHint": "English or Hindi letters",
+    "title": "Decode my numbers",
+    "name": "Full name (as you use it)",
+    "namePlaceholder": "e.g. Aarav Sharma",
     "birthDate": "Date of birth",
-    "system": "Letter values",
+    "system": "System",
     "chaldean": "Chaldean",
-    "chaldeanHint": "Common in India",
     "pythagorean": "Pythagorean",
-    "pythagoreanHint": "Common in the West",
     "submit": "Show my numbers",
     "readAs": "We'll read this as",
+    "previewName": "Name no.",
     "privacy": "We don't store your details, but the report link contains them. Share it with care."
   },
   "errors": {
@@ -37,44 +52,140 @@
       "future": "Enter a date that isn't in the future."
     }
   },
-  "grid": {
-    "title": "Lo Shu grid",
-    "waiting": "Enter a birth date and its digits will fill this square.",
-    "filled": "The digits of your birth date, plus your Moolank and Bhagyank.",
-    "missingList": "Missing: {digits}",
-    "noneMissing": "No digits are missing.",
-    "cell": "{digit}: {count, plural, =0 {missing} one {appears once} other {appears # times}}"
-  },
   "report": {
     "metaTitle": "Your number profile | AnkSutra",
-    "born": "Born on {date}",
     "readAs": "We read your name as {name}.",
     "changeSpelling": "Change the spelling",
     "errorTitle": "Check your details",
-    "fromBirthDate": "From your birth date",
-    "fromName": "From your name",
-    "switchTo": {
-      "chaldean": "Switch to Chaldean",
-      "pythagorean": "Switch to Pythagorean"
-    },
-    "usingSystem": {
-      "chaldean": "Using Chaldean letter values.",
-      "pythagorean": "Using Pythagorean letter values."
-    },
     "master": "{value} is a master number, so it isn't reduced further.",
     "noLetters": "Your name has no letters of this kind, so there is nothing to add.",
-    "skip": "Skip",
-    "replay": "Replay",
-    "changeDetails": "Change the details"
+    "kicker": "Number profile",
+    "edit": "Edit details",
+    "calculating": "Decoding your Life Path",
+    "skip": "Skip animation",
+    "howGot": "How we got {value}",
+    "stepDate": "Birth date",
+    "stepAdd": "Add every digit",
+    "stepAgain": "Add again",
+    "stepDone": "Your Life Path",
+    "stepMaster": "Master number, we stop",
+    "tabsLabel": "Profile sections",
+    "tabCore": "Core numbers",
+    "tabLoShu": "Lo Shu grid",
+    "tabShare": "Share card"
   },
   "numbers": {
-    "lifePath": { "title": "Life Path", "about": "Every digit of your birth date, added together." },
-    "bhagyank": { "title": "Bhagyank", "about": "The same sum as Life Path, always taken down to one digit." },
-    "moolank": { "title": "Moolank", "about": "The day of the month you were born." },
-    "personalYear": { "title": "Personal Year {year}", "about": "Your birth day and month, with this year." },
-    "nameNumber": { "title": "Name number", "about": "Every letter of your name." },
-    "soulUrge": { "title": "Soul Urge", "about": "The vowels in your name." },
-    "personality": { "title": "Personality", "about": "The consonants in your name, including Y." }
+    "lifePath": "Life Path",
+    "moolank": "Moolank",
+    "bhagyank": "Bhagyank",
+    "nameNumber": "Name number",
+    "soulUrge": "Soul Urge",
+    "personality": "Personality",
+    "personalYear": "Personal Year {year}",
+    "from": {
+      "moolank": "from birth day",
+      "bhagyank": "from full date, 1 to 9",
+      "nameNumber": "all letters",
+      "soulUrge": "vowels",
+      "personality": "consonants, with Y"
+    }
+  },
+  "grid": {
+    "title": "Your Lo Shu grid",
+    "body": "Built from your birth-date digits plus your Moolank and Bhagyank. Repeated numbers are said to be strong; empty squares are the energies you are said to lack.",
+    "missing": "Missing:",
+    "noneMissing": "No digits are missing.",
+    "cell": "{digit}: {count, plural, =0 {missing} one {appears once} other {appears # times}}"
+  },
+  "share": {
+    "title": "Share your card",
+    "intro": "Pick a colour. The card shows only your first name.",
+    "cardTitle": "{name}'s Life Path",
+    "findYours": "Find yours at {host}",
+    "colour": "Card colour",
+    "gold": "Gold",
+    "rose": "Rose",
+    "teal": "Teal",
+    "whatsapp": "Share on WhatsApp",
+    "whatsappNote": "Sends your Life Path as a message with a link to the calculator, not your profile.",
+    "message": "My Life Path is {value}: {title}. Find yours:",
+    "copy": "Copy calculator link",
+    "copied": "Link copied",
+    "copyFailed": "Couldn't copy. The link is {url}"
+  },
+  "meanings": {
+    "1": {
+      "title": "The Leader",
+      "planet": "Sun",
+      "keywords": "Driven · Original · Bold",
+      "about": "Linked with ambition, independence and the urge to go first."
+    },
+    "2": {
+      "title": "The Peacemaker",
+      "planet": "Moon",
+      "keywords": "Gentle · Intuitive · Diplomatic",
+      "about": "Linked with partnership, patience and reading the room."
+    },
+    "3": {
+      "title": "The Creator",
+      "planet": "Jupiter",
+      "keywords": "Expressive · Wise · Optimistic",
+      "about": "Linked with creativity, learning and an easy way with words."
+    },
+    "4": {
+      "title": "The Builder",
+      "planet": "Rahu",
+      "keywords": "Practical · Unconventional · Steady",
+      "about": "Linked with hard work, systems and doing things differently."
+    },
+    "5": {
+      "title": "The Explorer",
+      "planet": "Mercury",
+      "keywords": "Curious · Quick · Restless",
+      "about": "Linked with travel, communication and a love of variety."
+    },
+    "6": {
+      "title": "The Nurturer",
+      "planet": "Venus",
+      "keywords": "Warm · Artistic · Responsible",
+      "about": "Linked with home, beauty and looking after others."
+    },
+    "7": {
+      "title": "The Seeker",
+      "planet": "Ketu",
+      "keywords": "Reflective · Spiritual · Private",
+      "about": "Linked with research, solitude and asking deeper questions."
+    },
+    "8": {
+      "title": "The Achiever",
+      "planet": "Saturn",
+      "keywords": "Disciplined · Patient · Ambitious",
+      "about": "Linked with long effort, money matters and slow, solid success."
+    },
+    "9": {
+      "title": "The Warrior",
+      "planet": "Mars",
+      "keywords": "Brave · Generous · Intense",
+      "about": "Linked with courage, energy and fighting for a cause."
+    },
+    "11": {
+      "title": "The Intuitive",
+      "planet": "Master number",
+      "keywords": "Perceptive · Idealistic · Sensitive",
+      "about": "A master number linked with insight, inspiration and reading people quickly."
+    },
+    "22": {
+      "title": "The Master Builder",
+      "planet": "Master number",
+      "keywords": "Visionary · Grounded · Capable",
+      "about": "A master number linked with turning big ideas into real things."
+    },
+    "33": {
+      "title": "The Master Teacher",
+      "planet": "Master number",
+      "keywords": "Compassionate · Devoted · Wise",
+      "about": "A master number linked with service, care and guidance."
+    }
   },
   "notFound": {
     "title": "This page doesn't exist",

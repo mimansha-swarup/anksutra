@@ -21,7 +21,7 @@ npm run start      # run the built Worker locally
 
 ```sh
 npm test           # engine tests; fails below 100% coverage
-npm run test:e2e   # browser tests, using your installed Chrome
+npm run test:e2e   # browser tests, using your installed Chrome (set E2E_PORT if 4173 is busy)
 npm run lint
 npm run typecheck
 ```

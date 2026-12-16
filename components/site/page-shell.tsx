@@ -2,8 +2,12 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { routing, type Locale } from "@/i18n/routing";
+import { todayInIndia } from "@/lib/today";
 
-const LANGUAGE_NAMES: Record<Locale, string> = { en: "English", hi: "हिन्दी" };
+const LANGUAGES: Record<Locale, { name: string; short: string }> = {
+  en: { name: "English", short: "EN" },
+  hi: { name: "हिन्दी", short: "हिं" },
+};
 
 type Props = {
   locale: Locale;
@@ -15,19 +19,35 @@ type Props = {
 export async function PageShell({ locale, path, children }: Props) {
   const t = await getTranslations({ locale, namespace: "site" });
   return (
-    <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8">
+    <div className="relative flex min-h-dvh flex-col overflow-x-clip">
+      <div className="stars" />
+      <div className="glow -top-65 -right-50 size-180" />
       <a
         href="#main"
-        className="sr-only rounded-md bg-haldi px-4 py-2 font-semibold text-neel-deep focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+        className="sr-only rounded-md bg-gold px-4 py-2 font-semibold text-gold-ink focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-30"
       >
         {t("skipToContent")}
       </a>
-      <header className="flex items-center justify-between gap-4 py-5">
-        <Link href={`/${locale}`} className="text-xl font-bold">
-          {t("name")}
+      {/* Above the Life Path reveal, so the language can still be changed while it plays. */}
+      <header className="wrap z-20 flex items-center justify-between gap-4 py-5.5">
+        <Link href={`/${locale}`} aria-label={t("home")} className="flex min-h-11 items-center">
+          <span className="flex items-baseline gap-2.5">
+            <span className="display text-2xl font-bold">
+              Ank<span className="text-gold">Sutra</span>
+            </span>
+            <span lang="hi" className="text-sm text-dim">
+              अंकसूत्र
+            </span>
+          </span>
         </Link>
+        <nav aria-label={t("navLabel")} className="hidden text-[0.9375rem] md:block">
+          {/* The design's other links come back as their pages are built. */}
+          <a href={`/${locale}#numbers`} className="inline-flex min-h-11 items-center text-mist hover:text-gold-bright">
+            {t("meanings")}
+          </a>
+        </nav>
         <nav aria-label={t("language")}>
-          <ul className="flex gap-1">
+          <ul className="flex rounded-full border border-field-line bg-field p-1">
             {routing.locales.map((code) => (
               <li key={code}>
                 {/* A plain link: the whole document changes language, including <html lang>. */}
@@ -35,20 +55,25 @@ export async function PageShell({ locale, path, children }: Props) {
                   href={`/${code}${path}`}
                   lang={code}
                   hrefLang={code}
+                  aria-label={LANGUAGES[code].name}
                   aria-current={code === locale ? "true" : undefined}
-                  className="inline-flex min-h-11 items-center rounded-md px-3 text-mist hover:text-chalk aria-[current]:font-semibold aria-[current]:text-chalk aria-[current]:underline aria-[current]:decoration-haldi aria-[current]:decoration-2 aria-[current]:underline-offset-8"
+                  className="flex h-9 min-w-11 items-center justify-center rounded-full px-3.5 text-sm font-semibold text-mist hover:text-ivory aria-[current]:bg-gold aria-[current]:text-gold-ink"
                 >
-                  {LANGUAGE_NAMES[code]}
+                  {LANGUAGES[code].short}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
       </header>
-      <main id="main" className="flex-1 py-8 sm:py-12">
+      <main id="main" className="flex-1">
         {children}
       </main>
-      <footer className="border-t border-neel-raised py-6 text-sm text-mist">{t("entertainment")}</footer>
+      <footer className="relative border-t border-band-line">
+        <p className="wrap pt-7 pb-9 text-sm text-faint">
+          © {todayInIndia().year} AnkSutra · {t("entertainment")}
+        </p>
+      </footer>
     </div>
   );
 }
