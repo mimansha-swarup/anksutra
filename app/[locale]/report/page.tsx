@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { headers } from "next/headers";
 import { Calculator } from "@/components/calculator/calculator";
 import { getCalculatorLabels } from "@/components/calculator/labels";
-import { LoShuSquare } from "@/components/report/lo-shu-square";
+import { LoShuPanel } from "@/components/report/lo-shu-panel";
 import { NumberCard } from "@/components/report/number-card";
 import { Reveal, type WorkingLine } from "@/components/report/reveal";
 import { Tabs } from "@/components/report/tabs";
@@ -94,7 +94,6 @@ export default async function ReportPage({ params, searchParams }: Props) {
 
   const { profile } = outcome;
   const tNumbers = await getTranslations({ locale, namespace: "numbers" });
-  const tGrid = await getTranslations({ locale, namespace: "grid" });
   const tShare = await getTranslations({ locale, namespace: "share" });
   const meanings = await getMeanings(locale);
   const tPage = await getTranslations({ locale, namespace: "meaningPage" });
@@ -147,41 +146,6 @@ export default async function ReportPage({ params, searchParams }: Props) {
         />
       </ul>
     </>
-  );
-
-  const loShu = (
-    <div className="glass flex flex-col items-center gap-7 p-6 md:flex-row md:gap-9 md:p-9">
-      <div className="w-75 max-w-full flex-none">
-        <LoShuSquare
-          grid={profile.loShu}
-          caption={tGrid("title")}
-          describeCell={(digit, count) => tGrid("cell", { digit, count })}
-        />
-      </div>
-      <div className="min-w-0">
-        <h2 className="display text-[1.625rem] font-semibold">{tGrid("title")}</h2>
-        <p className="mt-3 text-mist">{tGrid("body")}</p>
-        {profile.loShu.missing.length ? (
-          <div className="mt-4.5 flex flex-wrap items-center gap-2.5">
-            <p id="missing" className="text-sm text-dim">
-              {tGrid("missing")}
-            </p>
-            <ul aria-labelledby="missing" className="flex flex-wrap gap-2.5">
-              {profile.loShu.missing.map((digit) => (
-                <li
-                  key={digit}
-                  className="display flex size-11 items-center justify-center rounded-xl border border-dashed border-gold text-xl font-bold text-gold"
-                >
-                  {digit}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          <p className="mt-4.5">{tGrid("noneMissing")}</p>
-        )}
-      </div>
-    </div>
   );
 
   const share = (
@@ -292,7 +256,7 @@ export default async function ReportPage({ params, searchParams }: Props) {
             label={t("tabsLabel")}
             tabs={[
               { id: "core", label: t("tabCore"), panel: coreNumbers },
-              { id: "lo-shu", label: t("tabLoShu"), panel: loShu },
+              { id: "lo-shu", label: t("tabLoShu"), panel: <LoShuPanel locale={locale} grid={profile.loShu} /> },
               { id: "share", label: t("tabShare"), panel: share },
             ]}
           />

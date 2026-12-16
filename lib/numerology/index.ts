@@ -22,7 +22,16 @@ export {
   type DateError,
   type ParsedDate,
 } from "./date";
-export { LO_SHU_LAYOUT, loShuGrid, type LoShuCell, type LoShuGrid } from "./lo-shu";
+export {
+  LO_SHU_LAYOUT,
+  LO_SHU_PLANES,
+  loShuGrid,
+  loShuPlanes,
+  type LoShuCell,
+  type LoShuGrid,
+  type LoShuPlane,
+  type LoShuPlaneId,
+} from "./lo-shu";
 export {
   buildProfile,
   parseSystem,

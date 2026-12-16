@@ -95,7 +95,27 @@
     "body": "Built from your birth-date digits plus your Moolank and Bhagyank. Repeated numbers are said to be strong; empty squares are the energies you are said to lack.",
     "missing": "Missing:",
     "noneMissing": "No digits are missing.",
-    "cell": "{digit}: {count, plural, =0 {missing} one {appears once} other {appears # times}}"
+    "cell": "{digit}: {count, plural, =0 {missing} one {appears once} other {appears # times}}",
+    "completePlanes": "{count, plural, one {Complete plane: {planes}.} other {Complete planes: {planes}.}}",
+    "noCompletePlanes": "None of your planes is complete, which is common.",
+    "planesTitle": "Your eight planes",
+    "planesIntro": "Each row, column and diagonal of the square is a plane of three numbers. A plane with all three is read as a strength, and an empty one as something to grow into.",
+    "status": {
+      "complete": "Complete",
+      "partial": "{count} of 3",
+      "empty": "Empty"
+    },
+    "planePartial": "You have {present}. {missingCount, plural, one {{missing} is missing} other {{missing} are missing}}, so this plane is read as partly active.",
+    "presentTitle": "Numbers you have",
+    "presentIntro": "How often a number appears changes its reading. A single 2 isn't read the same way as 22 or 222.",
+    "missingTitle": "Numbers you're missing",
+    "missingIntro": "Most grids have gaps. A missing number is read as something that takes more practice, not as a fault, and nothing needs buying to fix it.",
+    "count": "{count, plural, =0 {Not in your grid} one {Appears once} =2 {Appears twice} other {Appears # times}}",
+    "compare": "Compare every reading of {digit}",
+    "noDigit": "No {digit}",
+    "orMore": "{digits} or more",
+    "yours": "Yours",
+    "yogPartial": "You have {present}. {missingCount, plural, one {{missing} is missing} other {{missing} are missing}}, so this line isn't counted. Most grids don't have it."
   },
   "share": {
     "title": "Share your card",

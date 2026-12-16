@@ -24,3 +24,40 @@ export function loShuGrid(date: CalendarDate): LoShuGrid {
     missing: [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((digit) => count(digit) === 0),
   };
 }
+
+/** The eight lines of three in the square, in the order they are read. */
+export const LO_SHU_PLANES = {
+  mental: [4, 9, 2],
+  emotional: [3, 5, 7],
+  practical: [8, 1, 6],
+  thought: [4, 3, 8],
+  will: [9, 5, 1],
+  action: [2, 7, 6],
+  golden: [4, 5, 6],
+  silver: [2, 5, 8],
+} as const;
+
+export type LoShuPlaneId = keyof typeof LO_SHU_PLANES;
+
+export type LoShuPlane = {
+  id: LoShuPlaneId;
+  digits: readonly number[];
+  present: number[];
+  missing: number[];
+  status: "complete" | "partial" | "empty";
+};
+
+export function loShuPlanes(grid: LoShuGrid): LoShuPlane[] {
+  return (Object.keys(LO_SHU_PLANES) as LoShuPlaneId[]).map((id) => {
+    const digits: readonly number[] = LO_SHU_PLANES[id];
+    const missing = digits.filter((digit) => grid.missing.includes(digit));
+    const present = digits.filter((digit) => !grid.missing.includes(digit));
+    return {
+      id,
+      digits,
+      present,
+      missing,
+      status: !missing.length ? "complete" : !present.length ? "empty" : "partial",
+    };
+  });
+}

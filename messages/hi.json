@@ -95,7 +95,27 @@
     "body": "जन्मतिथि के अंकों, मूलांक और भाग्यांक से बना। दोहराए गए अंक मज़बूत माने जाते हैं; खाली खाने कमी दिखाते हैं।",
     "missing": "अनुपस्थित:",
     "noneMissing": "कोई अंक अनुपस्थित नहीं है।",
-    "cell": "{digit}: {count, plural, =0 {अनुपस्थित} other {# बार}}"
+    "cell": "{digit}: {count, plural, =0 {अनुपस्थित} other {# बार}}",
+    "completePlanes": "{count, plural, one {पूरा तल: {planes}।} other {पूरे तल: {planes}।}}",
+    "noCompletePlanes": "आपका कोई तल पूरा नहीं है, और यह आम बात है।",
+    "planesTitle": "आपके आठ तल",
+    "planesIntro": "वर्ग की हर पंक्ति, स्तंभ और विकर्ण तीन अंकों का एक तल है। तीनों अंक हों तो उसे ताकत माना जाता है, और खाली तल को सीखने की जगह।",
+    "status": {
+      "complete": "पूरा",
+      "partial": "3 में से {count}",
+      "empty": "खाली"
+    },
+    "planePartial": "आपके पास {present} {missingCount, plural, one {हैं} other {है}}। {missing} अनुपस्थित {missingCount, plural, one {है} other {हैं}}, इसलिए इस तल को आंशिक रूप से सक्रिय माना जाता है।",
+    "presentTitle": "जो अंक आपके पास हैं",
+    "presentIntro": "अंक कितनी बार आता है, इससे उसका अर्थ बदलता है। अकेले 2 का अर्थ 22 या 222 जैसा नहीं होता।",
+    "missingTitle": "जो अंक अनुपस्थित हैं",
+    "missingIntro": "ज़्यादातर ग्रिड में खाली खाने होते हैं। अनुपस्थित अंक को कमी नहीं, बल्कि अभ्यास की जगह माना जाता है, और इसके लिए कुछ खरीदने की ज़रूरत नहीं।",
+    "count": "{count, plural, =0 {आपके ग्रिड में नहीं} other {# बार}}",
+    "compare": "{digit} के सभी अर्थ देखें",
+    "noDigit": "{digit} नहीं",
+    "orMore": "{digits} या ज़्यादा",
+    "yours": "आपका",
+    "yogPartial": "आपके पास {present} {missingCount, plural, one {हैं} other {है}}। {missing} अनुपस्थित {missingCount, plural, one {है} other {हैं}}, इसलिए यह रेखा नहीं गिनी जाती। ज़्यादातर ग्रिड में यह नहीं होती।"
   },
   "share": {
     "title": "अपना कार्ड शेयर करें",
