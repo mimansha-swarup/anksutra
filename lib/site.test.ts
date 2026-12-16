@@ -8,8 +8,8 @@ const load = async (siteUrl?: string) => {
 
 afterEach(() => vi.unstubAllEnvs());
 
-test("uses the planned domain unless SITE_URL is set", async () => {
-  expect((await load()).absoluteUrl("/en")).toBe("https://anksutra.com/en");
+test("uses the live address unless SITE_URL is set", async () => {
+  expect((await load()).absoluteUrl("/en")).toBe("https://anksutra.mimanshaswarup.workers.dev/en");
   expect((await load("https://example.in/")).absoluteUrl("/en")).toBe("https://example.in/en");
 });
 

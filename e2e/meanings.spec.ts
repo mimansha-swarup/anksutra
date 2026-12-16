@@ -67,7 +67,7 @@ test("home and the report link to the meanings", async ({ page }) => {
   await page.getByText("Intuitive", { exact: true }).click();
   await expect(page.getByRole("link", { name: "Full meaning: The Intuitive" })).toHaveAttribute("href", "/en/name-number/11");
 
-  await page.goto("/en/report?n=Ram&d=1995-08-15#profile");
+  await page.goto("/en/report#n=Ram&d=1995-08-15&seen=1");
   for (const [name, href] of [
     ["Moolank", "/en/moolank/6"],
     ["Bhagyank", "/en/bhagyank/2"],

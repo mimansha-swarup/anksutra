@@ -31,9 +31,9 @@ test("the year turns over at midnight in India", async ({ page }) => {
 });
 
 test("the profile links to the Personal Year, in both languages", async ({ page }) => {
-  await page.goto("/en/report?n=Ram&d=1995-08-15#profile");
+  await page.goto("/en/report#n=Ram&d=1995-08-15&seen=1");
   await expect(page.getByRole("link", { name: /Full meaning: Personal Year/ })).toHaveAttribute("href", /^\/en\/personal-year\/\d$/);
-  await page.goto("/hi/report?n=Ram&d=1995-08-15#profile");
+  await page.goto("/hi/report#n=Ram&d=1995-08-15&seen=1");
   const href = await page.getByRole("link", { name: /नौ साल का चक्र: व्यक्तिगत वर्ष/ }).getAttribute("href");
   expect(href).toMatch(/^\/hi\/personal-year#year-\d$/);
   await page.goto(href!);

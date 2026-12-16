@@ -1,18 +1,15 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import vinext from "vinext";
-import { cloudflare } from "@cloudflare/vite-plugin";
-import { workersCacheCdnAdapter } from "@vinext/cloudflare/cache/workers-cache-cdn-adapter";
 
-export default defineConfig({
-  plugins: [
-    vinext({
-      cache: { cdn: workersCacheCdnAdapter() },
-    }),
-    cloudflare({
-      viteEnvironment: {
-        name: "rsc",
-        childEnvironments: ["ssr"],
-      },
-    }),
-  ],
-});
+/** The live site uses public/index.html to pick a language. The dev server doesn't show that file at "/". */
+const openInEnglish: Plugin = {
+  name: "open-in-english",
+  configureServer(server) {
+    server.middlewares.use((request, response, next) => {
+      if (request.url !== "/") return next();
+      response.writeHead(302, { Location: "/en" }).end();
+    });
+  },
+};
+
+export default defineConfig({ plugins: [openInEnglish, vinext()] });

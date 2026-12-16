@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnkSutra</title>
+    <script>
+      // Hindi if the browser lists it before English, otherwise English.
+      var first = (navigator.languages || [navigator.language]).find(function (code) {
+        return /^(en|hi)\b/i.test(code);
+      });
+      location.replace(/^hi/i.test(first || "") ? "/hi" : "/en");
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/en" /></noscript>
+    <style>
+      body { background: #0b0817; color: #f4f1ea; font-family: system-ui, sans-serif; padding: 2rem; }
+      a { color: #f2b544; margin-right: 1rem; }
+    </style>
+  </head>
+  <body>
+    <a href="/en">English</a>
+    <a href="/hi" lang="hi">हिन्दी</a>
+  </body>
+</html>

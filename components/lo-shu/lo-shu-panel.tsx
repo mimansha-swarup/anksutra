@@ -1,17 +1,17 @@
-import { getTranslations } from "next-intl/server";
-import { getLoShuContent, READING_KEYS, readingKey, type DigitContent } from "@/content/lo-shu";
+import { useTranslations } from "next-intl";
+// Not from the index, which would bring the text in every language into the browser.
+import { READING_KEYS, readingKey, type DigitContent, type LoShuContent } from "@/content/lo-shu/types";
 import type { Locale } from "@/i18n/routing";
 import { loShuPlanes, type LoShuGrid } from "@/lib/numerology";
 import { LoShuSquare } from "./lo-shu-square";
 import { PlaneMark } from "./plane-mark";
 
-type Digit = keyof ReturnType<typeof getLoShuContent>["digits"];
-type Props = { locale: Locale; grid: LoShuGrid };
+type Digit = keyof LoShuContent["digits"];
+type Props = { locale: Locale; grid: LoShuGrid; content: LoShuContent };
 
 /** The square, its eight planes, and what each digit means by how often it appears. */
-export async function LoShuPanel({ locale, grid }: Props) {
-  const t = await getTranslations({ locale, namespace: "grid" });
-  const content = getLoShuContent(locale);
+export function LoShuPanel({ locale, grid, content }: Props) {
+  const t = useTranslations("grid");
   const planes = loShuPlanes(grid);
   const list = new Intl.ListFormat(`${locale}-IN`, { type: "conjunction" });
   const join = (digits: readonly number[]) => list.format(digits.map(String));

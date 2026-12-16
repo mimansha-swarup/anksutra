@@ -1,7 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 
-const REPORT = "/en/report?n=Ram&d=1995-08-15&s=chaldean";
+const REPORT = "/en/report#n=Ram&d=1995-08-15&s=chaldean";
+const SEEN = `${REPORT}&seen=1`;
 
 async function fillAndSubmit(page: Page, name: string, birthDate: string) {
   await page.getByLabel("Full name").fill(name);
@@ -17,7 +18,7 @@ test("sends / to the language the browser asks for", async ({ browser }) => {
     const context = await browser.newContext({ locale });
     const page = await context.newPage();
     await page.goto("/");
-    expect(new URL(page.url()).pathname).toBe(path);
+    await expect(page).toHaveURL(path);
     await expect(page.locator("html")).toHaveAttribute("lang", path.slice(1));
     await context.close();
   }
@@ -34,6 +35,8 @@ test("calculates a report from the form", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ram");
   await expect(reveal(page)).toBeVisible();
   await expect(reveal(page)).toBeHidden({ timeout: 10_000 });
+  // A reload doesn't play it again.
+  await expect(page).toHaveURL(SEEN);
   await expect(lastStep(page)).toContainText("2");
   await page.getByRole("tab", { name: "Lo Shu grid" }).click();
   await expect(page.getByRole("list", { name: "Missing:" }).getByRole("listitem")).toHaveText(["3", "4", "7"]);
@@ -93,7 +96,7 @@ test("shows how a Hindi name will be read", async ({ page }) => {
 });
 
 test("a bad report link shows the form with errors", async ({ page }) => {
-  await page.goto("/en/report?n=Ram&d=1995-02-31");
+  await page.goto("/en/report#n=Ram&d=1995-02-31");
   await expect(page.getByRole("heading", { name: "Check your details" })).toBeVisible();
   await expect(page.getByText("Enter a real date")).toBeVisible();
   await expect(page.getByLabel("Full name")).toHaveValue("Ram");
@@ -102,22 +105,22 @@ test("a bad report link shows the form with errors", async ({ page }) => {
 test("switching language or letter values keeps the report", async ({ page }) => {
   await page.goto(REPORT);
   await page.getByRole("link", { name: "Pythagorean" }).click();
-  await expect(page).toHaveURL("/en/report?n=Ram&d=1995-08-15&s=pythagorean#profile");
+  await expect(page).toHaveURL("/en/report#n=Ram&d=1995-08-15&s=pythagorean&seen=1");
   await expect(reveal(page)).toBeHidden({ timeout: 300 });
   await page.getByRole("link", { name: "हिन्दी" }).click();
-  await expect(page).toHaveURL("/hi/report?n=Ram&d=1995-08-15&s=pythagorean#profile");
+  await expect(page).toHaveURL("/hi/report#n=Ram&d=1995-08-15&s=pythagorean&seen=1");
   await expect(reveal(page)).toBeHidden({ timeout: 300 });
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ram");
 });
 
 test("the reveal can be skipped with a click or the keyboard", async ({ page }) => {
-  await page.goto("/en/report?n=Ram&d=1999-09-29");
-  await page.getByRole("link", { name: "Skip animation" }).click();
+  await page.goto("/en/report#n=Ram&d=1999-09-29");
+  await page.getByRole("button", { name: "Skip animation" }).click();
   await expect(reveal(page)).toBeHidden({ timeout: 300 });
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
 
-  await page.goto("/en/report?n=Sita&d=1999-09-29");
-  await page.getByRole("link", { name: "Skip animation" }).focus();
+  await page.goto("/en/report#n=Sita&d=1999-09-29");
+  await page.getByRole("button", { name: "Skip animation" }).focus();
   await page.keyboard.press("Tab");
   await expect(reveal(page)).toBeHidden({ timeout: 300 });
   await expect(page.getByRole("link", { name: "Chaldean" })).toBeFocused();
@@ -125,12 +128,12 @@ test("the reveal can be skipped with a click or the keyboard", async ({ page }) 
 
 test("the skip link is on screen on a small phone", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
-  await page.goto("/hi/report?n=Ram&d=1999-09-29");
-  await expect(page.locator('.reveal a[href="#profile"]')).toBeInViewport({ ratio: 1 });
+  await page.goto("/hi/report#n=Ram&d=1999-09-29");
+  await expect(page.locator(".reveal button")).toBeInViewport({ ratio: 1 });
 });
 
 test("the tabs work with the arrow keys", async ({ page }) => {
-  await page.goto(`${REPORT}#profile`);
+  await page.goto(SEEN);
   await page.getByRole("tab", { name: "Core numbers" }).click();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Lo Shu grid" })).toBeFocused();
@@ -145,7 +148,7 @@ test("sections are fully visible once scrolled to, and panels once slid in", asy
     await item.scrollIntoViewIfNeeded();
     await expect(item).toHaveCSS("opacity", "1");
   }
-  await page.goto(`${REPORT}#profile`);
+  await page.goto(SEEN);
   await page.getByRole("tab", { name: "Lo Shu grid" }).click();
   await expect(page.getByRole("tabpanel")).toHaveCSS("opacity", "1");
   await expect(page.getByRole("tabpanel")).toHaveCSS("transform", "none");
@@ -153,7 +156,7 @@ test("sections are fully visible once scrolled to, and panels once slid in", asy
 
 test("sharing never includes the surname, birth date or report link", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/en/report?n=Aarav+Sharma&d=1995-08-15#profile");
+  await page.goto("/en/report#n=Aarav+Sharma&d=1995-08-15&seen=1");
   await page.getByRole("tab", { name: "Share card" }).click();
   const card = page.locator(".story");
   await expect(card).toContainText("AnkSutraAaravBhagyank 2");
@@ -162,11 +165,13 @@ test("sharing never includes the surname, birth date or report link", async ({ p
   await expect(card).toHaveAttribute("data-theme", "teal");
 
   const downloading = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Download card" }).click();
+  await page.getByRole("button", { name: "Download card" }).click();
   const download = await downloading;
   expect(download.suggestedFilename()).toBe("anksutra-bhagyank-2.png");
-  expect(new URL(download.url()).search).toBe("?name=Aarav&number=2&theme=teal&lang=en");
-  expect((await readFile(await download.path())).subarray(1, 4).toString()).toBe("PNG");
+  const png = await readFile(await download.path());
+  expect(png.subarray(1, 4).toString()).toBe("PNG");
+  // A PNG keeps its width and height at bytes 16 and 20.
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1920]);
 
   const href = await page.getByRole("link", { name: "Share on WhatsApp" }).getAttribute("href");
   const message = new URL(href!).searchParams.get("text");
@@ -178,25 +183,74 @@ test("sharing never includes the surname, birth date or report link", async ({ p
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(home);
 });
 
-test("report responses protect personal data", async ({ request }) => {
-  const response = await request.get(REPORT);
-  const headers = response.headers();
-  expect(headers["referrer-policy"]).toBe("no-referrer");
-  expect(headers["cache-control"]).toContain("no-store");
-  expect(headers["x-robots-tag"]).toBe("noindex");
-  expect(headers["link"] ?? "").not.toContain("Ram");
-  expect(headers["set-cookie"]).toBeUndefined();
+test("a name and birth date are never sent anywhere", async ({ page }) => {
+  const sent: string[] = [];
+  page.on("request", (request) => sent.push(`${request.url()} ${request.postData() ?? ""} ${JSON.stringify(request.headers())}`));
+  await page.goto("/en");
+  await fillAndSubmit(page, "Aarav Sharma", "1995-08-15");
+  await page.getByRole("button", { name: "Skip animation" }).click();
+  await page.getByRole("tab", { name: "Share card" }).click();
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download card" }).click();
+  await downloading;
+  await page.getByRole("link", { name: "हिन्दी" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Aarav Sharma");
+  await page.locator('a[href="/hi/personal-year"]').last().click();
+  await expect(page).toHaveURL("/hi/personal-year");
+  expect(sent.length).toBeGreaterThan(10);
+  expect(sent.filter((request) => /aarav|sharma|1995/i.test(request))).toEqual([]);
+});
+
+test("the button waits for JavaScript, so the form can't send the details to the server", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/en");
+  await expect(page.getByRole("button", { name: "Show my numbers" })).toBeDisabled();
+  await page.getByLabel("Full name").fill("Aarav");
+  await page.getByLabel("Date of birth").fill("1995-08-15");
+  await page.getByLabel("Full name").press("Enter");
+  await expect(page).toHaveURL("/en");
+  await context.close();
+});
+
+test("links from before the details moved after the # still open", async ({ page }) => {
+  await page.goto("/en/report?n=Ram&d=1995-08-15&s=pythagorean#profile");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ram");
+  await expect(page.getByRole("link", { name: "Pythagorean" })).toHaveAttribute("aria-current", "true");
+  await expect(reveal(page)).toHaveCount(0);
+});
+
+test("editing the details from a profile shows the new one from the top", async ({ page }) => {
+  await page.goto(SEEN);
+  await page.getByRole("button", { name: "Edit details" }).click();
+  await expect(page.getByLabel("Full name")).toBeFocused();
+  await fillAndSubmit(page, "Sita", "1999-09-29");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sita");
+  await page.getByRole("button", { name: "Skip animation" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ram");
+});
+
+test("the profile page is kept out of search results", async ({ request }) => {
+  const response = await request.get("/en/report");
+  expect(response.headers()["x-robots-tag"]).toBe("noindex");
+  expect(await response.text()).toContain('<meta name="robots" content="noindex"');
 });
 
 test("unknown pages return a 404", async ({ page }) => {
   const response = await page.goto("/en/nothing-here");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "This page doesn't exist" })).toBeVisible();
+  expect((await page.goto("/nothing-here"))?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "This page doesn't exist" })).toBeVisible();
+  await page.goto("/hi/nothing-here");
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
 });
 
 test("nothing scrolls sideways on a narrow phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
-  for (const path of ["/en", "/hi", "/hi/report?n=Venkatanarasimharajuvaripeta+Subramaniam&d=1999-09-29"]) {
+  for (const path of ["/en", "/hi", "/hi/report#n=Venkatanarasimharajuvaripeta+Subramaniam&d=1999-09-29"]) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
@@ -205,16 +259,13 @@ test("nothing scrolls sideways on a narrow phone", async ({ page }) => {
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the form, the reveal and the whole profile still work", async ({ page }) => {
+  test("the meanings can be read, and the calculator says what it needs", async ({ page }) => {
     await page.goto("/en");
     await page.getByText("Seeker", { exact: true }).click();
     await expect(page.getByRole("heading", { name: "The Seeker" })).toBeVisible();
-    await fillAndSubmit(page, "Ram", "1995-08-15");
-    await expect(page).toHaveURL(REPORT);
-    await expect(reveal(page)).toBeHidden({ timeout: 10_000 });
-    await expect(page.getByRole("heading", { name: "Your Lo Shu grid" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Share your card" })).toBeVisible();
-    await expect(page.getByRole("tab")).toHaveCount(0);
+    await expect(page.locator("form noscript p")).toBeVisible();
+    await page.goto(REPORT);
+    await expect(page.locator("main noscript p")).toBeVisible();
   });
 });
 

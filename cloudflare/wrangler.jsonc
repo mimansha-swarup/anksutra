@@ -1,0 +1,11 @@
+// Kept in its own folder: next to vite.config.ts, vinext would take it to mean the site needs a Worker.
+{
+  "name": "anksutra",
+  "compatibility_date": "2026-12-16",
+  // Files only, with no Worker code: these requests are free and have no CPU limit.
+  "assets": {
+    "directory": "../dist/client",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

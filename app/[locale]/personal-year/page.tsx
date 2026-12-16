@@ -49,12 +49,7 @@ export default async function PersonalYearOverview({ params }: Props) {
           <p className="mt-5 max-w-[60ch] text-mist md:text-lg">{t("intro")}</p>
           <p className="mt-4 max-w-[60ch] text-mist md:text-lg">{t("howTo")}</p>
           <noscript>
-            <p className="mt-5">
-              {t("noScript")}{" "}
-              <a href={`/${locale}`} className="link">
-                {tPage("cta")}
-              </a>
-            </p>
+            <p className="mt-5">{t("noScript")}</p>
           </noscript>
         </div>
         <YearFinder

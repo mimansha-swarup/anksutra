@@ -7,9 +7,11 @@ import {
   MIN_YEAR,
   parseBirthDate,
   parseName,
+  parseSystem,
   type NumerologySystem,
   type ProfileErrors,
 } from "@/lib/numerology";
+import { reportHref } from "@/lib/report-link";
 import { todayInIndia, toIsoDate } from "@/lib/today";
 import type { CalculatorLabels } from "./labels";
 import { useFieldValue, useHydrated } from "./use-field-value";
@@ -22,8 +24,8 @@ type Props = {
 };
 
 /**
- * A plain GET form, so it works before (or without) JavaScript. With JavaScript
- * it checks the fields in place and previews three numbers as they are typed.
+ * Checks the fields in place, previews three numbers as they are typed, and opens the profile.
+ * The button waits for JavaScript: a plain form would send the name and birth date to the server.
  */
 export function Calculator({ locale, labels, defaults, initialErrors = {} }: Props) {
   const hydrated = useHydrated();
@@ -40,6 +42,7 @@ export function Calculator({ locale, labels, defaults, initialErrors = {} }: Pro
   const profile = outcome?.ok ? outcome.profile : null;
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     const submittedName = parseName(nameRef.current?.value ?? "");
     const submittedDate = parseBirthDate(dateRef.current?.value ?? "", todayInIndia());
     const next: ProfileErrors = {};
@@ -48,15 +51,23 @@ export function Calculator({ locale, labels, defaults, initialErrors = {} }: Pro
     setErrors(next);
     if (next.name) nameRef.current?.focus();
     else if (next.birthDate) dateRef.current?.focus();
-    if (next.name || next.birthDate) event.preventDefault();
+    if (next.name || next.birthDate) return;
+    window.location.assign(
+      reportHref(locale, {
+        name: nameRef.current!.value,
+        birthDate: dateRef.current!.value,
+        // Read from the form: it may have been chosen before JavaScript loaded.
+        system: parseSystem(String(new FormData(event.currentTarget).get("s"))),
+      }),
+    );
+    // Editing from a profile stays on the same page, so go back up to the new result.
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   const label = "block text-[0.8125rem] font-medium text-dim";
 
   return (
     <form
-      method="get"
-      action={`/${locale}/report`}
       noValidate={hydrated}
       onSubmit={handleSubmit}
       className="glass flex flex-col gap-5 p-6 md:p-8.5"
@@ -163,7 +174,10 @@ export function Calculator({ locale, labels, defaults, initialErrors = {} }: Pro
         </div>
       )}
 
-      <button type="submit" className="cta">
+      <noscript>
+        <p className="text-sm text-alert">{labels.noScript}</p>
+      </noscript>
+      <button type="submit" disabled={!hydrated} className="cta">
         {labels.submit} <span aria-hidden="true">✦</span>
       </button>
       <p className="text-center text-[0.8125rem] text-faint">{labels.privacy}</p>

@@ -1,10 +1,7 @@
-"use client";
-
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 
 type Props = { label: string; tabs: { id: string; label: string; panel: ReactNode }[] };
 
-/** Without JavaScript the tab buttons are hidden and every panel is shown. */
 export function Tabs({ label, tabs }: Props) {
   const [active, setActive] = useState(0);
   /** Which side the next panel slides in from. Null until a tab is chosen, so nothing moves on load. */
@@ -32,10 +29,7 @@ export function Tabs({ label, tabs }: Props) {
 
   return (
     <>
-      <noscript>
-        <style>{".tab-list{display:none!important}.tab-panel{display:block!important;margin-top:1.5rem}"}</style>
-      </noscript>
-      <div role="tablist" aria-label={label} className="tab-list mb-6 flex flex-wrap gap-2" onKeyDown={handleKeyDown}>
+      <div role="tablist" aria-label={label} className="mb-6 flex flex-wrap gap-2" onKeyDown={handleKeyDown}>
         {tabs.map((tab, i) => (
           <button
             key={tab.id}
@@ -61,7 +55,7 @@ export function Tabs({ label, tabs }: Props) {
           role="tabpanel"
           id={`panel-${tab.id}`}
           aria-labelledby={`tab-${tab.id}`}
-          className={`tab-panel ${i !== active ? "hidden" : slideFrom ? "tab-slide" : ""}`}
+          className={i !== active ? "hidden" : slideFrom ? "tab-slide" : undefined}
           style={{ "--from": slideFrom } as CSSProperties}
         >
           {tab.panel}

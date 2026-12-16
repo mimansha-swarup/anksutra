@@ -7,9 +7,9 @@ export default defineConfig([
   ...nextTs,
   globalIgnores([
     "dist/**",
-    ".next/**",
+    ".next/**", "**/.wrangler/**",
     ".vinext/**",
-    ".cloudflare/**",
+    ".cloudflare/**", "**/.wrangler/**",
     "coverage/**",
     "playwright-report/**",
     "test-results/**",

@@ -1,10 +1,10 @@
 import { routing, type Locale } from "@/i18n/routing";
 
 /**
- * The address search engines should index. Set SITE_URL when building if the domain changes.
- * anksutra.com still has to be bought, so check this before launch.
+ * The address search engines should index, used in canonical links and the sitemap.
+ * Change it here once the domain is bought. Until then this is the free test address.
  */
-export const SITE_URL = (process.env.SITE_URL ?? "https://anksutra.com").replace(/\/+$/, "");
+export const SITE_URL = (process.env.SITE_URL ?? "https://anksutra.mimanshaswarup.workers.dev").replace(/\/+$/, "");
 
 export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path}`;

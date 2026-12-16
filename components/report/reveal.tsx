@@ -7,6 +7,8 @@ type Props = {
   skip: string;
   value: number;
   lines: WorkingLine[];
+  /** Called when it has finished or been skipped. */
+  onDone: () => void;
 };
 
 const STEP_MS = 750;
@@ -17,12 +19,17 @@ const at = (ms: number) => ({ "--at": `${ms}ms` }) as CSSProperties;
 /**
  * Covers the profile while the Bhagyank is worked out line by line, then fades away.
  * It is all CSS (see .reveal in globals.css). The same working is in the profile below,
- * so screen readers only get the link to skip it.
+ * so screen readers only get the button to skip it.
  */
-export function Reveal({ title, skip, value, lines }: Props) {
+export function Reveal({ title, skip, value, lines, onDone }: Props) {
   const last = (lines.length - 1) * STEP_MS;
   return (
-    <div className="reveal fixed inset-0 z-10 overflow-x-hidden overflow-y-auto bg-night" style={at(last + HOLD_MS)}>
+    <div
+      className="reveal fixed inset-0 z-10 overflow-x-hidden overflow-y-auto bg-night"
+      style={at(last + HOLD_MS)}
+      // The steps inside have animations too, and theirs also arrive here.
+      onAnimationEnd={(event) => event.target === event.currentTarget && onDone()}
+    >
       <div className="stars" />
       <div className="wrap flex min-h-full flex-col items-center justify-center pt-24 pb-10 text-center short:pt-20 short:pb-4">
         <p aria-hidden="true" className="kicker">
@@ -53,12 +60,13 @@ export function Reveal({ title, skip, value, lines }: Props) {
             </li>
           ))}
         </ol>
-        <a
-          href="#profile"
-          className="mt-7 inline-flex short:mt-5 min-h-11 items-center rounded-full border border-field-line px-5 text-sm font-medium text-mist hover:border-gold"
+        <button
+          type="button"
+          onClick={onDone}
+          className="mt-7 inline-flex cursor-pointer short:mt-5 min-h-11 items-center rounded-full border border-field-line px-5 text-sm font-medium text-mist hover:border-gold"
         >
           {skip}
-        </a>
+        </button>
       </div>
     </div>
   );

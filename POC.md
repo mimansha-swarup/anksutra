@@ -1,6 +1,6 @@
 # Cloudflare POC log
 
-Measurements for the Slikk comparison with AWS Amplify. Nothing has been deployed yet, so everything below comes from a local production build running in the Workers runtime (`vite preview`).
+Measurements for the Slikk comparison with AWS Amplify. Sections before "First deploy" come from a local production build running in the Workers runtime (`vite preview`).
 
 ## Checklist
 
@@ -57,3 +57,22 @@ Almost all of the home page's JavaScript is React and the vinext client runtime;
 - `createNextIntlPlugin` isn't needed: vinext finds `i18n/request.ts` by itself.
 - TypeScript is held at 6.0 because typescript-eslint doesn't support 7 yet.
 - `npm audit` reports a moderate issue in `fflate`, reached through vinext's OG image library. It affects unzipping malformed archives, which this app doesn't do. The suggested fix would downgrade vinext to 0.2.1, so it is left alone.
+
+## First deploy, 16 Dec 2026
+
+Server-rendered on the Workers **free plan**, which allows 10 ms of CPU per request.
+
+| Request | CPU time | Result |
+| --- | --- | --- |
+| Meaning page | 138 ms | 200 sometimes, 503 other times |
+| Home | 137 ms | 200 sometimes, 503 other times |
+| Report | 283 ms | 200 |
+| Share card (`next/og`) | not logged for failures | almost always 503 |
+
+- Cloudflare lets some requests go over, then stops them with "Worker exceeded CPU time limit". In one run, 7 of 10 requests failed.
+- `x-vinext-cache` was `MISS` on every repeat request, so edge caching didn't reduce the work.
+- Time to first byte was about 0.14 to 0.3 s when a page did load.
+
+**Conclusion:** this setup doesn't fit the free plan. It would need the paid plan (at least $5 a month), or pages that aren't rendered per request.
+
+AnkSutra took the second route and is now a static export: files only, with no Worker. Dropping the Workers adapter also cut the home page's JavaScript from 160.8 KB to 149.0 KB. The server-rendered version is in Git history, up to commit 331c9be.

@@ -20,6 +20,7 @@ export async function getCalculatorLabels(locale: Locale) {
     submit: form("submit"),
     readAs: form("readAs"),
     privacy: form("privacy"),
+    noScript: form("noScript"),
     moolank: numbers("moolank"),
     bhagyank: numbers("bhagyank"),
     nameNumber: form("previewName"),

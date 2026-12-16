@@ -12,6 +12,7 @@ These override the text below where they differ.
 4. **API route handlers are written by Mimansha**, with Claude coaching and reviewing. Everything else is built by Claude.
 5. **The JavaScript budget for SEO pages is 160 KB gzip, not 70 KB.** An empty page in this setup is already about 144 KB. Review it against the Lighthouse score after the first deploy.
 6. **Life Path is removed; Bhagyank is the main number.** They are the same sum, but Bhagyank always goes down to 1–9. Showing both confused people. `/life-path-number/[n]` became `/bhagyank/[n]` with 9 pages. 11, 22 and 33 are kept only for name numbers, Soul Urge and Personality.
+7. **The site is static files, with no server code.** The free plan's 10 ms CPU limit can't render these pages (see POC.md). The report is worked out in the browser, from details after `#` in its address, and share cards are drawn in the browser, so `/api/og` is gone. Anything below about SSR, ISR, edge caching or route handlers no longer applies, including the GET form and response headers in changes 1 to 3.
 
 ## Goals and scope
 

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const open = (locale: string, query: string) => `/${locale}/report?${query}#profile`;
+const open = (locale: string, query: string) => `/${locale}/report#${query}&seen=1`;
 
 test("the Lo Shu tab explains the planes and each number by how often it appears", async ({ page }) => {
   // 22 February 2002: lots of 2s, with Moolank 4 and Bhagyank 1.

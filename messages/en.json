@@ -41,7 +41,8 @@
     "submit": "Show my numbers",
     "readAs": "We'll read this as",
     "previewName": "Name no.",
-    "privacy": "We don't store your details, but the report link contains them. Share it with care."
+    "privacy": "Your details stay on this device. The link to your profile contains them, so share it with care.",
+    "noScript": "The calculator needs JavaScript. The number meanings work without it."
   },
   "errors": {
     "name": {
@@ -75,7 +76,9 @@
     "tabsLabel": "Profile sections",
     "tabCore": "Core numbers",
     "tabLoShu": "Lo Shu grid",
-    "tabShare": "Share card"
+    "tabShare": "Share card",
+    "loading": "Opening your profile",
+    "noScript": "Your profile is worked out on your device, which needs JavaScript."
   },
   "numbers": {
     "moolank": "Moolank",
@@ -134,7 +137,8 @@
     "download": "Download card",
     "copy": "Copy calculator link",
     "copied": "Link copied",
-    "copyFailed": "Couldn't copy. The link is {url}"
+    "copyFailed": "Couldn't copy. The link is {url}",
+    "downloadFailed": "Couldn't make the card. Please try again."
   },
   "meanings": {
     "1": {
@@ -261,7 +265,7 @@
     "title": "Lo Shu grid calculator",
     "intro": "Enter your birth date and the square fills with your numbers. You'll see which ones repeat, which are missing, and which of the eight planes you complete.",
     "origin": "The square itself comes from China, where legend says it was found on the shell of a turtle in the river Luo. Every row, column and diagonal adds up to 15.",
-    "noScript": "This calculator needs JavaScript. The full calculator works without it and includes your grid.",
+    "noScript": "This calculator needs JavaScript. The guide below works without it.",
     "birthDate": "Date of birth",
     "privacy": "Your date stays on this page. It isn't sent or saved.",
     "square": "The Lo Shu square",
@@ -315,7 +319,7 @@
     "yearMetaTitle": "Personal Year {number} meaning: {title} | AnkSutra",
     "intro": "Numerologists say life moves in cycles of nine years, each with its own theme. Enter your birth date to see where you are now and when the other years come round.",
     "howTo": "The sum is short. Add the digits of your birth day, your birth month and the current year, and keep adding until one digit is left.",
-    "noScript": "This calculator needs JavaScript. The full calculator works without it and includes your Personal Year.",
+    "noScript": "This calculator needs JavaScript. The nine years below can be read without it.",
     "birthDate": "Date of birth",
     "privacy": "Your date stays on this page. It isn't sent or saved.",
     "ring": "The nine-year cycle",
@@ -469,8 +473,8 @@
         "body": "Please don't use a number to decide about health, money or marriage. Talk to someone who knows you or knows the subject."
       },
       "storage": {
-        "title": "No accounts",
-        "body": "You don't sign up, and we don't keep a list of names or birth dates. The address of your full profile contains both, so anyone you send that link to can see them."
+        "title": "Your details stay with you",
+        "body": "There is no account, and every number is worked out on your own device. We never receive your name or birth date. The link to your full profile contains both, so anyone you send it to can see them."
       },
       "free": {
         "title": "Every step shown",

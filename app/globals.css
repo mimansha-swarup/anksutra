@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Small phones, where the whole reveal has to fit on screen, with its skip link. */
+/* Small phones, where the whole reveal has to fit on screen, with its skip button. */
 @custom-variant short (@media (max-height: 50rem));
 
 @theme {
@@ -308,7 +308,7 @@
 
   /*
    * The Bhagyank reveal. It covers a profile that is already on the page, and runs on CSS
-   * alone, so it can't leave someone stuck if JavaScript is slow or missing.
+   * alone, so it can't leave someone stuck.
    * Each part's start time is set in components/report/reveal.tsx.
    */
   .reveal {
@@ -331,12 +331,7 @@
   line-height: 1.35;
 }
 
-/*
- * "Skip animation" is a link to #profile, and any link to a part of the page skips it too, as
- * does tabbing into the profile. Switching language or letter values links to #profile, so the
- * reveal doesn't play again.
- */
-html:has(:target) .reveal,
+/* Tabbing into the profile skips the reveal, so focus is never hidden behind it. */
 html:has(#profile :focus-visible) .reveal {
   display: none;
 }

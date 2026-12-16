@@ -12,7 +12,7 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"], channel: "chrome" } },
   ],
   webServer: {
-    command: `npm run build && npm run start -- --port ${PORT} --strictPort`,
+    command: `npm run build && npm run start -- --port ${PORT}`,
     url: `http://localhost:${PORT}/en`,
     timeout: 120_000,
   },

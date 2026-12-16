@@ -4,7 +4,6 @@
   "private": true,
   "packageManager": "npm@11.21.3",
   "dependencies": {
-    "@vinext/cloudflare": "^1.5.1",
     "motion": "^15.0.3",
     "next": "^16.5.2",
     "next-intl": "^4.17.3",
@@ -14,7 +13,6 @@
     "vinext": "^1.4.9"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.0.3",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
@@ -23,7 +21,6 @@
     "@vitejs/plugin-react": "^6.3.1",
     "@vitejs/plugin-rsc": "^0.5.41",
     "@vitest/coverage-v8": "^5.1.2",
-    "cf": "^1.1.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.2",
     "tailwindcss": "^4.3.5",
@@ -35,9 +32,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
-    "start": "vite preview",
-    "deploy": "vinext-cloudflare deploy",
+    "build": "vite build && node scripts/finish-export.mjs",
+    "start": "npx -y wrangler@4 dev --config cloudflare/wrangler.jsonc",
+    "deploy": "npm run build && npx -y wrangler@4 deploy --config cloudflare/wrangler.jsonc",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
