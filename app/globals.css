@@ -243,6 +243,10 @@
     animation-direction: reverse;
   }
 
+  .field {
+    @apply mt-2 block h-13.5 w-full rounded-[0.875rem] border border-field-line bg-field px-4 text-base text-ivory transition-colors placeholder:text-faint focus:border-gold focus:ring-4 focus:ring-gold/15 focus:outline-none aria-invalid:border-alert;
+  }
+
   .story {
     display: flex;
     flex-direction: column;

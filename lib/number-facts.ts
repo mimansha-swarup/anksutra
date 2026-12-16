@@ -1,9 +1,26 @@
-import { bhagyank, nameNumber, reduceNumber, type CalendarDate, type NumberResult } from "./numerology";
+import {
+  bhagyank,
+  loShuGrid,
+  loShuPlanes,
+  nameNumber,
+  reduceNumber,
+  type CalendarDate,
+  type LoShuPlaneId,
+  type NumberResult,
+} from "./numerology";
 
 /** Facts worked out by the calculator's own engine, so the meaning pages can't disagree with it. */
 
 export const FACTS_FIRST_YEAR = 1950;
 export const FACTS_LAST_YEAR = 2025;
+
+function* allDates(): Generator<CalendarDate> {
+  const end = Date.UTC(FACTS_LAST_YEAR, 11, 31);
+  for (let time = Date.UTC(FACTS_FIRST_YEAR, 0, 1); time <= end; time += 86_400_000) {
+    const date = new Date(time);
+    yield { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() };
+  }
+}
 
 export type BhagyankFacts = {
   /** Share of all dates from 1950 to 2025, in percent. */
@@ -16,15 +33,9 @@ let bhagyankTable: Map<number, BhagyankFacts> | undefined;
 
 function buildBhagyankTable(): Map<number, BhagyankFacts> {
   const found = new Map<number, { dates: number; totals: Set<number> }>();
-  const end = Date.UTC(FACTS_LAST_YEAR, 11, 31);
   let dates = 0;
-  for (let time = Date.UTC(FACTS_FIRST_YEAR, 0, 1); time <= end; time += 86_400_000) {
-    const date = new Date(time);
-    const { value, compound } = bhagyank({
-      year: date.getUTCFullYear(),
-      month: date.getUTCMonth() + 1,
-      day: date.getUTCDate(),
-    });
+  for (const date of allDates()) {
+    const { value, compound } = bhagyank(date);
     const entry = found.get(value) ?? { dates: 0, totals: new Set<number>() };
     entry.dates++;
     entry.totals.add(compound);
@@ -44,6 +55,35 @@ export function bhagyankFacts(value: number): BhagyankFacts {
   const facts = bhagyankTable.get(value);
   if (!facts) throw new RangeError(`No date gives Bhagyank ${value}`);
   return facts;
+}
+
+export type LoShuFacts = {
+  /** Share of grids with each plane complete, in percent. */
+  planePercent: Record<LoShuPlaneId, number>;
+  /** Every date whose grid has all nine numbers. */
+  fullGrids: CalendarDate[];
+};
+
+let loShuTable: LoShuFacts | undefined;
+
+export function loShuFacts(): LoShuFacts {
+  return (loShuTable ??= buildLoShuTable());
+}
+
+function buildLoShuTable(): LoShuFacts {
+  const complete = new Map<LoShuPlaneId, number>();
+  const fullGrids: CalendarDate[] = [];
+  let dates = 0;
+  for (const date of allDates()) {
+    const grid = loShuGrid(date);
+    dates++;
+    if (!grid.missing.length) fullGrids.push(date);
+    for (const { id, status } of loShuPlanes(grid)) {
+      complete.set(id, (complete.get(id) ?? 0) + (status === "complete" ? 1 : 0));
+    }
+  }
+  const planePercent = Object.fromEntries(Array.from(complete, ([id, count]) => [id, (count / dates) * 100]));
+  return { planePercent: planePercent as Record<LoShuPlaneId, number>, fullGrids };
 }
 
 /** A date to show the working with: the first day of 15 March, 16 March… 1990 that gives this number. */

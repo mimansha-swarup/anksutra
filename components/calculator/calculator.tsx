@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, useSyncExternalStore, type ChangeEvent, type CSSProperties, type FormEvent, type RefObject } from "react";
+import { useRef, useState, type ChangeEvent, type CSSProperties, type FormEvent } from "react";
 import {
   buildProfile,
   MAX_NAME_LENGTH,
@@ -12,6 +12,7 @@ import {
 } from "@/lib/numerology";
 import { todayInIndia, toIsoDate } from "@/lib/today";
 import type { CalculatorLabels } from "./labels";
+import { useFieldValue, useHydrated } from "./use-field-value";
 
 type Props = {
   locale: string;
@@ -19,34 +20,6 @@ type Props = {
   defaults?: { name: string; birthDate: string; system: NumerologySystem };
   initialErrors?: ProfileErrors;
 };
-
-const subscribe = () => () => {};
-/** False on the server and while hydrating, then true. */
-const useHydrated = () => useSyncExternalStore(subscribe, () => true, () => false);
-
-/**
- * What an input holds right now, read from the input itself. People can type before
- * JavaScript loads, and browsers restore fields on Back, without React seeing a change event.
- */
-function useFieldValue(ref: RefObject<HTMLInputElement | null>, initial: string): string {
-  const subscribeToInput = useCallback(
-    (onChange: () => void) => {
-      const input = ref.current;
-      input?.addEventListener("input", onChange);
-      window.addEventListener("pageshow", onChange);
-      return () => {
-        input?.removeEventListener("input", onChange);
-        window.removeEventListener("pageshow", onChange);
-      };
-    },
-    [ref],
-  );
-  return useSyncExternalStore(
-    subscribeToInput,
-    () => ref.current?.value ?? initial,
-    () => initial,
-  );
-}
 
 /**
  * A plain GET form, so it works before (or without) JavaScript. With JavaScript
@@ -79,8 +52,6 @@ export function Calculator({ locale, labels, defaults, initialErrors = {} }: Pro
   }
 
   const label = "block text-[0.8125rem] font-medium text-dim";
-  const field =
-    "mt-2 block h-13.5 w-full rounded-[0.875rem] border border-field-line bg-field px-4 text-base text-ivory transition-colors placeholder:text-faint focus:border-gold focus:ring-4 focus:ring-gold/15 focus:outline-none aria-invalid:border-alert";
 
   return (
     <form
@@ -109,7 +80,7 @@ export function Calculator({ locale, labels, defaults, initialErrors = {} }: Pro
           onChange={() => setErrors((current) => ({ ...current, name: undefined }))}
           aria-invalid={errors.name ? true : undefined}
           aria-describedby={errors.name ? "n-error" : undefined}
-          className={field}
+          className="field"
         />
         {errors.name && (
           <p id="n-error" className="mt-2 text-sm text-alert">
@@ -142,7 +113,7 @@ export function Calculator({ locale, labels, defaults, initialErrors = {} }: Pro
           onChange={() => setErrors((current) => ({ ...current, birthDate: undefined }))}
           aria-invalid={errors.birthDate ? true : undefined}
           aria-describedby={errors.birthDate ? "d-error" : undefined}
-          className={field}
+          className="field"
         />
         {errors.birthDate && (
           <p id="d-error" className="mt-2 text-sm text-alert">

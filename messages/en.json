@@ -5,6 +5,7 @@
     "home": "AnkSutra home",
     "navLabel": "Main",
     "meanings": "Meanings",
+    "loShu": "Lo Shu grid",
     "entertainment": "For entertainment and self-reflection, not advice."
   },
   "home": {
@@ -250,6 +251,58 @@
       "name-number": "Other name numbers"
     },
     "readMore": "Full meaning"
+  },
+  "loShuPage": {
+    "metaTitle": "Lo Shu grid calculator by date of birth | AnkSutra",
+    "metaDescription": "Enter your birth date to see your Lo Shu grid, your complete planes and your missing numbers, with the meaning of 1 to 9 when they repeat.",
+    "title": "Lo Shu grid calculator",
+    "intro": "Enter your birth date and the square fills with your numbers. You'll see which ones repeat, which are missing, and which of the eight planes you complete.",
+    "origin": "The square itself comes from China, where legend says it was found on the shell of a turtle in the river Luo. Every row, column and diagonal adds up to 15.",
+    "noScript": "This calculator needs JavaScript. The full calculator works without it and includes your grid.",
+    "birthDate": "Date of birth",
+    "privacy": "Your date stays on this page. It isn't sent or saved.",
+    "square": "The Lo Shu square",
+    "missing": "Missing numbers",
+    "noneMissing": "None. That is extremely rare.",
+    "completePlanes": "Complete planes",
+    "noCompletePlanes": "None, which is common.",
+    "seeReadings": "See what your numbers mean",
+    "stepsTitle": "How to make the grid by hand",
+    "stepsIntro": "Take someone born on 15 August 1995.",
+    "stepDate": "Write every digit of the date and leave out the zeros: 1, 5, 8, 1, 9, 9, 5.",
+    "stepMoolank": "Add the Moolank, from the day alone: 1 + 5 = 6.",
+    "stepBhagyank": "Add the Bhagyank, from the whole date: 38, then 11, then 2.",
+    "stepPlace": "Put each number in its own place in the square. Repeats share a place, so two 9s are written 99. Here 3, 4 and 7 stay empty.",
+    "exampleCaption": "The grid for 15 August 1995",
+    "planesTitle": "The eight planes",
+    "planesIntro": "A plane is a line of three: the rows, the columns and the two diagonals. With all three numbers present it is read as a strength. The shares are our own count of every birth date from {from} to {to}.",
+    "whenComplete": "Complete",
+    "whenEmpty": "Empty",
+    "planeShare": "Complete in about {percent}% of grids",
+    "numbersTitle": "What each number means",
+    "numbersIntro": "How often a number appears changes its reading, so a single 2 isn't read the same way as 22 or 222. Enter your birth date above and yours are marked.",
+    "faq": {
+      "full": {
+        "q": "Can a grid have every number from 1 to 9?",
+        "a": "Yes, but almost nobody has one. Of all the dates from {from} to {to}, only two give a full grid: 26 April 1973 and 26 March 1974."
+      },
+      "zero": {
+        "q": "What happens to the zeros in my birth date?",
+        "a": "They are left out, because the square only has places for 1 to 9. Your Bhagyank stays the same either way, since adding 0 changes nothing."
+      },
+      "after2000": {
+        "q": "I was born after 2000. Why is so much of my grid empty?",
+        "a": "Years like 2005 use up two places on zeros, so fewer numbers reach the grid. Every date from 1900 to 1999 also brings a 1 and a 9, which fill two of the three places in the Will plane."
+      },
+      "method": {
+        "q": "Why does another site show a different grid?",
+        "a": "Some sites use only the digits of the date. Others add the Bhagyank, and leave out the Moolank when the day is a single digit. This one always adds both, so a number may appear once more here."
+      },
+      "remedy": {
+        "q": "Do I need a remedy for a missing number?",
+        "a": "No. Most grids have three or more gaps, and tradition reads them as things to practise. There is no evidence that a stone, colour or object changes anything."
+      }
+    }
   },
   "notFound": {
     "title": "This page doesn't exist",

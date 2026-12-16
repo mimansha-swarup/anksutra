@@ -42,9 +42,18 @@ export async function PageShell({ locale, path, children }: Props) {
         </Link>
         <nav aria-label={t("navLabel")} className="hidden text-[0.9375rem] md:block">
           {/* The design's other links come back as their pages are built. */}
-          <a href={`/${locale}#numbers`} className="inline-flex min-h-11 items-center text-mist hover:text-gold-bright">
-            {t("meanings")}
-          </a>
+          <ul className="flex gap-7">
+            {[
+              { href: `/${locale}#numbers`, label: t("meanings") },
+              { href: `/${locale}/lo-shu-grid`, label: t("loShu") },
+            ].map(({ href, label }) => (
+              <li key={href}>
+                <a href={href} className="inline-flex min-h-11 items-center text-mist hover:text-gold-bright">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
         <nav aria-label={t("language")}>
           <ul className="flex rounded-full border border-field-line bg-field p-1">
@@ -70,9 +79,15 @@ export async function PageShell({ locale, path, children }: Props) {
         {children}
       </main>
       <footer className="relative border-t border-band-line">
-        <p className="wrap pt-7 pb-9 text-sm text-faint">
-          © {todayInIndia().year} AnkSutra · {t("entertainment")}
-        </p>
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-1 pt-5 pb-7 text-sm text-faint">
+          <p>
+            © {todayInIndia().year} AnkSutra · {t("entertainment")}
+          </p>
+          {/* The header's links are hidden on phones, so this is how people there reach the page. */}
+          <a href={`/${locale}/lo-shu-grid`} className="inline-flex min-h-11 items-center text-mist hover:text-gold-bright">
+            {t("loShu")}
+          </a>
+        </div>
       </footer>
     </div>
   );

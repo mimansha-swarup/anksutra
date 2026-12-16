@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { bhagyankFacts, exampleBirthDate, exampleNames, moolankDays } from "./number-facts";
+import { bhagyankFacts, exampleBirthDate, exampleNames, loShuFacts, moolankDays } from "./number-facts";
 
 const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -33,4 +33,17 @@ test("moolankDays lists the birth days", () => {
 test("every name number has example names", () => {
   for (const n of [...DIGITS, 11, 22, 33]) expect(exampleNames(n).length, `${n}`).toBeGreaterThan(1);
   expect(exampleNames(33)[0]).toEqual({ name: "Rahul Sharma", total: 33 });
+});
+
+test("the Lo Shu facts match what the page says", () => {
+  const { planePercent, fullGrids } = loShuFacts();
+  // The page names these two dates.
+  expect(fullGrids).toEqual([
+    { year: 1973, month: 4, day: 26 },
+    { year: 1974, month: 3, day: 26 },
+  ]);
+  const byShare = Object.entries(planePercent).sort(([, a], [, b]) => b - a);
+  expect(byShare[0][0]).toBe("will");
+  expect(byShare.at(-1)![0]).toBe("thought");
+  expect(Math.round(planePercent.will)).toBe(37);
 });
