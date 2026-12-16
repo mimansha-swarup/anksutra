@@ -39,7 +39,7 @@
     "deploy": "vinext-cloudflare deploy",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --coverage",
     "test:e2e": "playwright test",
     "check:vinext": "vinext check"
   },
