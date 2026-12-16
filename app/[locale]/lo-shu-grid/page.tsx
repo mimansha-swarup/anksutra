@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { GridForm, PlaneCard, Reading, YourGridProvider } from "@/components/lo-shu/your-grid";
-import { LoShuSquare } from "@/components/report/lo-shu-square";
+import { LoShuSquare } from "@/components/lo-shu/lo-shu-square";
+import { GridForm, PlaneRow, Reading, YourGridProvider } from "@/components/lo-shu/your-grid";
 import { JsonLd } from "@/components/site/json-ld";
 import { PageShell } from "@/components/site/page-shell";
 import { getLoShuContent, READING_KEYS } from "@/content/lo-shu";
@@ -79,8 +79,8 @@ export default async function LoShuGridPage({ params }: Props) {
         }}
       />
       <YourGridProvider>
-        <section className="wrap grid items-center gap-8 pt-5 pb-14 md:pt-10 md:pb-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
-          <div>
+        <section className="wrap grid items-start gap-8 pt-5 pb-14 md:pt-10 md:pb-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
+          <div className="lg:pt-16">
             <h1 className="display text-[2.75rem] font-bold md:text-6xl">{t("title")}</h1>
             <p className="mt-5 max-w-[60ch] text-mist md:text-lg">{t("intro")}</p>
             <p className="mt-4 max-w-[60ch] text-mist md:text-lg">{t("origin")}</p>
@@ -116,7 +116,7 @@ export default async function LoShuGridPage({ params }: Props) {
           />
         </section>
 
-        <section className="border-y border-band-line bg-band py-12 md:py-18">
+        <section className="pt-4 md:pt-8">
           <div className="wrap grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-14">
             <div>
               <h2 className={heading}>{t("stepsTitle")}</h2>
@@ -142,12 +142,11 @@ export default async function LoShuGridPage({ params }: Props) {
         <section id="planes" className="wrap pt-14 md:pt-20">
           <h2 className={heading}>{t("planesTitle")}</h2>
           <p className="mt-3 max-w-[65ch] text-mist">{t("planesIntro", years)}</p>
-          {/* Three across, so rows, columns and diagonals each get a line of their own. */}
-          <ul className="mt-7 grid gap-4.5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-x-14 md:grid-cols-2">
             {planeIds.map((id) => {
               const { name, about, complete, empty } = content.planes[id];
               return (
-                <PlaneCard
+                <PlaneRow
                   key={id}
                   id={id}
                   name={name}
@@ -158,7 +157,7 @@ export default async function LoShuGridPage({ params }: Props) {
                     tGrid("status.complete", { count: 3 }),
                   ]}
                 >
-                  <p className="mt-4 text-sm text-dim">{about}</p>
+                  <p className="mt-2.5 text-sm text-dim">{about}</p>
                   <dl className="mt-3 flex flex-col gap-3 text-[0.9375rem]">
                     <div>
                       <dt className="font-semibold">{t("whenComplete")}</dt>
@@ -172,7 +171,7 @@ export default async function LoShuGridPage({ params }: Props) {
                   <p className="mt-3.5 text-sm text-gold">
                     {t("planeShare", { percent: Math.round(facts.planePercent[id]) })}
                   </p>
-                </PlaneCard>
+                </PlaneRow>
               );
             })}
           </ul>
@@ -181,19 +180,23 @@ export default async function LoShuGridPage({ params }: Props) {
         <section id="numbers" className="wrap scroll-mt-4 pt-14 md:pt-20">
           <h2 className={heading}>{t("numbersTitle")}</h2>
           <p className="mt-3 max-w-[65ch] text-mist">{t("numbersIntro")}</p>
-          <ul className="mt-7 grid gap-4.5 md:grid-cols-2">
+          <ul className="mt-8">
             {DIGITS.map((digit) => (
-              <li key={digit} id={`number-${digit}`} className="glass scroll-mt-6 rounded-[1.25rem] p-6">
-                <div className="flex items-center gap-4">
-                  <p aria-hidden="true" className="display text-5xl leading-none! font-bold text-gold">
+              <li
+                key={digit}
+                id={`number-${digit}`}
+                className="grid scroll-mt-4 gap-x-12 gap-y-5 border-t border-tile-line py-9 md:grid-cols-[14rem_minmax(0,1fr)] md:py-11"
+              >
+                <div>
+                  <p aria-hidden="true" className="display text-7xl leading-none! font-bold text-gold md:text-8xl">
                     {digit}
                   </p>
-                  <h3 className="display text-lg font-semibold">
+                  <h3 className="display mt-3 text-xl font-semibold">
                     <span className="sr-only">{digit}: </span>
                     {content.digits[digit].theme}
                   </h3>
                 </div>
-                <dl className="mt-4 flex flex-col gap-1.5 text-[0.9375rem]">
+                <dl className="flex max-w-[50rem] flex-col gap-4">
                   {READING_KEYS.map((key, times) => (
                     <Reading
                       key={key}
@@ -224,7 +227,7 @@ export default async function LoShuGridPage({ params }: Props) {
             ))}
           </dl>
         </section>
-        <section className="glass p-6">
+        <section className="lg:pt-3">
           <h2 className="display text-xl font-semibold">{tPage("ctaTitle")}</h2>
           <p className="mt-2 mb-5 text-[0.9375rem] text-mist">{tPage("ctaBody")}</p>
           <a href={`/${locale}`} className="cta">

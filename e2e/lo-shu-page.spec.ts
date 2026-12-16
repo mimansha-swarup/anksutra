@@ -41,9 +41,9 @@ test("the Lo Shu page fits a narrow phone in both languages", async ({ page }) =
   await page.setViewportSize({ width: 320, height: 700 });
   for (const locale of ["en", "hi"]) {
     await page.goto(`/${locale}/lo-shu-grid`);
-    // 7 July 1977 repeats 7 seven times, the most of any date.
-    await page.locator("#d").fill("1977-07-07");
-    await expect(page.locator("#number-7")).toBeAttached();
+    // Has one number 7 times, the most of any date so far.
+    await page.locator("#d").fill("1911-11-01");
+    await expect(page.locator("dt", { hasText: locale === "en" ? "Yours" : "आपका" })).toHaveCount(9);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), locale).toBeLessThanOrEqual(320);
   }
 });

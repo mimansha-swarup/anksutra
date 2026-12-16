@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { headers } from "next/headers";
 import { Calculator } from "@/components/calculator/calculator";
 import { getCalculatorLabels } from "@/components/calculator/labels";
-import { LoShuPanel } from "@/components/report/lo-shu-panel";
+import { LoShuPanel } from "@/components/lo-shu/lo-shu-panel";
 import { NumberCard } from "@/components/report/number-card";
 import { Reveal, type WorkingLine } from "@/components/report/reveal";
 import { Tabs } from "@/components/report/tabs";

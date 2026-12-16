@@ -1,8 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import { getLoShuContent, READING_KEYS, readingKey, type DigitContent } from "@/content/lo-shu";
 import type { Locale } from "@/i18n/routing";
-import { LO_SHU_LAYOUT, loShuPlanes, type LoShuGrid, type LoShuPlane } from "@/lib/numerology";
+import { loShuPlanes, type LoShuGrid } from "@/lib/numerology";
 import { LoShuSquare } from "./lo-shu-square";
+import { PlaneMark } from "./plane-mark";
 
 type Digit = keyof ReturnType<typeof getLoShuContent>["digits"];
 type Props = { locale: Locale; grid: LoShuGrid };
@@ -21,10 +22,9 @@ export async function LoShuPanel({ locale, grid }: Props) {
   const complete = planes.filter(({ status }) => status === "complete");
 
   const digitList = (items: typeof cells) => (
-    // Cards match in height until one is opened, so the card beside it doesn't stretch.
-    <ul className="mt-6 grid gap-4.5 has-[details[open]]:items-start md:grid-cols-2">
+    <ul className="mt-4">
       {items.map(({ digit, count }) => (
-        <DigitCard
+        <DigitRow
           key={digit}
           digit={digit}
           count={count}
@@ -39,9 +39,9 @@ export async function LoShuPanel({ locale, grid }: Props) {
   );
 
   return (
-    <div className="flex flex-col gap-12">
-      <div className="glass flex flex-col items-center gap-7 p-6 md:flex-row md:gap-9 md:p-9">
-        <div className="w-75 max-w-full flex-none">
+    <div className="flex flex-col gap-16">
+      <div className="flex flex-col items-center gap-9 pt-4 md:flex-row md:gap-16">
+        <div className="w-84 max-w-full flex-none">
           <LoShuSquare
             grid={grid}
             caption={t("title")}
@@ -61,11 +61,11 @@ export async function LoShuPanel({ locale, grid }: Props) {
               <p id="missing" className="text-sm text-dim">
                 {t("missing")}
               </p>
-              <ul aria-labelledby="missing" className="flex flex-wrap gap-2.5">
+              <ul aria-labelledby="missing" className="flex flex-wrap gap-4">
                 {missing.map(({ digit }) => (
                   <li
                     key={digit}
-                    className="display flex size-11 items-center justify-center rounded-xl border border-dashed border-gold text-xl font-bold text-gold"
+                    className="display text-2xl font-bold text-gold"
                   >
                     {digit}
                   </li>
@@ -81,25 +81,19 @@ export async function LoShuPanel({ locale, grid }: Props) {
       <section>
         <h2 className="display text-[1.625rem] font-semibold">{t("planesTitle")}</h2>
         <p className="mt-2 max-w-[65ch] text-mist">{t("planesIntro")}</p>
-        {/* Three across, so rows, columns and diagonals each get a line of their own. */}
-        <ul className="mt-6 grid gap-4.5 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-x-14 md:grid-cols-2">
           {planes.map((plane) => {
             const { name, about, complete, empty } = content.planes[plane.id];
+            const isComplete = plane.status === "complete";
             return (
-              <li
-                key={plane.id}
-                className={`rounded-[1.25rem] border p-5.5 ${plane.status === "complete" ? "border-gold/60 bg-raised" : "border-tile-line bg-tile"}`}
-              >
-                <div className="flex items-center gap-4">
-                  <PlaneDiagram plane={plane} />
-                  <div className="min-w-0">
-                    <h3 className="display text-lg font-semibold">{name}</h3>
-                    <p className={`text-sm ${plane.status === "complete" ? "text-gold" : "text-dim"}`}>
-                      {t(`status.${plane.status}`, { count: plane.present.length })}
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-4 text-sm text-dim">{about}</p>
+              <li key={plane.id} className="flex gap-5 border-t border-tile-line py-6">
+                <PlaneMark digits={plane.digits} missing={plane.missing} />
+                <div className="min-w-0">
+                  <h3 className={`display text-xl font-semibold ${isComplete ? "text-gold" : ""}`}>{name}</h3>
+                  <p className="text-sm text-dim">
+                    {plane.digits.join(" · ")} <span className="ml-2">{t(`status.${plane.status}`, { count: plane.present.length })}</span>
+                  </p>
+                  <p className="mt-2.5 text-sm text-dim">{about}</p>
                 <p className="mt-2 text-[0.9375rem] text-mist">
                   {plane.status === "complete"
                     ? complete
@@ -111,6 +105,7 @@ export async function LoShuPanel({ locale, grid }: Props) {
                           missingCount: plane.missing.length,
                         })}
                 </p>
+                </div>
               </li>
             );
           })}
@@ -138,27 +133,7 @@ function repeat(digit: number, times: number): string {
   return String(digit).repeat(times);
 }
 
-/** The square in miniature, with this plane's three cells picked out. */
-function PlaneDiagram({ plane }: { plane: LoShuPlane }) {
-  return (
-    <div aria-hidden="true" className="grid flex-none grid-cols-3 gap-1">
-      {LO_SHU_LAYOUT.flat().map((digit) => {
-        const style = plane.present.includes(digit)
-          ? "bg-gold text-gold-ink"
-          : plane.missing.includes(digit)
-            ? "border border-dashed border-gold text-gold"
-            : "bg-field text-transparent";
-        return (
-          <span key={digit} className={`flex size-6 items-center justify-center rounded-md text-xs font-bold ${style}`}>
-            {digit}
-          </span>
-        );
-      })}
-    </div>
-  );
-}
-
-type DigitCardProps = {
+type DigitRowProps = {
   digit: number;
   count: number;
   content: DigitContent;
@@ -169,24 +144,23 @@ type DigitCardProps = {
   yours: string;
 };
 
-function DigitCard({ digit, count, content, countText, compareText, label, yours }: DigitCardProps) {
+function DigitRow({ digit, count, content, countText, compareText, label, yours }: DigitRowProps) {
   const own = readingKey(count);
   return (
-    <li className="glass rounded-[1.25rem] p-6">
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h3 className="display text-lg font-semibold">{content.theme}</h3>
-          <p className="mt-0.5 text-sm text-dim">{countText}</p>
-        </div>
+    <li className="grid gap-x-10 gap-y-3 border-t border-tile-line py-6 md:grid-cols-[17rem_minmax(0,1fr)]">
+      <div className="min-w-0">
         <p
           aria-hidden="true"
-          className={`display text-[2.25rem] leading-none! font-bold ${count ? "text-gold" : "text-[#8d83b0]"}`}
+          className={`display text-5xl leading-none! font-bold wrap-anywhere ${count ? "text-gold" : "text-[#8d83b0]"}`}
         >
           {repeat(digit, Math.max(count, 1))}
         </p>
+        <h3 className="display mt-3 text-lg font-semibold">{content.theme}</h3>
+        <p className="text-sm text-dim">{countText}</p>
       </div>
-      <p className="mt-3 text-[0.9375rem] text-mist">{content.readings[own]}</p>
-      <details className="mt-3 border-t border-tile-line pt-1">
+      <div className="max-w-[65ch] min-w-0">
+      <p className="text-mist">{content.readings[own]}</p>
+      <details className="mt-1.5">
         <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-gold hover:text-gold-bright">
           <span className="link">{compareText}</span>
         </summary>
@@ -202,6 +176,7 @@ function DigitCard({ digit, count, content, countText, compareText, label, yours
           ))}
         </dl>
       </details>
+      </div>
     </li>
   );
 }

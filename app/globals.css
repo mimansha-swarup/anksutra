@@ -243,6 +243,38 @@
     animation-direction: reverse;
   }
 
+  /* A number in the Lo Shu square. The fill keeps the plane lines from crossing the number. */
+  .star {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 74%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: #8d83b0;
+    background: radial-gradient(circle, var(--color-night) 38%, transparent 60%);
+    transition: color 0.4s, background-color 0.4s, box-shadow 0.4s;
+  }
+  .star-lit {
+    color: var(--color-gold);
+    background: radial-gradient(circle, #35264a, #1b1430);
+    box-shadow: 0 0 2.25rem #f2b54433;
+  }
+  .plane-line {
+    stroke: var(--color-gold);
+    stroke-width: 0.04;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    filter: drop-shadow(0 0 0.08px var(--color-gold));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .plane-line {
+      animation: draw-line 0.7s ease-out both;
+    }
+  }
+
   .field {
     @apply mt-2 block h-13.5 w-full rounded-[0.875rem] border border-field-line bg-field px-4 text-base text-ivory transition-colors placeholder:text-faint focus:border-gold focus:ring-4 focus:ring-gold/15 focus:outline-none aria-invalid:border-alert;
   }
@@ -307,6 +339,12 @@
 html:has(:target) .reveal,
 html:has(#profile :focus-visible) .reveal {
   display: none;
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 
 @keyframes scroll-in {
