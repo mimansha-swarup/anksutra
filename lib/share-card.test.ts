@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 import { isCardType, parseCardInput, type RawCardInput } from "./share-card";
 
 /** A valid input. Each test changes only the value it is about. */
-const valid: RawCardInput = { name: "Aarav", number: "11", theme: "teal" };
+const valid: RawCardInput = { name: "Aarav", number: "2", theme: "teal" };
 
 describe("parseCardInput", () => {
   it("returns clean values", () => {
-    expect(parseCardInput({ name: "John Doe", number: "11", theme: "teal" })).toEqual({
+    expect(parseCardInput({ name: "John Doe", number: "2", theme: "teal" })).toEqual({
       ok: true,
       name: "John",
-      number: 11,
+      number: 2,
       theme: "teal",
     });
   });
@@ -28,11 +28,11 @@ describe("parseCardInput", () => {
     expect(parseCardInput({ ...valid, name })).toEqual({ ok: false, error: "no name provided" });
   });
 
-  it.each(["1", "9", "11", "22", "33"])("accepts the number %s", (number) => {
+  it.each(["1", "5", "9"])("accepts the number %s", (number) => {
     expect(parseCardInput({ ...valid, number })).toMatchObject({ ok: true, number: Number(number) });
   });
 
-  it.each([null, "", "0", "10", "34", "abc"])("rejects the number %j", (number) => {
+  it.each([null, "", "0", "10", "11", "22", "33", "abc"])("rejects the number %j", (number) => {
     expect(parseCardInput({ ...valid, number })).toEqual({ ok: false, error: "number not in range" });
   });
 

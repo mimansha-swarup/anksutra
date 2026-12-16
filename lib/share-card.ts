@@ -1,4 +1,4 @@
-import { MEANING_NUMBERS, type MeaningNumber } from "@/content/meanings/types";
+import { SINGLE_DIGITS, type SingleDigit } from "@/content/meanings/types";
 
 export const CARD_TYPES = ["story", "og"] as const;
 export const CARD_THEMES = ["gold", "rose", "teal"] as const;
@@ -25,7 +25,7 @@ export type RawCardInput = {
 /** Values that have been checked and are safe to draw on a card. */
 export type CardInput = {
   name: string;
-  number: MeaningNumber;
+  number: SingleDigit;
   theme: CardTheme;
 };
 
@@ -36,8 +36,8 @@ export type CardInputResult =
 export function isCardType(value: string): value is CardType {
   return (CARD_TYPES as readonly string[]).includes(value);
 }
-export function isCardNumber(value: number): value is MeaningNumber {
-  return (MEANING_NUMBERS as readonly number[]).includes(value);
+export function isCardNumber(value: number): value is SingleDigit {
+  return (SINGLE_DIGITS as readonly number[]).includes(value);
 }
 export function isCardTheme(value: string): value is CardTheme {
   return (CARD_THEMES as readonly string[]).includes(value);

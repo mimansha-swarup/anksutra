@@ -1,4 +1,3 @@
-import { singleDigit } from "@/content/meanings";
 import type { Meaning } from "@/i18n/meanings";
 import { CARD_SIZES, THEME_COLORS, type CardInput, type CardTheme, type CardType } from "@/lib/share-card";
 
@@ -43,7 +42,7 @@ export function Card({ type, name, number, theme, meaning, host }: CardProps) {
         height: orbitSize,
       }}
     >
-      <Orbit size={orbitSize} lit={singleDigit(number)} color={THEME_COLORS[theme]} />
+      <Orbit size={orbitSize} lit={number} color={THEME_COLORS[theme]} />
       <div style={{ fontSize: numberSize, fontWeight: 700, lineHeight: 1, color: THEME_COLORS[theme] }}>
         {String(number)}
       </div>
