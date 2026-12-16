@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Calculator } from "@/components/calculator/calculator";
 import { getCalculatorLabels } from "@/components/calculator/labels";
@@ -48,8 +49,8 @@ export default async function HomePage({ params }: Props) {
 
       <section id="numbers" className="relative border-y border-band-line bg-band py-12 md:py-18">
         <div className="wrap">
-          <h2 className="display text-3xl font-semibold md:text-[2.375rem]">{t("exploreTitle")}</h2>
-          <p className="mt-2.5 mb-7 text-[1.0625rem] text-mist">{t("exploreIntro")}</p>
+          <h2 className="scroll-in display text-3xl font-semibold md:text-[2.375rem]">{t("exploreTitle")}</h2>
+          <p className="scroll-in mt-2.5 mb-7 text-[1.0625rem] text-mist">{t("exploreIntro")}</p>
           <NumberExplorer items={MEANING_NUMBERS.map((number) => ({ number, ...meanings[number] }))} />
         </div>
       </section>
@@ -57,7 +58,7 @@ export default async function HomePage({ params }: Props) {
       <section className="wrap pt-12 pb-16 md:pt-18 md:pb-20">
         <ul className="grid gap-4.5 md:grid-cols-3">
           {(["working", "india", "share"] as const).map((key, i) => (
-            <li key={key} className="glass p-7">
+            <li key={key} className="scroll-in glass p-7" style={{ "--shift": `${40 + i * 24}px` } as CSSProperties}>
               <p aria-hidden="true" className="display text-[2.625rem] font-bold text-gold">
                 0{i + 1}
               </p>

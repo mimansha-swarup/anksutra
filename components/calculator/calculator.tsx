@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, useSyncExternalStore, type ChangeEvent, type FormEvent, type RefObject } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore, type ChangeEvent, type CSSProperties, type FormEvent, type RefObject } from "react";
 import {
   buildProfile,
   MAX_NAME_LENGTH,
@@ -171,17 +171,25 @@ export function Calculator({ locale, labels, defaults, initialErrors = {} }: Pro
       </fieldset>
 
       {profile && (
-        <dl className="grid grid-cols-3 gap-2">
-          {(["moolank", "bhagyank", "nameNumber"] as const).map((key) => (
-            <div
-              key={key}
-              className="flex flex-col-reverse rounded-[0.875rem] border border-tile-line bg-field p-3 text-center"
-            >
-              <dt className="mt-1.5 text-xs text-dim">{labels[key]}</dt>
-              <dd className="display text-[1.75rem] leading-none! font-bold text-gold">{profile[key]?.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="preview">
+          <dl className="grid grid-cols-3 gap-2">
+            {(["moolank", "bhagyank", "nameNumber"] as const).map((key, i) => (
+              <div
+                key={key}
+                style={{ "--at": `${100 + i * 90}ms` } as CSSProperties}
+                className="preview-tile flex flex-col-reverse rounded-[0.875rem] border border-tile-line bg-field p-3 text-center"
+              >
+                <dt className="mt-1.5 text-xs text-dim">{labels[key]}</dt>
+                <dd className="display text-[1.75rem] leading-none! font-bold text-gold">
+                  {/* The key makes a changed number slide in again. */}
+                  <span key={profile[key]?.value} className="preview-number block">
+                    {profile[key]?.value}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       )}
 
       <button type="submit" className="cta">

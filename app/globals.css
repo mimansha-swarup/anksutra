@@ -51,6 +51,39 @@
 }
 
 @layer components {
+  /*
+   * Slides up into place as it scrolls into view. Browsers without scroll-driven animations
+   * just show it. Ending at "entry 100%" means it is always complete once fully on screen.
+   */
+  @supports (animation-timeline: view()) {
+    .scroll-in {
+      animation: scroll-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+
+  /* The form opens up to make room, then the three numbers slide in one after another. */
+  .preview {
+    display: grid;
+    animation: make-room 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .preview > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .preview-tile {
+    animation: slide-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--at) backwards;
+  }
+  .preview-number {
+    animation: slide-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* --from is positive when moving to a later tab and negative when going back. */
+  .tab-slide {
+    animation: slide-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
   .wrap {
     position: relative;
     width: 100%;
@@ -259,6 +292,34 @@ html:has(#profile :focus-visible) .reveal {
   display: none;
 }
 
+@keyframes scroll-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift, 40px));
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, 32px));
+  }
+}
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes make-room {
+  from {
+    grid-template-rows: 0fr;
+    margin-top: -1.25rem;
+  }
+  to {
+    grid-template-rows: 1fr;
+    margin-top: 0;
+  }
+}
 @keyframes rise {
   from {
     opacity: 0;
@@ -286,6 +347,12 @@ html:has(#profile :focus-visible) .reveal {
   to {
     opacity: 0;
     visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 

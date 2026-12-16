@@ -138,6 +138,18 @@ test("the tabs work with the arrow keys", async ({ page }) => {
   await expect(page.getByRole("tabpanel", { name: "Share card" })).toBeVisible();
 });
 
+test("sections are fully visible once scrolled to, and panels once slid in", async ({ page }) => {
+  await page.goto("/en");
+  for (const item of await page.locator(".scroll-in").all()) {
+    await item.scrollIntoViewIfNeeded();
+    await expect(item).toHaveCSS("opacity", "1");
+  }
+  await page.goto(`${REPORT}#profile`);
+  await page.getByRole("tab", { name: "Lo Shu grid" }).click();
+  await expect(page.getByRole("tabpanel")).toHaveCSS("opacity", "1");
+  await expect(page.getByRole("tabpanel")).toHaveCSS("transform", "none");
+});
+
 test("sharing never includes the surname, birth date or report link", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/en/report?n=Aarav+Sharma&d=1995-08-15#profile");

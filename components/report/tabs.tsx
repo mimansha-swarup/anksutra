@@ -1,13 +1,21 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 
 type Props = { label: string; tabs: { id: string; label: string; panel: ReactNode }[] };
 
 /** Without JavaScript the tab buttons are hidden and every panel is shown. */
 export function Tabs({ label, tabs }: Props) {
   const [active, setActive] = useState(0);
+  /** Which side the next panel slides in from. Null until a tab is chosen, so nothing moves on load. */
+  const [slideFrom, setSlideFrom] = useState<string | null>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function select(next: number) {
+    if (next === active) return;
+    setSlideFrom(next > active ? "40px" : "-40px");
+    setActive(next);
+  }
 
   function handleKeyDown(event: KeyboardEvent) {
     const next = {
@@ -18,7 +26,7 @@ export function Tabs({ label, tabs }: Props) {
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    setActive(next);
+    select(next);
     buttons.current[next]?.focus();
   }
 
@@ -40,8 +48,8 @@ export function Tabs({ label, tabs }: Props) {
             aria-controls={`panel-${tab.id}`}
             aria-selected={i === active}
             tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
-            className="min-h-11.5 cursor-pointer rounded-full border border-field-line px-4 text-[0.9375rem] font-medium text-mist hover:border-gold aria-selected:border-ivory aria-selected:bg-ivory aria-selected:font-semibold aria-selected:text-[#120e24] sm:px-5"
+            onClick={() => select(i)}
+            className="min-h-11.5 cursor-pointer rounded-full border border-field-line px-4 text-[0.9375rem] font-medium text-mist transition-colors duration-300 hover:border-gold aria-selected:border-ivory aria-selected:bg-ivory aria-selected:font-semibold aria-selected:text-[#120e24] sm:px-5"
           >
             {tab.label}
           </button>
@@ -53,7 +61,8 @@ export function Tabs({ label, tabs }: Props) {
           role="tabpanel"
           id={`panel-${tab.id}`}
           aria-labelledby={`tab-${tab.id}`}
-          className={`tab-panel ${i === active ? "" : "hidden"}`}
+          className={`tab-panel ${i !== active ? "hidden" : slideFrom ? "tab-slide" : ""}`}
+          style={{ "--from": slideFrom } as CSSProperties}
         >
           {tab.panel}
         </div>
