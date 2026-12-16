@@ -12,6 +12,12 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // The free address is for testing. Only the real domain should appear in search results.
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.workers\\.dev" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
         // Report URLs contain a name and date of birth: never cache, index or leak them.
         source: "/:locale/report",
         headers: [
