@@ -28,3 +28,8 @@ jobs:
       # The build generates the Worker types that typecheck reads.
       - run: npm run build
       - run: npm run typecheck
+      # The dev server loads modules differently from the build, so it can break on its own.
+      - name: Dev server starts
+        run: |
+          npm run dev -- --port 4300 --strictPort &
+          curl --fail --silent --show-error --output /dev/null --retry 30 --retry-delay 2 --retry-all-errors http://localhost:4300/en
