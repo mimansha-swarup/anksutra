@@ -30,7 +30,7 @@ export async function PageShell({ locale, path, languageNav, children }: Props) 
       </a>
       {/* Above the Bhagyank reveal, so the language can still be changed while it plays. */}
       <header className="wrap z-20 flex items-center justify-between gap-4 py-5.5">
-        <a href={`/${locale}`} aria-label={t("home")} className="flex min-h-11 items-center">
+        <a href={`/${locale}`} className="flex min-h-11 items-center">
           <span className="flex items-baseline gap-2.5">
             <span className="display text-2xl font-bold">
               Ank<span className="text-gold">Sutra</span>

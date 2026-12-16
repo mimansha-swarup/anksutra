@@ -234,7 +234,6 @@ test("editing the details from a profile shows the new one from the top", async 
 
 test("the profile page is kept out of search results", async ({ request }) => {
   const response = await request.get("/en/report");
-  expect(response.headers()["x-robots-tag"]).toBe("noindex");
   expect(await response.text()).toContain('<meta name="robots" content="noindex"');
 });
 

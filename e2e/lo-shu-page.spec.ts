@@ -28,7 +28,7 @@ test("the Lo Shu page fills the grid and marks your readings", async ({ page }) 
 });
 
 test("a date that can't be right is explained after leaving the field", async ({ page }) => {
-  await page.goto("/en/lo-shu-grid");
+  await page.goto("/en/lo-shu-grid", { waitUntil: "networkidle" });
   const field = page.getByLabel("Date of birth");
   await field.fill("1850-01-01");
   await expect(field).not.toHaveAttribute("aria-invalid");

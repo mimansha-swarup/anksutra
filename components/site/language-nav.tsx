@@ -18,7 +18,8 @@ export function LanguageNav({ locale, label, href }: Props) {
               href={href(code)}
               lang={code}
               hrefLang={code}
-              aria-label={LANGUAGES[code].name}
+              // Starts with what is on screen, so voice control finds it too.
+              aria-label={`${LANGUAGES[code].short}: ${LANGUAGES[code].name}`}
               aria-current={code === locale ? "true" : undefined}
               className="flex h-9 min-w-11 items-center justify-center rounded-full px-3.5 text-sm font-semibold text-mist hover:text-ivory aria-[current]:bg-gold aria-[current]:text-gold-ink"
             >
