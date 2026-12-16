@@ -1,8 +1,6 @@
 import { getTranslations } from "next-intl/server";
+import { MEANING_NUMBERS } from "@/content/meanings/types";
 import type { Locale } from "./routing";
-
-/** Every value a number can finish on. */
-export const MEANING_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33] as const;
 
 export type Meaning = { title: string; planet: string; keywords: string; about: string };
 

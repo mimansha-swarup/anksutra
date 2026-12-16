@@ -187,6 +187,52 @@
       "about": "A master number linked with service, care and guidance."
     }
   },
+  "meaningPage": {
+    "family": {
+      "life-path-number": "Life Path Number {number}",
+      "moolank": "Moolank {number}",
+      "name-number": "Name Number {number}"
+    },
+    "familyShort": {
+      "life-path-number": "Life Path {number}",
+      "moolank": "Moolank {number}",
+      "name-number": "Name number {number}"
+    },
+    "metaTitle": "{name} meaning: {title} | AnkSutra",
+    "heading": "{name}: {title}",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "facts": "At a glance",
+    "planet": "Planet",
+    "luckyDays": "Lucky days",
+    "luckyColours": "Lucky colours",
+    "getsOnWith": "Said to get on with",
+    "traditions": "These come from folklore, and traditions differ.",
+    "strengths": "Strengths",
+    "challenges": "Challenges",
+    "work": "Work",
+    "faq": "Common questions",
+    "dateWorking": "How a birth date gives {number}",
+    "dateExample": "Take {date}. Add every digit, and keep adding until one digit is left, or 11, 22 or 33.",
+    "totals": "{count, plural, one {The first total has to be {totals}.} other {The first total can be {totals}.}}",
+    "share": "{percent}% of birth dates from {from} to {to} give Life Path {number}.",
+    "bhagyank": "Bhagyank always goes to one digit, so with Life Path {number} your Bhagyank is {digit}.",
+    "dayWorking": "Which birthdays give {number}",
+    "dayExample": "Moolank uses only the day of the month. If you were born on any of these days, in any month or year, it is {number}.",
+    "nameWorking": "Names that add up to {number}",
+    "nameExample": "These are Chaldean totals, where each letter has a value from 1 to 8. Other spellings can give a different number.",
+    "nameTotal": "total {total}",
+    "ctaTitle": "Find your own numbers",
+    "ctaBody": "Enter your name and birth date to see all your numbers, with every step of the working.",
+    "cta": "Open the calculator",
+    "sameNumber": "More about {number}",
+    "otherNumbers": {
+      "life-path-number": "Other Life Path numbers",
+      "moolank": "Other Moolank numbers",
+      "name-number": "Other name numbers"
+    },
+    "readMore": "Full meaning"
+  },
   "notFound": {
     "title": "This page doesn't exist",
     "body": "The link may be mistyped or out of date.",

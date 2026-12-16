@@ -1,0 +1,82 @@
+import { lifePath, nameNumber, reduceNumber, type CalendarDate, type NumberResult } from "./numerology";
+
+/** Facts worked out by the calculator's own engine, so the meaning pages can't disagree with it. */
+
+export const FACTS_FIRST_YEAR = 1950;
+export const FACTS_LAST_YEAR = 2025;
+
+export type LifePathFacts = {
+  /** Share of all dates from 1950 to 2025, in percent. */
+  percent: number;
+  /** The first totals that lead here, smallest first, e.g. 11, 29, 38 and 47 for Life Path 11. */
+  totals: number[];
+};
+
+let lifePathTable: Map<number, LifePathFacts> | undefined;
+
+function buildLifePathTable(): Map<number, LifePathFacts> {
+  const found = new Map<number, { dates: number; totals: Set<number> }>();
+  const end = Date.UTC(FACTS_LAST_YEAR, 11, 31);
+  let dates = 0;
+  for (let time = Date.UTC(FACTS_FIRST_YEAR, 0, 1); time <= end; time += 86_400_000) {
+    const date = new Date(time);
+    const { value, compound } = lifePath({
+      year: date.getUTCFullYear(),
+      month: date.getUTCMonth() + 1,
+      day: date.getUTCDate(),
+    });
+    const entry = found.get(value) ?? { dates: 0, totals: new Set<number>() };
+    entry.dates++;
+    entry.totals.add(compound);
+    found.set(value, entry);
+    dates++;
+  }
+  return new Map(
+    Array.from(found, ([value, entry]) => [
+      value,
+      { percent: (entry.dates / dates) * 100, totals: [...entry.totals].sort((a, b) => a - b) },
+    ]),
+  );
+}
+
+export function lifePathFacts(value: number): LifePathFacts {
+  lifePathTable ??= buildLifePathTable();
+  const facts = lifePathTable.get(value);
+  if (!facts) throw new RangeError(`No date gives Life Path ${value}`);
+  return facts;
+}
+
+/** A date to show the working with: the first day of 15 March, 16 March… 1990 that gives this number. */
+export function exampleBirthDate(value: number): { date: CalendarDate; result: NumberResult } {
+  for (let offset = 0; offset < 20_000; offset++) {
+    const day = new Date(Date.UTC(1990, 2, 15 + offset));
+    const date = { year: day.getUTCFullYear(), month: day.getUTCMonth() + 1, day: day.getUTCDate() };
+    const result = lifePath(date);
+    if (result.value === value) return { date, result };
+  }
+  throw new RangeError(`No date gives Life Path ${value}`);
+}
+
+/** The days of the month with this Moolank, e.g. 5, 14 and 23 for Moolank 5. */
+export function moolankDays(value: number): number[] {
+  return Array.from({ length: 31 }, (_, i) => i + 1).filter(
+    (day) => reduceNumber(day, { keepMasters: false }).value === value,
+  );
+}
+
+const COMMON_NAMES =
+  "Aarav Vivaan Aditya Arjun Krishna Ishaan Rohan Rahul Amit Vikram Karan Kabir Ravi Suresh Ramesh Anil Sunil Priya Ananya Diya Saanvi Anika Kavya Riya Neha Pooja Sneha Meera Lakshmi Sita Geeta Radha Sunita Anjali Deepika Shreya Nisha Asha Harpreet Gurpreet Manpreet Fatima Ayesha Imran Salman Farhan Joseph Thomas Mary Venkatesh Subramaniam Balakrishnan Padmavathi Saraswati Parvati Siddharth Abhishek Aishwarya Vishwanath Raghavendra Purushottam Dhruv Tara Mohan Gopal Manoj Vijay Sanjay Ajay Rekha Jaya Kiran Jyoti Nandini Swati Pallavi Harish Ganesh Mahesh Dinesh Naveen Prakash Zoya Zara Simran Jasleen Tanvi Isha Leela Hemant Bhavna Yusuf Gopalakrishnan Vishnuvardhan Harshvardhan Pushpa Chandrashekhar Yashoda Subhash".split(
+    " ",
+  );
+
+/** 33 is too high a total for most first names, so these give it some examples. */
+const FULL_NAMES = ["Rahul Sharma", "Vikram Singh", "Meera Sharma", "Aditya Patel"];
+
+/** Names whose Chaldean letters finish on this number, with the total before reducing. */
+export function exampleNames(value: number, limit = 4): { name: string; total: number }[] {
+  return [...COMMON_NAMES, ...FULL_NAMES]
+    .map((name) => ({ name, result: nameNumber(name.toUpperCase().replace(/ /g, ""), "chaldean")! }))
+    .filter(({ result }) => result.value === value)
+    .slice(0, limit)
+    .map(({ name, result }) => ({ name, total: result.compound }));
+}

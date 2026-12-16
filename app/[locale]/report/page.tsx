@@ -10,6 +10,7 @@ import { Tabs } from "@/components/report/tabs";
 import { ShareCard } from "@/components/share/share-card";
 import { PageShell } from "@/components/site/page-shell";
 import type { Locale } from "@/i18n/routing";
+import { meaningHref, type Family } from "@/content/meanings";
 import { getMeanings } from "@/i18n/meanings";
 import {
   buildProfile,
@@ -23,6 +24,13 @@ import {
 import { todayInIndia } from "@/lib/today";
 
 export const dynamic = "force-dynamic";
+
+/** The kind of meaning page each card links to. Soul Urge and Personality don't have their own. */
+const CARD_FAMILY: Partial<Record<string, Family>> = {
+  moolank: "moolank",
+  bhagyank: "life-path-number",
+  nameNumber: "name-number",
+};
 
 type Query = Record<string, string | string[] | undefined>;
 type Props = { params: Promise<{ locale: Locale }>; searchParams: Promise<Query> };
@@ -89,8 +97,14 @@ export default async function ReportPage({ params, searchParams }: Props) {
   const tGrid = await getTranslations({ locale, namespace: "grid" });
   const tShare = await getTranslations({ locale, namespace: "share" });
   const meanings = await getMeanings(locale);
+  const tPage = await getTranslations({ locale, namespace: "meaningPage" });
+  const moreLink = (family: Family | undefined, number: number | undefined) => {
+    const href = family && number ? meaningHref(locale, family, number) : undefined;
+    return href ? { href, label: tPage("readMore") } : undefined;
+  };
   const lifePath = profile.lifePath.value;
   const lifePathMeaning = meanings[lifePath];
+  const lifePathLink = moreLink("life-path-number", lifePath);
   const masterText = (result: NumberResult | null) =>
     result && isMasterNumber(result.value) ? t("master", { value: result.value }) : undefined;
 
@@ -120,6 +134,7 @@ export default async function ReportPage({ params, searchParams }: Props) {
             from={tNumbers(`from.${key}`)}
             result={profile[key]}
             meaning={profile[key] ? meanings[profile[key].value] : undefined}
+            more={moreLink(CARD_FAMILY[key], profile[key]?.value)}
             emptyText={t("noLetters")}
             masterText={masterText(profile[key])}
           />
@@ -245,6 +260,15 @@ export default async function ReportPage({ params, searchParams }: Props) {
               <h2 className="display text-3xl font-semibold">{lifePathMeaning.title}</h2>
               <p className="mt-1.5 text-sm text-gold">{lifePathMeaning.keywords}</p>
               <p className="mt-3 text-mist">{lifePathMeaning.about}</p>
+              {lifePathLink && (
+                <a
+                  href={lifePathLink.href}
+                  aria-label={`${lifePathLink.label}: ${tNumbers("lifePath")}`}
+                  className="link mt-1.5 inline-flex min-h-11 items-center font-semibold"
+                >
+                  {lifePathLink.label}
+                </a>
+              )}
             </div>
           </div>
           <div className="glass p-6 md:p-8">

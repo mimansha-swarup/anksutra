@@ -6,7 +6,10 @@ import { getCalculatorLabels } from "@/components/calculator/labels";
 import { NumberExplorer } from "@/components/meanings/number-explorer";
 import { PageShell } from "@/components/site/page-shell";
 import type { Locale } from "@/i18n/routing";
-import { getMeanings, MEANING_NUMBERS } from "@/i18n/meanings";
+import { getMeanings } from "@/i18n/meanings";
+import { meaningHref, MEANING_NUMBERS } from "@/content/meanings";
+import { JsonLd } from "@/components/site/json-ld";
+import { absoluteUrl, languageAlternates } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -15,7 +18,11 @@ type Props = { params: Promise<{ locale: Locale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: { canonical: absoluteUrl(`/${locale}`), languages: languageAlternates("") },
+  };
 }
 
 export default async function HomePage({ params }: Props) {
@@ -23,8 +30,12 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "home" });
   const meanings = await getMeanings(locale);
+  const tPage = await getTranslations({ locale, namespace: "meaningPage" });
   return (
     <PageShell locale={locale} path="">
+      <JsonLd
+        data={{ "@type": "WebSite", name: "AnkSutra", url: absoluteUrl(`/${locale}`), inLanguage: `${locale}-IN` }}
+      />
       <section className="wrap grid items-center gap-7 pt-5 pb-12 md:pt-12 md:pb-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
         <div className="animate-rise">
           <p className="kicker mb-4.5">{t("kicker")}</p>
@@ -53,7 +64,12 @@ export default async function HomePage({ params }: Props) {
           <p className="scroll-in mt-2.5 mb-7 text-[1.0625rem] text-mist">{t("exploreIntro")}</p>
           <NumberExplorer
             label={t("exploreTitle")}
-            items={MEANING_NUMBERS.map((number) => ({ number, ...meanings[number] }))}
+            readMore={tPage("readMore")}
+            items={MEANING_NUMBERS.map((number) => ({
+              number,
+              ...meanings[number],
+              href: meaningHref(locale, "life-path-number", number),
+            }))}
           />
         </div>
       </section>

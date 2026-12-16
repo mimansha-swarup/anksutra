@@ -7,12 +7,14 @@ type Props = {
   from?: string;
   result: NumberResult | null;
   meaning?: Meaning;
+  /** The full meaning page, where there is one. */
+  more?: { href: string; label: string };
   /** Shown when there were no letters to add. */
   emptyText: string;
   masterText?: string;
 };
 
-export function NumberCard({ name, from, result, meaning, emptyText, masterText }: Props) {
+export function NumberCard({ name, from, result, meaning, more, emptyText, masterText }: Props) {
   return (
     <li className="glass flex flex-col rounded-[1.25rem] p-6.5">
       <div className="flex items-start justify-between gap-3">
@@ -22,7 +24,16 @@ export function NumberCard({ name, from, result, meaning, emptyText, masterText 
         </h3>
         {result && <p className="display text-[2.875rem] leading-none! font-bold text-gold">{result.value}</p>}
       </div>
-      <p className="mt-3 mb-3.5 text-[0.9375rem] text-mist">{meaning?.about ?? emptyText}</p>
+      <p className="mt-3 mb-3.5 text-[0.9375rem] text-mist">{meaning?.about ?? emptyText}
+        {more && (
+          <>
+            {" "}
+            <a href={more.href} aria-label={`${more.label}: ${name}`} className="link whitespace-nowrap">
+              {more.label}
+            </a>
+          </>
+        )}
+      </p>
       {result && (
         <div className="mt-auto border-t border-tile-line pt-3 text-[0.8125rem] text-faint">
           <ol className="space-y-1.5">

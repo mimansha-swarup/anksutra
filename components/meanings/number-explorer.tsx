@@ -3,13 +3,18 @@
 import type { CSSProperties } from "react";
 import type { Meaning } from "@/i18n/meanings";
 
-type Props = { label: string; items: (Meaning & { number: number })[] };
+type Props = {
+  label: string;
+  readMore: string;
+  /** `href` is the full meaning page, where there is one in this language. */
+  items: (Meaning & { number: number; href?: string })[];
+};
 
 /**
  * Tiles that open one meaning at a time. They are radio buttons, and CSS shows the meaning of the
  * chosen one, so a tap works even before (or without) JavaScript.
  */
-export function NumberExplorer({ label, items }: Props) {
+export function NumberExplorer({ label, readMore, items }: Props) {
   const showChosen = items
     .map(({ number }) => `.explorer:has(#number-${number}:checked) #meaning-${number}{display:flex}`)
     .join("");
@@ -50,7 +55,7 @@ export function NumberExplorer({ label, items }: Props) {
         ))}
       </div>
       <div aria-live="polite">
-        {items.map(({ number, title, planet, keywords, about }) => (
+        {items.map(({ number, title, planet, keywords, about, href }) => (
           <div
             key={number}
             id={`meaning-${number}`}
@@ -67,6 +72,15 @@ export function NumberExplorer({ label, items }: Props) {
               <p className="mt-1.5 text-sm text-gold">{keywords}</p>
               <p className="mt-2.5 text-mist">{about}</p>
             </div>
+            {href && (
+              <a
+                href={href}
+                aria-label={`${readMore}: ${title}`}
+                className="link inline-flex min-h-11 items-center text-[0.9375rem] font-semibold"
+              >
+                {readMore}
+              </a>
+            )}
           </div>
         ))}
       </div>

@@ -25,3 +25,11 @@ npm run test:e2e   # browser tests, using your installed Chrome (set E2E_PORT if
 npm run lint
 npm run typecheck
 ```
+
+## Meaning pages
+
+The text is in `content/meanings/en/`, one file per number. `npm test` checks that every page is complete and that no sentence is used on two pages. Birth-date totals, example names and percentages are worked out by the calculator's engine in `lib/number-facts.ts`.
+
+To add Hindi, create `content/meanings/hi/` with the same files and add it to `CONTENT` in `content/meanings/index.ts`. The pages, links and sitemap follow from that. When both languages exist, also add `languageAlternates` to `meaningMetadata` and the sitemap.
+
+`SITE_URL` sets the address used for canonical links and the sitemap. It defaults to `https://anksutra.com`.

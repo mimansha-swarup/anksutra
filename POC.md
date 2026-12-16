@@ -27,11 +27,12 @@ Versions: vinext 1.4.9, Next.js 16.5.2, React 19.3.1, Vite 8.4.4, Node 24.
 | Page | Budget (gzip) | JavaScript | Fonts |
 | --- | --- | --- | --- |
 | Home (calculator) | 120 KB | 160 KB | 71 KB in English, 191 KB in Hindi |
+| Meaning pages | 160 KB (was 70 KB) | 160 KB | 71 KB |
 | Report | none set | 162 KB | same as home |
 
 The report's Life Path reveal is CSS only. An earlier version used Motion, which added about 36 KB.
 
-Almost all of the home page's JavaScript is React and the vinext client runtime; the calculator and engine are under 10 KB. A bare scaffold page built to about 144 KB, so the 70 KB budget for SEO pages can't be met with this setup, however little code a page has. The options are to raise the budgets, or to find a way to ship no client runtime on pages that have no interaction. Decide before Milestone 3.
+Almost all of the home page's JavaScript is React and the vinext client runtime; the calculator and engine are under 10 KB. A bare scaffold page built to about 144 KB, so the original 70 KB budget for SEO pages can't be met with this setup, however little code a page has. It was raised to 160 KB for Milestone 3, which the meaning pages only just meet. Review it against the Lighthouse score after the first deploy.
 
 ### Build time
 

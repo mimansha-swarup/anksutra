@@ -12,7 +12,7 @@ const LANGUAGES: Record<Locale, { name: string; short: string }> = {
 type Props = {
   locale: Locale;
   /** This page's path after the language, e.g. "" or "/report?n=Ram", so switching keeps the page. */
-  path: string;
+  path: string | ((locale: Locale) => string);
   children: ReactNode;
 };
 
@@ -52,7 +52,7 @@ export async function PageShell({ locale, path, children }: Props) {
               <li key={code}>
                 {/* A plain link: the whole document changes language, including <html lang>. */}
                 <a
-                  href={`/${code}${path}`}
+                  href={`/${code}${typeof path === "string" ? path : path(code)}`}
                   lang={code}
                   hrefLang={code}
                   aria-label={LANGUAGES[code].name}

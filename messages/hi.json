@@ -187,6 +187,52 @@
       "about": "यह मास्टर अंक सेवा, देखभाल और मार्गदर्शन से जुड़ा माना जाता है।"
     }
   },
+  "meaningPage": {
+    "family": {
+      "life-path-number": "लाइफ़ पाथ {number}",
+      "moolank": "मूलांक {number}",
+      "name-number": "नामांक {number}"
+    },
+    "familyShort": {
+      "life-path-number": "लाइफ़ पाथ {number}",
+      "moolank": "मूलांक {number}",
+      "name-number": "नामांक {number}"
+    },
+    "metaTitle": "{name} का अर्थ: {title} | अंकसूत्र",
+    "heading": "{name}: {title}",
+    "breadcrumb": "आप यहाँ हैं",
+    "home": "होम",
+    "facts": "एक नज़र में",
+    "planet": "ग्रह",
+    "luckyDays": "शुभ दिन",
+    "luckyColours": "शुभ रंग",
+    "getsOnWith": "इन अंकों से मेल माना जाता है",
+    "traditions": "ये लोक-मान्यताएँ हैं, और परंपराएँ अलग-अलग हैं।",
+    "strengths": "खूबियाँ",
+    "challenges": "चुनौतियाँ",
+    "work": "काम",
+    "faq": "आम सवाल",
+    "dateWorking": "जन्मतिथि से {number} कैसे आता है",
+    "dateExample": "उदाहरण: {date}। सभी अंक जोड़ें, और तब तक जोड़ते रहें जब तक एक अंक, या 11, 22 या 33 न बचे।",
+    "totals": "{count, plural, one {पहला जोड़ {totals} होना चाहिए।} other {पहला जोड़ {totals} हो सकता है।}}",
+    "share": "{from} से {to} तक की {percent}% जन्मतिथियों का लाइफ़ पाथ {number} है।",
+    "bhagyank": "भाग्यांक हमेशा एक अंक का होता है, इसलिए लाइफ़ पाथ {number} हो तो भाग्यांक {digit} है।",
+    "dayWorking": "किन तारीखों से {number} आता है",
+    "dayExample": "मूलांक केवल जन्म की तारीख से निकलता है। महीना या साल कोई भी हो, इन तारीखों का मूलांक {number} है।",
+    "nameWorking": "जिन नामों का जोड़ {number} है",
+    "nameExample": "ये कैल्डियन जोड़ हैं, जिनमें हर अक्षर का मान 1 से 8 होता है। वर्तनी बदलने से अंक बदल सकता है।",
+    "nameTotal": "जोड़ {total}",
+    "ctaTitle": "अपने अंक जानें",
+    "ctaBody": "अपना नाम और जन्मतिथि भरें और सभी अंक पूरी गणना के साथ देखें।",
+    "cta": "कैलकुलेटर खोलें",
+    "sameNumber": "{number} के बारे में और",
+    "otherNumbers": {
+      "life-path-number": "दूसरे लाइफ़ पाथ अंक",
+      "moolank": "दूसरे मूलांक",
+      "name-number": "दूसरे नामांक"
+    },
+    "readMore": "पूरा अर्थ"
+  },
   "notFound": {
     "title": "यह पेज मौजूद नहीं है",
     "body": "हो सकता है लिंक गलत लिखा हो या पुराना हो।",

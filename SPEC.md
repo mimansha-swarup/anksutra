@@ -10,6 +10,7 @@ These override the text below where they differ.
 2. **Report URLs hold personal data (name and date of birth).** Report responses send `Referrer-Policy: no-referrer` and `Cache-Control: private, no-store`. Query strings on `/report` must be stripped before any analytics is added.
 3. **`robots.txt` does not block `/report`.** A crawler has to fetch the page to see `noindex`. `/api/` is blocked except `/api/og/`, so link previews work.
 4. **API route handlers are written by Mimansha**, with Claude coaching and reviewing. Everything else is built by Claude.
+5. **The JavaScript budget for SEO pages is 160 KB gzip, not 70 KB.** An empty page in this setup is already about 144 KB. Review it against the Lighthouse score after the first deploy.
 
 ## Goals and scope
 

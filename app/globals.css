@@ -132,6 +132,16 @@
     }
   }
 
+  .link {
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .link:hover {
+    color: var(--color-gold-bright);
+  }
+
   .cta {
     display: flex;
     align-items: center;
