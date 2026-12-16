@@ -1,0 +1,84 @@
+{
+  "site": {
+    "name": "AnkSutra",
+    "language": "Language",
+    "skipToContent": "Skip to content",
+    "entertainment": "For entertainment and self-reflection. Numerology has no scientific basis."
+  },
+  "home": {
+    "metaTitle": "Numerology calculator by date of birth and name | AnkSutra",
+    "metaDescription": "Find your Moolank, Bhagyank, Life Path and name number, and see every step of the working. Free, with no sign-up.",
+    "title": "Numerology calculator by date of birth and name",
+    "intro": "Enter your name and birth date to find your Moolank, Bhagyank and name number, with every step of the sum shown."
+  },
+  "form": {
+    "name": "Full name",
+    "nameHint": "English or Hindi letters",
+    "birthDate": "Date of birth",
+    "system": "Letter values",
+    "chaldean": "Chaldean",
+    "chaldeanHint": "Common in India",
+    "pythagorean": "Pythagorean",
+    "pythagoreanHint": "Common in the West",
+    "submit": "Show my numbers",
+    "readAs": "We'll read this as",
+    "privacy": "We don't store your details, but the report link contains them. Share it with care."
+  },
+  "errors": {
+    "name": {
+      "empty": "Enter your name using letters.",
+      "tooLong": "Use 100 characters or fewer.",
+      "unsupportedScript": "Use English or Hindi letters. Other scripts aren't supported yet."
+    },
+    "birthDate": {
+      "empty": "Enter your date of birth.",
+      "invalid": "Enter a real date, such as 15 August 1995.",
+      "tooEarly": "Enter a date from 1900 onwards.",
+      "future": "Enter a date that isn't in the future."
+    }
+  },
+  "grid": {
+    "title": "Lo Shu grid",
+    "waiting": "Enter a birth date and its digits will fill this square.",
+    "filled": "The digits of your birth date, plus your Moolank and Bhagyank.",
+    "missingList": "Missing: {digits}",
+    "noneMissing": "No digits are missing.",
+    "cell": "{digit}: {count, plural, =0 {missing} one {appears once} other {appears # times}}"
+  },
+  "report": {
+    "metaTitle": "Your number profile | AnkSutra",
+    "born": "Born on {date}",
+    "readAs": "We read your name as {name}.",
+    "changeSpelling": "Change the spelling",
+    "errorTitle": "Check your details",
+    "fromBirthDate": "From your birth date",
+    "fromName": "From your name",
+    "switchTo": {
+      "chaldean": "Switch to Chaldean",
+      "pythagorean": "Switch to Pythagorean"
+    },
+    "usingSystem": {
+      "chaldean": "Using Chaldean letter values.",
+      "pythagorean": "Using Pythagorean letter values."
+    },
+    "master": "{value} is a master number, so it isn't reduced further.",
+    "noLetters": "Your name has no letters of this kind, so there is nothing to add.",
+    "skip": "Skip",
+    "replay": "Replay",
+    "changeDetails": "Change the details"
+  },
+  "numbers": {
+    "lifePath": { "title": "Life Path", "about": "Every digit of your birth date, added together." },
+    "bhagyank": { "title": "Bhagyank", "about": "The same sum as Life Path, always taken down to one digit." },
+    "moolank": { "title": "Moolank", "about": "The day of the month you were born." },
+    "personalYear": { "title": "Personal Year {year}", "about": "Your birth day and month, with this year." },
+    "nameNumber": { "title": "Name number", "about": "Every letter of your name." },
+    "soulUrge": { "title": "Soul Urge", "about": "The vowels in your name." },
+    "personality": { "title": "Personality", "about": "The consonants in your name, including Y." }
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "body": "The link may be mistyped or out of date.",
+    "home": "Go to the calculator"
+  }
+}
