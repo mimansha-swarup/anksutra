@@ -8,7 +8,7 @@ async function sitemapPaths(request: import("@playwright/test").APIRequestContex
 
 test("every page in the sitemap works, with its own title, description and address", async ({ request }) => {
   const paths = await sitemapPaths(request);
-  expect(paths).toHaveLength(32); // Two home pages and 33 meanings.
+  expect(paths).toHaveLength(32); // Two home pages and 30 meanings.
   const titles = new Set<string>();
   const descriptions = new Set<string>();
   for (const path of paths) {
@@ -38,6 +38,7 @@ test("a Bhagyank page shows its working and search data", async ({ page }) => {
   await page.goto("/en/bhagyank/2");
   await expect(page).toHaveTitle("Bhagyank 2 meaning: The Peacemaker | AnkSutra");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bhagyank 2: The Peacemaker");
+  await expect(page.getByText("keep adding until one digit is left.")).toBeVisible();
   await expect(page.getByText("The first total can be 11, 20, 29, 38 or 47.")).toBeVisible();
 
   const data = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((text) => JSON.parse(text));

@@ -231,7 +231,7 @@
     "work": "Work",
     "faq": "Common questions",
     "dateWorking": "How a birth date gives {number}",
-    "dateExample": "Take {date}. Add every digit, and keep adding until one digit is left, or 11, 22 or 33.",
+    "dateExample": "Take {date}. Add every digit, and keep adding until one digit is left.",
     "totals": "{count, plural, one {The first total has to be {totals}.} other {The first total can be {totals}.}}",
     "share": "{percent}% of birth dates from {from} to {to} give Bhagyank {number}.",
     "dayWorking": "Which birthdays give {number}",
