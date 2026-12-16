@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 
 const REPORT = "/en/report?n=Ram&d=1995-08-15&s=chaldean";
@@ -155,10 +156,17 @@ test("sharing never includes the surname, birth date or report link", async ({ p
   await page.goto("/en/report?n=Aarav+Sharma&d=1995-08-15#profile");
   await page.getByRole("tab", { name: "Share card" }).click();
   const card = page.locator(".story");
-  await expect(card).toContainText("Aarav's Bhagyank");
+  await expect(card).toContainText("AnkSutraAaravBhagyank 2");
   await expect(card).not.toContainText("Sharma");
   await page.getByRole("button", { name: "Teal" }).click();
   await expect(card).toHaveAttribute("data-theme", "teal");
+
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download card" }).click();
+  const download = await downloading;
+  expect(download.suggestedFilename()).toBe("anksutra-bhagyank-2.png");
+  expect(new URL(download.url()).search).toBe("?name=Aarav&number=2&theme=teal&lang=en");
+  expect((await readFile(await download.path())).subarray(1, 4).toString()).toBe("PNG");
 
   const href = await page.getByRole("link", { name: "Share on WhatsApp" }).getAttribute("href");
   const message = new URL(href!).searchParams.get("text");

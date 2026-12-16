@@ -1,3 +1,4 @@
+import { Orbit } from "@/components/share/orbit";
 import type { Meaning } from "@/i18n/meanings";
 import { CARD_SIZES, THEME_COLORS, type CardInput, type CardTheme, type CardType } from "@/lib/share-card";
 
@@ -8,18 +9,18 @@ const FAINT = "#9c94b4";
 /** The soft light behind the number. Matches .story in globals.css. */
 const GLOWS: Record<CardTheme, string> = { gold: "#3b2a12", rose: "#4a1c2e", teal: "#0e3b3a" };
 
-type CardProps = Omit<CardInput, "theme"> & {
+type CardProps = Omit<CardInput, "locale"> & {
   type: CardType;
-  theme: CardTheme;
   meaning: Meaning;
-  host: string;
+  labels: { number: string; findYours: string };
 };
 
 /**
  * Drawn by Satori, not a browser: use flexbox only, and give each text div exactly one string.
- * Draw shapes as SVG. A symbol the font lacks would be fetched from Google.
+ * Draw shapes as SVG: the library sends any
+ * character our fonts lack to Google Fonts, so every text here has to be covered by them.
  */
-export function Card({ type, name, number, theme, meaning, host }: CardProps) {
+export function Card({ type, name, number, theme, meaning, labels }: CardProps) {
   const { width, height, numberSize } = CARD_SIZES[type];
   const isStory = type === "story";
   const orbitSize = numberSize * 1.85;
@@ -28,7 +29,7 @@ export function Card({ type, name, number, theme, meaning, host }: CardProps) {
   const owner = (
     <div style={{ display: "flex", flexDirection: "column", alignItems: isStory ? "center" : "flex-start" }}>
       <div style={{ fontSize: nameSize(name, type), fontWeight: 700, color: IVORY }}>{name}</div>
-      <div style={{ fontSize: isStory ? 44 : 30, color: MIST }}>{`Bhagyank ${number}`}</div>
+      <div style={{ fontSize: isStory ? 44 : 30, color: MIST }}>{labels.number}</div>
     </div>
   );
   const orbit = (
@@ -56,7 +57,7 @@ export function Card({ type, name, number, theme, meaning, host }: CardProps) {
       <div style={{ fontSize: isStory ? 40 : 27, color: MIST }}>{meaning.keywords}</div>
     </div>
   );
-  const invite = <div style={{ fontSize: isStory ? 36 : 24, color: FAINT }}>{`Find yours at ${host}`}</div>;
+  const invite = <div style={{ fontSize: isStory ? 36 : 24, color: FAINT }}>{labels.findYours}</div>;
 
   return (
     <div
@@ -65,7 +66,7 @@ export function Card({ type, name, number, theme, meaning, host }: CardProps) {
         display: "flex",
         width,
         height,
-        fontFamily: "Space Grotesk",
+        fontFamily: "Space Grotesk, Noto Sans Devanagari",
         fontWeight: 500,
         background: "#0b0817",
       }}
@@ -109,43 +110,6 @@ export function Card({ type, name, number, theme, meaning, host }: CardProps) {
 function nameSize(name: string, type: CardType): number {
   const [largest, room] = type === "story" ? [120, 960] : [76, 500];
   return Math.min(largest, Math.floor(room / name.length));
-}
-
-/** Nine beads for the nine planets of Indian numerology, with the number's own planet lit. */
-function Orbit({ size, lit, color }: { size: number; lit: number; color: string }) {
-  const centre = size / 2;
-  const radius = size * 0.45;
-  const beads = Array.from({ length: 9 }, (_, i) => {
-    const angle = (i / 9) * 2 * Math.PI - Math.PI / 2;
-    return { digit: i + 1, x: centre + radius * Math.cos(angle), y: centre + radius * Math.sin(angle) };
-  });
-
-  return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ position: "absolute", top: 0, left: 0 }}>
-      <circle cx={centre} cy={centre} r={radius} fill="none" stroke={color} strokeOpacity={0.45} strokeWidth={2} />
-      <circle
-        cx={centre}
-        cy={centre}
-        r={radius * 0.86}
-        fill="none"
-        stroke={color}
-        strokeOpacity={0.3}
-        strokeWidth={2}
-        strokeDasharray="4 14"
-      />
-      {beads.map(({ digit, x, y }) =>
-        digit === lit ? (
-          <g key={digit}>
-            <circle cx={x} cy={y} r={size * 0.048} fill={color} fillOpacity={0.14} />
-            <circle cx={x} cy={y} r={size * 0.034} fill={color} fillOpacity={0.28} />
-            <circle cx={x} cy={y} r={size * 0.021} fill={color} />
-          </g>
-        ) : (
-          <circle key={digit} cx={x} cy={y} r={size * 0.011} fill="#0b0817" stroke={color} strokeWidth={2} />
-        ),
-      )}
-    </svg>
-  );
 }
 
 /** A glow and a fixed scatter of stars, so the same address always gives the same picture. */

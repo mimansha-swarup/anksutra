@@ -10,7 +10,7 @@ import { Tabs } from "@/components/report/tabs";
 import { ShareCard } from "@/components/share/share-card";
 import { PageShell } from "@/components/site/page-shell";
 import type { Locale } from "@/i18n/routing";
-import { meaningHref, type Family } from "@/content/meanings";
+import { meaningHref, type Family, type SingleDigit } from "@/content/meanings";
 import { getMeanings } from "@/i18n/meanings";
 import {
   buildProfile,
@@ -149,13 +149,15 @@ export default async function ReportPage({ params, searchParams }: Props) {
 
   const share = (
     <ShareCard
-      value={bhagyank}
+      locale={locale}
+      firstName={firstName}
+      value={bhagyank as SingleDigit}
       meaning={bhagyankMeaning}
       url={calculatorUrl}
       labels={{
         title: tShare("title"),
         intro: tShare("intro"),
-        cardTitle: tShare("cardTitle", { name: firstName }),
+        cardNumber: tShare("cardNumber", { number: bhagyank }),
         findYours: tShare("findYours", { host: new URL(origin).host }),
         colour: tShare("colour"),
         gold: tShare("gold"),
@@ -164,6 +166,7 @@ export default async function ReportPage({ params, searchParams }: Props) {
         whatsapp: tShare("whatsapp"),
         whatsappNote: tShare("whatsappNote"),
         message: tShare("message", { value: bhagyank, title: bhagyankMeaning.title }),
+        download: tShare("download"),
         copy: tShare("copy"),
         copied: tShare("copied"),
         copyFailed: tShare("copyFailed", { url: calculatorUrl }),

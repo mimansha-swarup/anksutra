@@ -118,7 +118,7 @@
   "share": {
     "title": "Share your card",
     "intro": "Pick a colour. The card shows only your first name.",
-    "cardTitle": "{name}'s Bhagyank",
+    "cardNumber": "Bhagyank {number}",
     "findYours": "Find yours at {host}",
     "colour": "Card colour",
     "gold": "Gold",
@@ -127,6 +127,7 @@
     "whatsapp": "Share on WhatsApp",
     "whatsappNote": "Sends your Bhagyank as a message with a link to the calculator, not your profile.",
     "message": "My Bhagyank is {value}: {title}. Find yours:",
+    "download": "Download card",
     "copy": "Copy calculator link",
     "copied": "Link copied",
     "copyFailed": "Couldn't copy. The link is {url}"
