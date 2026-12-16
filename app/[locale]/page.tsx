@@ -51,7 +51,10 @@ export default async function HomePage({ params }: Props) {
         <div className="wrap">
           <h2 className="scroll-in display text-3xl font-semibold md:text-[2.375rem]">{t("exploreTitle")}</h2>
           <p className="scroll-in mt-2.5 mb-7 text-[1.0625rem] text-mist">{t("exploreIntro")}</p>
-          <NumberExplorer items={MEANING_NUMBERS.map((number) => ({ number, ...meanings[number] }))} />
+          <NumberExplorer
+            label={t("exploreTitle")}
+            items={MEANING_NUMBERS.map((number) => ({ number, ...meanings[number] }))}
+          />
         </div>
       </section>
 

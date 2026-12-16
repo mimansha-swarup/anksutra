@@ -54,9 +54,9 @@ test("previews three numbers while the form is filled in", async ({ page }) => {
 
 test("opens one number's meaning at a time", async ({ page }) => {
   await page.goto("/en");
-  await page.getByRole("button", { name: /Seeker/ }).click();
+  await page.getByText("Seeker", { exact: true }).click();
   await expect(page.getByRole("heading", { name: "The Seeker" })).toBeInViewport();
-  await page.getByRole("button", { name: /Master Builder/ }).click();
+  await page.getByText("Master Builder", { exact: true }).click();
   await expect(page.getByRole("heading", { name: "The Master Builder" })).toBeInViewport();
   await expect(page.getByRole("heading", { name: "The Seeker" })).toBeHidden();
 });
@@ -199,6 +199,7 @@ test.describe("without JavaScript", () => {
 
   test("the form, the reveal and the whole profile still work", async ({ page }) => {
     await page.goto("/en");
+    await page.getByText("Seeker", { exact: true }).click();
     await expect(page.getByRole("heading", { name: "The Seeker" })).toBeVisible();
     await fillAndSubmit(page, "Ram", "1995-08-15");
     await expect(page).toHaveURL(REPORT);
